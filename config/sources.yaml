@@ -1,0 +1,222 @@
+# Medi-Vu source manifest
+# Single source of truth for every dataset the pipeline ingests.
+# Each entry is landed immutably into data/bronze/<key>/ with a recorded sha256.
+#
+# grain values: tract | zcta | zip | facility | provider | point | national
+# fetch: "url" = direct download; "api" = build-time query; "manual" = picker page, must be downloaded by hand
+#
+# NB on vintages (verified July 2026):
+#   - TIGER geography is 2025 vintage; ZCTA520 boundaries are 2020-based and not reissued annually
+#   - CenPop tract centroids are 2020 decennial
+#   - SVI is 2022 release (ACS 2018-2022)
+#   - PLACES is 2025 release (35 measures on 2023 BRFSS, 5 on 2022 BRFSS)
+#   - ACS is 2020-2024 5-year, queried via API
+#   - CDPH deaths: use the 2019-2024 decade file only
+
+geography:
+  ca_tracts:
+    title: California census tracts (TIGER 2025)
+    fetch: url
+    url: https://www2.census.gov/geo/tiger/TIGER2025/TRACT/tl_2025_06_tract.zip
+    file: tl_2025_06_tract.zip
+    grain: tract
+    key: GEOID            # 11-digit
+    format: shapefile
+    license: public domain (US Census)
+
+  us_zcta:
+    title: ZIP Code Tabulation Areas (TIGER 2025, 2020 vintage)
+    fetch: url
+    url: https://www2.census.gov/geo/tiger/TIGER2025/ZCTA520/tl_2025_us_zcta520.zip
+    file: tl_2025_us_zcta520.zip
+    grain: zcta
+    key: ZCTA5CE20         # 5-digit
+    format: shapefile
+    license: public domain (US Census)
+    note: national file; clip to CA by intersecting ca_tracts or by ZCTA prefix 900-961
+
+  us_county:
+    title: US counties (TIGER 2025)
+    fetch: url
+    url: https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip
+    file: tl_2025_us_county.zip
+    grain: county
+    key: GEOID            # 5-digit state+county FIPS
+    format: shapefile
+    license: public domain (US Census)
+    note: filter STATEFP = '06'
+
+  tract_centroids:
+    title: Population-weighted tract centroids (2020 Census)
+    fetch: url
+    url: https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR.txt
+    file: CenPop2020_Mean_TR.txt
+    grain: tract
+    key: [STATEFP, COUNTYFP, TRACTCE]   # concat -> 11-digit GEOID
+    format: csv
+    license: public domain (US Census)
+    note: filter STATEFP = 06; these are the E2SFCA origin points, not geometric centroids
+
+crosswalks:
+  zip_to_tract:
+    title: HUD USPS ZIP-to-tract crosswalk (Q1 2026)
+    fetch: manual         # already downloaded
+    file: ZIP-TRACT_032026.xlsx
+    grain: zip
+    key: [zip, geoid]
+    columns: [zip, geoid, city, state, res_ratio, bus_ratio, oth_ratio, tot_ratio]
+    license: HUD USER (free, registration)
+    note: >
+      allocate ZIP-coded death counts to tracts using res_ratio (residential
+      address share). res_ratio per zip should sum to ~1.0; assert in contract.
+
+  hcai_facility:
+    title: HCAI ELMS-ASPEN-OSHPD facility crosswalk
+    fetch: url
+    url: https://data.chhs.ca.gov/datastore/dump/e083f267-43bf-427b-9ee3-f53faaff5d7e?format=csv
+    file: e083f267-43bf-427b-9ee3-f53faaff5d7e.csv
+    grain: facility
+    key: HCAI_ID
+    columns_of_interest: [HCAI_ID, ELMS_FACID, CCN, NPI, FACNAME, FAC_TYPE_DESCRIPTION]
+    license: CHHS Terms of Use
+    note: >
+      resource id is stable; the .../download/<name>.xlsx filename rotates quarterly.
+      NPI column also lets us validate NPPES facility matches against HCAI's own list.
+
+supply:
+  hospital_util:
+    title: HCAI Hospital Annual Utilization Report (CY2024 final)
+    fetch: manual
+    file: hosp24_util_data_final.xlsx
+    grain: facility
+    key: FAC_NO
+    license: CHHS Terms of Use
+    note: use staffed beds (not licensed) for capacity; watch FY-vs-CY reporting
+
+  hospital_financial:
+    title: HCAI Hospital Annual Financial Disclosure (selected, FY2024-25)
+    fetch: manual
+    file: hadr-2024-2025.xlsx
+    grain: facility
+    key: FAC_NO
+    license: CHHS Terms of Use
+    note: >
+      productive hours by employee classification (RN/LVN/aide separable) and
+      cost center -> nursing hours per patient day. Kaiser/state/psych unreliable.
+      join to hospital_util via hcai_facility crosswalk.
+
+  clinic_util:
+    title: HCAI Primary Care Clinic Annual Utilization (2025 prelim)
+    fetch: manual
+    file: pcc25_util_data_prelim.xlsx
+    grain: facility
+    key: FAC_NO
+    license: CHHS Terms of Use
+    note: PRELIM - overwrites in place at final; pin the hash
+
+  ltc_staffing:
+    title: HCAI Long-Term Care Facility Nurse Staffing
+    fetch: manual
+    file: long-term-care-facility-staffing.csv
+    grain: facility
+    license: CHHS Terms of Use
+    note: optional; only if composite weights SNF capacity
+
+  health_centers:
+    title: HRSA Health Center Program service delivery sites (FQHC + look-alike)
+    fetch: manual
+    file: Health_Center_Service_Delivery_and_LookAlike_Sites.csv
+    grain: point
+    license: public (HRSA)
+    note: destination set for safety-net E2SFCA; filter to service delivery site type
+
+  nppes:
+    title: NPPES NPI full monthly replacement (July 2026 V2)
+    fetch: manual
+    file: NPPES_Data_Dissemination_July_2026_V2/
+    grain: provider
+    key: NPI
+    license: public (FOIA)
+    note: >
+      filter to CA + primary-care taxonomies (207Q,207R,208000000X,208D,363L,363A,207V).
+      cross-check against hcai_facility.NPI. Known-flawed: stale addresses, multi-location.
+
+need:
+  deaths:
+    title: CDPH Death Profiles by ZIP, 2019-2024 final
+    fetch: manual
+    file: death-profiles-by-zip-code-jjohw8ja/2019-2024-final-deaths-by-year-by-zip-code.csv
+    grain: zip
+    key: [Year, ZIP_Code, Strata, Strata_Name, Cause]
+    license: CHHS Terms of Use
+    note: >
+      HARD CONSTRAINT: age crossed with cause only for Cause=ALL. No age-standardized
+      cause-specific mortality at ZIP. Suppressed cells (Annotation_Code=1) mean
+      true count 1-10, NOT zero. Never zero-fill. See lib/deaths.py imputation.
+
+  places_zcta:
+    title: CDC PLACES ZCTA (2025 release, GIS-friendly)
+    fetch: manual
+    file: "PLACES__ZCTA_Data_(GIS_Friendly_Format),_2025_release_20260723.csv"
+    grain: zcta
+    license: public domain (CDC)
+    measures: {diabetes: DIABETES, chd: CHD, copd: COPD, checkup: CHECKUP}
+
+  places_tract:
+    title: CDC PLACES census tract (2025 release, GIS-friendly)
+    fetch: manual
+    file: "PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2025_release_20260723.csv"
+    grain: tract
+    license: public domain (CDC)
+
+barrier:
+  acs:
+    title: ACS 2020-2024 5-year (barrier + age denominators)
+    fetch: api
+    base: https://api.census.gov/data/2024/acs/acs5
+    grain: [tract, zcta]
+    tables:
+      B01001: population by age and sex (age-standardization denominator)
+      B27001: health insurance coverage by age  (uninsured)
+      B08201: household size by vehicles available (no-vehicle)
+    license: public domain (US Census)
+    note: ZCTA is a national summary level; pull all and filter CA by prefix 900-961
+
+validation:
+  svi_tract:
+    title: CDC/ATSDR SVI 2022 (tract) - EXTERNAL VALIDATOR, not an input
+    fetch: manual
+    file: CALIFORNIA.csv
+    grain: tract
+    key: FIPS              # 11-digit
+    license: public domain (CDC/ATSDR)
+    note: >
+      NOT an index input. Held out to validate the composite (Spearman vs RPL_THEMES).
+      Using SVI vars as inputs AND SVI as validator would be circular.
+
+  svi_zcta:
+    title: CDC/ATSDR SVI 2022 (ZCTA) - EXTERNAL VALIDATOR
+    fetch: manual
+    file: CALIFORNIA_ZCTA.csv
+    grain: zcta
+    key: FIPS              # 5-digit ZCTA
+    license: public domain (CDC/ATSDR)
+
+  hpsa:
+    title: HRSA HPSA designations - EXTERNAL VALIDATOR
+    fetch: url
+    url: https://data.hrsa.gov/DataDownload/DD_Files/HPSA_DASHBOARD.csv
+    file: HPSA_DASHBOARD.csv
+    grain: mixed          # county / tract / service area / population group
+    license: public (HRSA)
+    note: >
+      external supply-side validator. Snapshot the Record Create Date (refreshes daily).
+      population-group HPSAs cannot map cleanly to ZCTA; flag and exclude from spatial check.
+
+routing:
+  osm_ca:
+    title: OpenStreetMap California extract
+    fetch: manual
+    file: california-260722.osm.pbf
+    license: ODbL (attribution required)
+    note: OSRM car profile for tract-to-facility drive-time matrix (Phase 4)

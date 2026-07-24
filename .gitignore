@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build outputs
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Environment files & credentials
+.env
+.env.local
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Large generated data files / outputs
+data/
+*.parquet

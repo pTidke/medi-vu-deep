@@ -1,0 +1,165 @@
+"""
+ACS 2020-2024 5-year loader (Census API).
+
+Pulls three tables at a chosen grain and returns tidy frames keyed to the
+project's canonical geography:
+  B01001 -> population by the 11 CDPH age bands (age-standardization denominator)
+  B27001 -> uninsured count and rate (barrier)
+  B08201 -> no-vehicle households and share (barrier)
+
+Requires a free Census API key: https://api.census.gov/data/key_signup.html
+Set it in the environment as CENSUS_API_KEY, or pass api_key=.
+
+Grain "zcta" hits the national summary level and filters to CA (900-961).
+Grain "tract" pulls California (state=06) directly.
+"""
+from __future__ import annotations
+
+import os
+import requests
+import pandas as pd
+from pathlib import Path
+from lib.contracts import acs_population, acs_uninsured, acs_no_vehicle
+from lib.validate import validate
+
+BASE = "https://api.census.gov/data/2024/acs/acs5"
+
+
+def _load_dotenv():
+    # Attempt to locate .env in project root or current working dir
+    for search_dir in [Path(__file__).resolve().parents[2], Path.cwd()]:
+        env_file = search_dir / ".env"
+        if env_file.exists():
+            for line in env_file.read_text().splitlines():
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip().strip("'\""))
+            break
+
+
+_load_dotenv()
+
+# B01001 sex-by-age line numbers -> CDPH band.
+# Male lines 003-025 and Female lines 027-049 mirror each other. We sum both
+# sexes into each CDPH band. Census uses finer brackets than CDPH, so several
+# Census lines collapse into one CDPH band. Verified against the B01001 shell.
+#
+# Census age brackets (per sex):
+#   003/027 <5    004/028 5-9   005/029 10-14  006/030 15-17 007/031 18-19
+#   008/032 20    009/033 21    010/034 22-24  011/035 25-29 012/036 30-34
+#   013/037 35-39 014/038 40-44 015/039 45-49  016/040 50-54 017/041 55-59
+#   018/042 60-61 019/043 62-64 020/044 65-66  021/045 67-69 022/046 70-74
+#   023/047 75-79 024/048 80-84 025/049 85+
+_B01001_MALE = {
+    "Under 1 year": ["003"],            # <5 maps to Under 1 + 1-4; see note below
+    "1-4 years": [],
+    "5-14 years": ["004", "005"],
+    "15-24 years": ["006", "007", "008", "009", "010"],
+    "25-34 years": ["011", "012"],
+    "35-44 years": ["013", "014"],
+    "45-54 years": ["015", "016"],
+    "55-64 years": ["017", "018", "019"],
+    "65-74 years": ["020", "021", "022"],
+    "75-84 years": ["023", "024"],
+    "85 years and over": ["025"],
+}
+# NOTE: B01001's youngest bracket is <5, which straddles CDPH's "Under 1" and
+# "1-4". ACS does not split under-1 from 1-4 in B01001. For the mortality
+# denominator we therefore combine CDPH's two youngest bands into one "0-4"
+# band on BOTH sides (deaths and population) before standardizing. The
+# standard-population weight for 0-4 is the sum of the two SEER weights. This
+# keeps deaths and denominator on the same age partition. See
+# mortality.combine_infant_bands.
+
+_FEMALE_OFFSET = 24  # female line = male line + 24 (003->027, etc.)
+
+
+def _female_lines(male_lines: list[str]) -> list[str]:
+    return [f"{int(m) + _FEMALE_OFFSET:03d}" for m in male_lines]
+
+
+def _var(table: str, line: str) -> str:
+    return f"{table}_{line}E"
+
+
+def _fetch(varlist: list[str], grain: str, api_key: str) -> pd.DataFrame:
+    params = {"get": ",".join(["NAME"] + varlist), "key": api_key}
+    if grain == "zcta":
+        params["for"] = "zip code tabulation area:*"
+    elif grain == "tract":
+        params["for"] = "tract:*"
+        params["in"] = "state:06"
+    else:
+        raise ValueError(grain)
+
+    r = requests.get(BASE, params=params, timeout=120)
+    r.raise_for_status()
+    rows = r.json()
+    df = pd.DataFrame(rows[1:], columns=rows[0])
+    return df
+
+
+def load_population_by_age(grain: str, api_key: str | None = None) -> pd.DataFrame:
+    """
+    Return population by CDPH age band at the given grain.
+    Columns: geo_id, band, population.
+    """
+    api_key = api_key or os.environ["CENSUS_API_KEY"]
+
+    varmap = {}  # variable -> band
+    for band, male_lines in _B01001_MALE.items():
+        for line in male_lines + _female_lines(male_lines):
+            varmap[_var("B01001", line)] = band
+
+    df = _fetch(list(varmap), grain, api_key)
+    geo_col = "zip code tabulation area" if grain == "zcta" else None
+    if grain == "zcta":
+        df = df.rename(columns={"zip code tabulation area": "geo_id"})
+        df = df[df["geo_id"].between("90001", "96162")]
+    else:
+        df["geo_id"] = df["state"] + df["county"] + df["tract"]
+
+    long = df.melt(id_vars=["geo_id"], value_vars=list(varmap),
+                   var_name="variable", value_name="pop")
+    long["band"] = long["variable"].map(varmap)
+    long["pop"] = pd.to_numeric(long["pop"], errors="coerce").fillna(0)
+    out = long.groupby(["geo_id", "band"], as_index=False)["pop"].sum()
+    out = out.rename(columns={"pop": "population"})
+    return validate(out, acs_population, layer="bronze", source="acs_population")
+
+
+def load_uninsured(grain: str, api_key: str | None = None) -> pd.DataFrame:
+    """
+    Uninsured rate from S2701 (simpler than summing B27001 lines).
+    Returns geo_id, uninsured_pct.
+    """
+    api_key = api_key or os.environ["CENSUS_API_KEY"]
+    # S2701_C05_001E = percent uninsured, all civilian noninstitutionalized pop
+    df = _fetch(["S2701_C05_001E"], grain, api_key)
+    if grain == "zcta":
+        df = df.rename(columns={"zip code tabulation area": "geo_id"})
+        df = df[df["geo_id"].between("90001", "96162")]
+    else:
+        df["geo_id"] = df["state"] + df["county"] + df["tract"]
+    df["uninsured_pct"] = pd.to_numeric(df["S2701_C05_001E"], errors="coerce")
+    return validate(df[["geo_id", "uninsured_pct"]], acs_uninsured, layer="bronze", source="acs_uninsured")
+
+
+def load_no_vehicle(grain: str, api_key: str | None = None) -> pd.DataFrame:
+    """
+    No-vehicle household share from B08201.
+    B08201_002E = households with no vehicle; B08201_001E = all households.
+    Returns geo_id, no_vehicle_pct.
+    """
+    api_key = api_key or os.environ["CENSUS_API_KEY"]
+    df = _fetch(["B08201_001E", "B08201_002E"], grain, api_key)
+    if grain == "zcta":
+        df = df.rename(columns={"zip code tabulation area": "geo_id"})
+        df = df[df["geo_id"].between("90001", "96162")]
+    else:
+        df["geo_id"] = df["state"] + df["county"] + df["tract"]
+    total = pd.to_numeric(df["B08201_001E"], errors="coerce")
+    noveh = pd.to_numeric(df["B08201_002E"], errors="coerce")
+    df["no_vehicle_pct"] = (noveh / total * 100).where(total > 0)
+    return validate(df[["geo_id", "no_vehicle_pct"]], acs_no_vehicle, layer="bronze", source="acs_no_vehicle")
