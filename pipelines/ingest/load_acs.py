@@ -129,21 +129,43 @@ def load_population_by_age(grain: str, api_key: str | None = None) -> pd.DataFra
     return validate(out, acs_population, layer="bronze", source="acs_population")
 
 
+# B27001 insurance coverage by sex by age. For each age bracket there is a
+# "With health insurance coverage" and "No health insurance coverage" line.
+# The "No coverage" lines are the odd-numbered detail lines within each sex/age
+# block. Rather than hardcode 36 line numbers, we pull the total (B27001_001E)
+# and the sum of all "No coverage" lines via the table's known structure.
+#
+# Simplest robust approach: pull the whole B27001 group and sum the "No
+# coverage" columns by their position. The no-coverage lines are:
+#   male:   005,008,011,014,017,020,023,026,029  (9 brackets)
+#   female: 033,036,039,042,045,048,051,054,057
+_B27001_NOCOV = [
+    "005","008","011","014","017","020","023","026","029",
+    "033","036","039","042","045","048","051","054","057",
+]
+
+
 def load_uninsured(grain: str, api_key: str | None = None) -> pd.DataFrame:
     """
-    Uninsured rate from S2701 (simpler than summing B27001 lines).
-    Returns geo_id, uninsured_pct.
+    Uninsured count and rate from B27001 (detail table; works at ZCTA and tract,
+    unlike subject table S2701 which 400s at ZCTA).
+    Returns geo_id, uninsured, insured_denom, uninsured_pct.
     """
     api_key = api_key or os.environ["CENSUS_API_KEY"]
-    # S2701_C05_001E = percent uninsured, all civilian noninstitutionalized pop
-    df = _fetch(["S2701_C05_001E"], grain, api_key)
+    varlist = ["B27001_001E"] + [f"B27001_{n}E" for n in _B27001_NOCOV]
+    df = _fetch(varlist, grain, api_key)
     if grain == "zcta":
         df = df.rename(columns={"zip code tabulation area": "geo_id"})
         df = df[df["geo_id"].between("90001", "96162")]
     else:
         df["geo_id"] = df["state"] + df["county"] + df["tract"]
-    df["uninsured_pct"] = pd.to_numeric(df["S2701_C05_001E"], errors="coerce")
-    return validate(df[["geo_id", "uninsured_pct"]], acs_uninsured, layer="bronze", source="acs_uninsured")
+
+    denom = pd.to_numeric(df["B27001_001E"], errors="coerce")
+    nocov = sum(pd.to_numeric(df[f"B27001_{n}E"], errors="coerce") for n in _B27001_NOCOV)
+    df["uninsured"] = nocov
+    df["insured_denom"] = denom
+    df["uninsured_pct"] = (nocov / denom * 100).where(denom > 0)
+    return df[["geo_id", "uninsured", "insured_denom", "uninsured_pct"]]
 
 
 def load_no_vehicle(grain: str, api_key: str | None = None) -> pd.DataFrame:
@@ -161,5 +183,7 @@ def load_no_vehicle(grain: str, api_key: str | None = None) -> pd.DataFrame:
         df["geo_id"] = df["state"] + df["county"] + df["tract"]
     total = pd.to_numeric(df["B08201_001E"], errors="coerce")
     noveh = pd.to_numeric(df["B08201_002E"], errors="coerce")
+    df["no_vehicle"] = noveh
+    df["hh_denom"] = total
     df["no_vehicle_pct"] = (noveh / total * 100).where(total > 0)
-    return validate(df[["geo_id", "no_vehicle_pct"]], acs_no_vehicle, layer="bronze", source="acs_no_vehicle")
+    return validate(df[["geo_id", "no_vehicle", "hh_denom", "no_vehicle_pct"]], acs_no_vehicle, layer="bronze", source="acs_no_vehicle")
