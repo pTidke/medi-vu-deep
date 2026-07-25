@@ -14,7 +14,7 @@ Cached to data/silver/tract_zcta.parquet so the join runs once.
 from __future__ import annotations
 
 from pathlib import Path
-
+import numpy as np
 import geopandas as gpd
 import pandas as pd
 from shapely.geometry import Point
@@ -80,4 +80,58 @@ def build_tract_zcta(
 
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     out.to_parquet(CACHE, index=False)
+    return out
+
+# ---- ZCTA centroids (for placing supply that only carries a ZIP) ------------
+
+ZCTA_CENTROID_CACHE = ROOT / "data" / "silver" / "zcta_centroids.parquet"
+
+
+def build_zcta_centroids(
+    centroids_txt: str,
+    tract_zcta: pd.DataFrame,
+    *,
+    use_cache: bool = True,
+) -> pd.DataFrame:
+    """
+    Population-weighted ZCTA centroids, derived from tract centroids.
+
+    Needed because several supply sources (HRSA health centers, NPPES providers)
+    carry a practice ZIP but no coordinates. Geocoding tens of thousands of
+    addresses is its own project; placing a facility at the population-weighted
+    centre of its ZCTA is the standard alternative and is consistent with the
+    precision straight-line distance already implies.
+
+    Population-weighted, not geometric: a ZCTA covering half a desert should
+    place its facilities where the residents are, not in the empty half.
+
+    Returns [zcta, longitude, latitude, population].
+    """
+    if use_cache and ZCTA_CENTROID_CACHE.exists():
+        return pd.read_parquet(ZCTA_CENTROID_CACHE)
+
+    cents = load_tract_centroids(centroids_txt)
+    tz = tract_zcta.copy()
+    tz["geoid"] = tz["geoid"].astype(str).str.zfill(11)
+    cents["geoid"] = cents["geoid"].astype(str).str.zfill(11)
+
+    df = cents.merge(tz, on="geoid", how="inner")
+    df["wlon"] = df["longitude"] * df["population"]
+    df["wlat"] = df["latitude"] * df["population"]
+
+    g = df.groupby("zcta", as_index=False).agg(
+        wlon=("wlon", "sum"), wlat=("wlat", "sum"), population=("population", "sum")
+    )
+    # A ZCTA whose tracts all report zero population falls back to the unweighted
+    # mean rather than producing a divide-by-zero.
+    fallback = df.groupby("zcta", as_index=False)[["longitude", "latitude"]].mean()
+    g = g.merge(fallback, on="zcta", how="left")
+    g["longitude"] = np.where(g["population"] > 0, g["wlon"] / g["population"],
+                              g["longitude"])
+    g["latitude"] = np.where(g["population"] > 0, g["wlat"] / g["population"],
+                             g["latitude"])
+
+    out = g[["zcta", "longitude", "latitude", "population"]]
+    ZCTA_CENTROID_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(ZCTA_CENTROID_CACHE, index=False)
     return out

@@ -1,0 +1,382 @@
+"""
+Monte Carlo rank intervals for the composite index.
+
+WHY THIS EXISTS
+The composite currently reports point estimates. Its headline finding rests on
+rural ZCTAs of 1,000-5,500 people, and at that size a mortality rate is genuinely
+unstable: a community with 25 pooled deaths could plausibly have produced 18 or
+33 by chance alone, which moves its rank a long way. Without intervals there is
+no way to tell "reliably underserved" from "small-denominator noise that cleared
+the reliability filter", and that is the first question anyone will ask about the
+rural result.
+
+WHAT IS PROPAGATED
+  1. Poisson sampling variation in death counts. The dominant term for small
+     areas. Deaths in a ZCTA-band are treated as Poisson around the observed
+     count, which is the standard small-area treatment for a rate numerator.
+  2. Suppression-interval uncertainty. 28% of the CDPH file is suppressed; each
+     suppressed cell's true value is somewhere in 1..10 and we impute a point
+     value. Here each suppressed cell is instead drawn from DiscreteUniform{1..10},
+     summed by the CLT since allocation makes cell counts fractional.
+  3. Weight-scheme uncertainty. Weights are drawn from a Dirichlet centred on the
+     base scheme, so the reported interval covers "reasonable weightings" rather
+     than one arbitrary choice.
+
+WHAT IS NOT YET PROPAGATED (state this on the methodology page; do not imply the
+interval is complete)
+  - ACS margins of error on the population denominators and barrier indicators.
+    The loaders currently pull estimates only, not the M columns.
+  - PLACES model confidence intervals, which ship in the _Crude95CI columns.
+  - Geographic allocation uncertainty in the ZIP-to-tract residential ratios.
+  Adding these would widen intervals, so the reported bands are a LOWER BOUND on
+  total uncertainty.
+
+A NOTE ON THE POINT IMPUTATION
+lib.deaths imputes suppressed cells at 5. DiscreteUniform{1..10} has mean 5.5, so
+the point estimate sits marginally below the MC centre in high-suppression ZCTAs.
+The gap is small and we keep 5 for the deterministic path rather than silently
+changing published numbers, but it is a real inconsistency worth stating. Note
+also that true small counts are right-skewed toward 1-3 rather than uniform, so
+a uniform prior is conservative: it pushes rates up slightly where suppression is
+heavy.
+"""
+
+from __future__ import annotations
+
+from pandas.core.arrays import sparse
+import numpy as np
+import pandas as pd
+
+from lib.deaths import read_deaths, reconstruct_complementary, SUPPRESSED_MIDPOINT
+from lib.mortality import COMBINE_MAP, COMBINED_BANDS, STANDARD_WEIGHTS_COMBINED
+from lib.composite import percentile_rank, winsorize
+
+# DiscreteUniform{1..10}: mean 5.5, variance (10^2 - 1)/12 = 8.25
+SUPPRESSION_MEAN = 5.5
+SUPPRESSION_VAR = 8.25
+SUPPRESSION_MIN = 1
+SUPPRESSION_MAX = 10
+
+
+# ---- band-level table with suppression carried through ----------------------
+
+def build_zcta_band_table(
+    deaths_path: str,
+    zip_tract_crosswalk: pd.DataFrame,
+    acs_pop_tract: pd.DataFrame,
+    tract_zcta_crosswalk: pd.DataFrame,
+) -> pd.DataFrame:
+    """
+    ZCTA x band table carrying deaths, the fractional number of suppressed cells
+    behind them, and single-year population.
+
+    The deterministic chain in lib.mortality throws the suppression count away
+    once it has imputed. The MC needs it back, because a ZCTA whose deaths are
+    mostly imputed carries far more uncertainty than one whose deaths were all
+    reported, even at identical totals.
+    """
+    df = reconstruct_complementary(read_deaths(deaths_path))
+    age = df[(df["Cause"] == "ALL") & (df["Strata"] == "Age")].copy()
+    age = age.rename(columns={"Strata_Name": "band"})
+    age["band"] = age["band"].replace(COMBINE_MAP)
+    age["is_sup"] = (age["suppress_kind"] == "small").astype(float)
+
+    pooled = age.groupby(["ZIP_Code", "band"], as_index=False).agg(
+        deaths=("count_imp", "sum"),
+        n_suppressed=("is_sup", "sum"),
+    )
+
+    cw = zip_tract_crosswalk.copy()
+    cw["zip"] = cw["zip"].astype(str).str.zfill(5)
+    cw["geoid"] = cw["geoid"].astype(str).str.zfill(11)
+    pooled["ZIP_Code"] = pooled["ZIP_Code"].astype(str).str.zfill(5)
+
+    m = pooled.merge(cw[["zip", "geoid", "res_ratio"]],
+                     left_on="ZIP_Code", right_on="zip", how="inner")
+    # both quantities allocate by the same residential ratio
+    m["deaths"] = m["deaths"] * m["res_ratio"]
+    m["n_suppressed"] = m["n_suppressed"] * m["res_ratio"]
+
+    tz = tract_zcta_crosswalk.copy()
+    tz["geoid"] = tz["geoid"].astype(str).str.zfill(11)
+    m = m.merge(tz, on="geoid", how="left")
+    zdeaths = m.groupby(["zcta", "band"], as_index=False)[["deaths", "n_suppressed"]].sum()
+
+    pop = acs_pop_tract.rename(columns={"geo_id": "geoid"}).copy()
+    pop["geoid"] = pop["geoid"].astype(str).str.zfill(11)
+    pop = pop.merge(tz, on="geoid", how="left")
+    zpop = pop.groupby(["zcta", "band"], as_index=False)["population"].sum()
+
+    out = zdeaths.merge(zpop, on=["zcta", "band"], how="outer")
+    return out.rename(columns={"zcta": "geo_id"}).fillna(
+        {"deaths": 0.0, "n_suppressed": 0.0, "population": 0.0}
+    )
+
+
+def pivot_bands(band_table: pd.DataFrame) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Pivot to aligned (n_zcta, n_band) matrices in canonical band order.
+    Returns (geo_ids, deaths, n_suppressed, population).
+    """
+    def m(col):
+        w = band_table.pivot_table(index="geo_id", columns="band", values=col,
+                                   aggfunc="sum", fill_value=0.0)
+        for b in COMBINED_BANDS:
+            if b not in w.columns:
+                w[b] = 0.0
+        return w[COMBINED_BANDS].sort_index()
+
+    d, s, p = m("deaths"), m("n_suppressed"), m("population")
+    return list(d.index), d.to_numpy(float), s.to_numpy(float), p.to_numpy(float)
+
+
+# ---- the draws --------------------------------------------------------------
+
+def draw_asmr(
+    deaths: np.ndarray,
+    n_suppressed: np.ndarray,
+    population: np.ndarray,
+    *,
+    n_draws: int,
+    n_years: int = 6,
+    rng: np.random.Generator | None = None,
+) -> np.ndarray:
+    """
+    Return an (n_draws, n_zcta) array of age-standardized rates per 100k.
+
+    The observed (reported) portion of deaths is resampled Poisson. The imputed
+    portion is resampled from the suppression interval. Splitting them matters:
+    applying Poisson to an imputed value would treat a guess as if it were a
+    measurement.
+    """
+    rng = rng or np.random.default_rng()
+    weights = np.array([STANDARD_WEIGHTS_COMBINED[b] for b in COMBINED_BANDS])
+    person_years = population * n_years
+
+    # deaths that were actually reported, backing out the point imputation
+    observed = np.maximum(deaths - n_suppressed * SUPPRESSED_MIDPOINT, 0.0)
+
+    sup_mu = SUPPRESSION_MEAN * n_suppressed
+    sup_sd = np.sqrt(SUPPRESSION_VAR * n_suppressed)
+    sup_lo = SUPPRESSION_MIN * n_suppressed      # a cell cannot be below 1
+    sup_hi = SUPPRESSION_MAX * n_suppressed      # nor above 10
+
+    out = np.empty((n_draws, deaths.shape[0]), dtype=float)
+    for i in range(n_draws):
+        drawn = rng.poisson(observed).astype(float)
+        if n_suppressed.any():
+            sup = rng.normal(sup_mu, np.where(sup_sd > 0, sup_sd, 1e-12))
+            drawn = drawn + np.clip(sup, sup_lo, sup_hi)
+        rate = np.divide(drawn, person_years,
+                         out=np.zeros_like(drawn), where=person_years > 0)
+        out[i] = (rate * weights).sum(axis=1) * 100_000
+    return out
+
+
+def draw_weights(
+    base: dict[str, float],
+    *,
+    n_draws: int,
+    concentration: float = 50.0,
+    rng: np.random.Generator | None = None,
+) -> np.ndarray:
+    """
+    (n_draws, n_indicator) Dirichlet weight draws centred on `base`.
+
+    Higher `concentration` means tighter around the base scheme. 50 keeps draws
+    recognisably similar to the stated weights while still exploring alternatives;
+    the three explicit schemes already agree at rho>0.96, so this is a sensitivity
+    band rather than a claim that any weighting is as good as any other.
+    """
+    rng = rng or np.random.default_rng()
+    alpha = np.array([base[k] for k in base]) * concentration
+    return rng.dirichlet(alpha, size=n_draws)
+
+
+# ---- full composite Monte Carlo --------------------------------------------
+
+def monte_carlo_ranks(
+    indicators: pd.DataFrame,
+    draws: dict[str, np.ndarray] | np.ndarray,
+    base_weights: dict[str, float],
+    *,
+    asmr_col: str = "asmr_per_100k",
+    concentration: float = 50.0,
+    worst_decile_frac: float = 0.10,
+    rng: np.random.Generator | None = None,
+) -> pd.DataFrame:
+    """
+    Recompute the composite once per draw and summarise the rank distribution.
+
+    `indicators` is ZCTA-indexed with the pruned indicator columns, already
+    sign-aligned. `asmr_draws` is (n_draws, n_zcta) aligned to indicators.index.
+
+    `draws` maps indicator name -> (n_draws, n_zcta) array for every column being
+    resampled. Passing a bare array is accepted for backward compatibility and
+    treated as {asmr_col: array}.
+
+    Columns absent from `draws` are held at their point values, and their
+    percentile ranks are computed once rather than per draw. That is what keeps
+    this fast enough for 1000+ draws even with several resampled indicators.
+
+    Returns per-ZCTA: median rank, 5th/95th percentile rank, interval width, and
+    the probability of landing in the worst decile.
+    """
+    rng = rng or np.random.default_rng()
+    cols = list(base_weights)
+    if isinstance(draws, np.ndarray):
+        draws = {asmr_col: draws}
+    if not draws:
+        raise ValueError("no resampled indicators supplied")
+
+    shapes = {a.shape for a in draws.values()}
+    if len(shapes) != 1:
+        raise ValueError(f"draw arrays disagree on shape: {shapes}")
+    n_draws, n_zcta = shapes.pop()
+    if n_zcta != len(indicators):
+        raise ValueError("draws are not aligned to indicators")
+
+    # fixed percentile ranks for every indicator that is NOT resampled
+    fixed = {}
+    for c in cols:
+        if c not in draws:
+            fixed[c] = percentile_rank(winsorize(indicators[c])).to_numpy(float)
+
+    w_draws = draw_weights(base_weights, n_draws=n_draws,
+                           concentration=concentration, rng=rng)
+    order = {c: i for i, c in enumerate(cols)}
+    n_worst = max(1, int(round(n_zcta * worst_decile_frac)))
+
+    ranks = np.empty((n_draws, n_zcta), dtype=float)
+    in_worst = np.zeros(n_zcta, dtype=float)
+
+    for i in range(n_draws):
+        p = np.empty((n_zcta, len(cols)), dtype=float)
+        for c in cols:
+            if c in draws:
+                p[:, order[c]] = percentile_rank(
+                    winsorize(pd.Series(draws[c][i], index=indicators.index))
+                ).to_numpy(float)
+            else:
+                p[:, order[c]] = fixed[c]
+
+        w = w_draws[i]
+        present = ~np.isnan(p)
+        covered = (present * w).sum(axis=1)
+        logs = np.log1p(-np.clip(np.nan_to_num(p, nan=0.0), 0, 1 - 1e-12))
+        weighted = (np.where(present, logs, 0.0) * w).sum(axis=1)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            score = 1.0 - np.exp(weighted / np.where(covered > 0, covered, np.nan))
+        score = np.where(covered >= 0.5, score, np.nan)
+
+        # rank 1 = most underserved
+        r = pd.Series(score).rank(ascending=False, method="min").to_numpy(float)
+        ranks[i] = r
+        in_worst += (r <= n_worst).astype(float)
+
+    return pd.DataFrame({
+        "geo_id": indicators.index,
+        "rank_median": np.nanmedian(ranks, axis=0),
+        "rank_p05": np.nanpercentile(ranks, 5, axis=0),
+        "rank_p95": np.nanpercentile(ranks, 95, axis=0),
+        "rank_width": np.nanpercentile(ranks, 95, axis=0) - np.nanpercentile(ranks, 5, axis=0),
+        "prob_worst_decile": in_worst / n_draws,
+    })
+
+
+# ---- catchment-size uncertainty in the supply layer -------------------------
+#
+# The composite's top ranks are now dominated by remote rural ZCTAs, and that
+# ordering comes largely from the supply indicators. Those depend on a catchment
+# parameter (sigma) that is a judgment call, not a measured quantity, and the
+# sensitivity sweep showed the ZCTA ranking is only stable within roughly +/-50%
+# of it (rho 0.98 at 12.5km, 0.94 at 15km, 0.85 at 20km against a 10km
+# reference). Treating sigma as certain would therefore understate uncertainty
+# exactly where the headline result sits. These functions resample it.
+#
+# The deeper issue is that straight-line distance is standing in for travel time,
+# and no single distance catchment is correct statewide. Resampling sigma widens
+# the interval honestly but does not fix that; drive-time routing does.
+
+SIGMA_LOG_SD = 0.20   # 90% of draws land within roughly 0.72x to 1.39x of base
+
+
+def draw_sigma(
+    base_km: float,
+    *,
+    n_draws: int,
+    log_sd: float = SIGMA_LOG_SD,
+    rng: np.random.Generator | None = None,
+) -> np.ndarray:
+    """
+    Lognormal draws for the catchment sigma, centred on `base_km`.
+
+    Lognormal rather than normal because sigma is a positive scale parameter: a
+    catchment twice as wide and one half as wide are equally plausible
+    departures, which is multiplicative, not additive. The default log_sd of 0.20
+    puts a 90% interval at roughly 10.8-20.8km around a 15km base, which is the
+    band the sensitivity sweep showed as defensible.
+    """
+    rng = rng or np.random.default_rng()
+    return np.exp(rng.normal(np.log(base_km), log_sd, size=n_draws))
+
+
+def population_rollup_matrix(
+    tract_ids: list[str],
+    tract_pop: np.ndarray,
+    tract_zcta: pd.DataFrame,
+) -> tuple[list[str], "sparse.csr_matrix"]:
+    """
+    Sparse (n_zcta, n_tract) matrix that population-weights tract values up to
+    ZCTA in a single matrix multiply.
+
+    Row z holds pop[t] / sum(pop in z) for each tract t in ZCTA z, so the product
+    is a weighted mean rather than a plain one. Precomputing it turns the rollup
+    from a groupby per draw into one matvec per draw.
+    """
+    from scipy import sparse as sp
+
+    idx = {t: i for i, t in enumerate(tract_ids)}
+    tz = tract_zcta.copy()
+    tz["geoid"] = tz["geoid"].astype(str).str.zfill(11)
+    tz = tz[tz["geoid"].isin(idx)]
+
+    zctas = sorted(tz["zcta"].unique())
+    zidx = {z: i for i, z in enumerate(zctas)}
+
+    rows = tz["zcta"].map(zidx).to_numpy()
+    cols = tz["geoid"].map(idx).to_numpy()
+    vals = tract_pop[cols].astype(float)
+
+    M = sp.csr_matrix((vals, (rows, cols)),
+                      shape=(len(zctas), len(tract_ids)))
+    totals = np.asarray(M.sum(axis=1)).ravel()
+    inv = np.divide(1.0, totals, out=np.zeros_like(totals), where=totals > 0)
+    scale = sp.diags(inv)
+    return zctas, (scale @ M).tocsr()
+
+
+def draw_access(
+    D: "sparse.csr_matrix",
+    demand_pop: np.ndarray,
+    supply_capacity: np.ndarray,
+    rollup: "sparse.csr_matrix",
+    sigmas: np.ndarray,
+    *,
+    decay: str = "gaussian",
+) -> np.ndarray:
+    """
+    (n_draws, n_zcta) accessibility, one row per sigma draw.
+
+    D is the precomputed sparse DISTANCE matrix from
+    lib.accessibility.distance_matrix, built once at the widest cutoff. Each draw
+    only re-applies the decay to D.data and runs two sparse matvecs, so the cost
+    per draw is milliseconds rather than the seconds a BallTree rebuild would take.
+    """
+    from lib.accessibility import weights_from_distances, e2sfca
+
+    out = np.empty((len(sigmas), rollup.shape[0]), dtype=float)
+    for i, s in enumerate(sigmas):
+        W = weights_from_distances(D, decay=decay, sigma_km=float(s))
+        out[i] = rollup @ e2sfca(demand_pop, supply_capacity, W)
+    return out

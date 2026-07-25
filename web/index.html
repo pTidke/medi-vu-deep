@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medi-Vu — California healthcare access</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Interface chrome is teal. Data is amber. They never mix, so you always
+         know which marks on screen are measurements and which are controls. */
+      --ink: #0F1619;
+      --panel: #141D21;
+      --line: #243237;
+      --text: #D8DDD9;
+      --muted: #7A8A87;
+      --dim: #55635F;
+      --accent: #4FB3A5;
+
+      --r0: #1C262B;
+      --r1: #4A4433;
+      --r2: #7D6B3A;
+      --r3: #B79343;
+      --r4: #F0C86A;
+
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --display: "Fraunces", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: 392px 1fr;
+      overflow: hidden
+    }
+
+    /* ---------- rail ---------- */
+    #rail {
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain
+    }
+
+    .pad {
+      padding: 22px 24px
+    }
+
+    header {
+      border-bottom: 1px solid var(--line)
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-size: 31px;
+      line-height: 1.04;
+      letter-spacing: -.015em;
+      margin: 0 0 8px
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent)
+    }
+
+    .sub {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 0;
+      max-width: 31ch
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin: 0 0 11px
+    }
+
+    section {
+      border-bottom: 1px solid var(--line)
+    }
+
+    /* ---------- layer switch ---------- */
+    .layers {
+      display: flex;
+      flex-direction: column;
+      gap: 1px
+    }
+
+    .layer {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      padding: 7px 9px;
+      margin-left: -9px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: color .13s, background .13s
+    }
+
+    .layer:hover {
+      color: var(--text);
+      background: #1B272B
+    }
+
+    .layer[aria-pressed="true"] {
+      color: var(--text);
+      background: #1B272B
+    }
+
+    .layer:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px
+    }
+
+    .layer .tick {
+      width: 9px;
+      color: var(--accent);
+      opacity: 0;
+      font-size: 11px
+    }
+
+    .layer[aria-pressed="true"] .tick {
+      opacity: 1
+    }
+
+    .layer small {
+      display: block;
+      color: var(--dim);
+      font-size: 11.5px;
+      margin-top: 2px;
+      line-height: 1.35
+    }
+
+    /* ---------- legend ---------- */
+    .ramp {
+      height: 9px;
+      border-radius: 2px;
+      margin: 2px 0 7px;
+      background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4))
+    }
+
+    .ends {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .key {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 13px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4
+    }
+
+    .swatch {
+      width: 26px;
+      height: 15px;
+      border-radius: 2px;
+      flex: none;
+      border: 1px solid var(--line)
+    }
+
+    #hatchKey {
+      background: var(--r3)
+    }
+
+    #nodataKey {
+      background: #1A2226
+    }
+
+    /* ---------- detail ---------- */
+    .place {
+      font-family: var(--mono);
+      font-size: 23px;
+      letter-spacing: .02em;
+      margin: 0
+    }
+
+    .placesub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 3px 0 0
+    }
+
+    .band {
+      margin: 19px 0 4px
+    }
+
+    .bandtrack {
+      position: relative;
+      height: 30px;
+      border-radius: 3px;
+      background: #111A1D;
+      border: 1px solid var(--line);
+      overflow: hidden
+    }
+
+    .bandspan {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--r3);
+      opacity: .36
+    }
+
+    .bandmed {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 2px;
+      background: var(--r4)
+    }
+
+    .bandscale {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+      margin-top: 5px
+    }
+
+    .bandnote {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 9px 0 0
+    }
+
+    .bandnote b {
+      color: var(--text);
+      font-weight: 500
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 19px
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 6px 0;
+      font-size: 12.5px;
+      border-bottom: 1px solid #1B2529
+    }
+
+    th {
+      font-weight: 400;
+      color: var(--muted)
+    }
+
+    td {
+      font-family: var(--mono);
+      text-align: right;
+      color: var(--text)
+    }
+
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: 0
+    }
+
+    .flag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #E4B25C;
+      border: 1px solid #4A3A20;
+      background: #241C10;
+      border-radius: 3px;
+      padding: 3px 7px;
+      margin-top: 14px
+    }
+
+    .empty {
+      color: var(--dim);
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 18px 24px 24px;
+      font-size: 11.5px;
+      color: var(--dim);
+      line-height: 1.55
+    }
+
+    /* ---------- map ---------- */
+    #map {
+      position: relative;
+      height: 100%
+    }
+
+    .maplibregl-ctrl-attrib {
+      background: rgba(15, 22, 25, .86) !important;
+      font-family: var(--sans) !important;
+      font-size: 10.5px !important
+    }
+
+    .maplibregl-ctrl-attrib a {
+      color: var(--dim) !important
+    }
+
+    #hover {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      padding: 6px 9px;
+      background: rgba(10, 15, 17, .94);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--text);
+      transform: translate(12px, 12px);
+      display: none;
+      white-space: nowrap
+    }
+
+    #hover span {
+      color: var(--r4)
+    }
+
+    #boot {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      z-index: 20;
+      background: var(--ink);
+      text-align: center;
+      padding: 32px
+    }
+
+    #boot .inner {
+      max-width: 46ch
+    }
+
+    #boot h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 21px;
+      margin: 0 0 10px
+    }
+
+    #boot p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 8px
+    }
+
+    #boot code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: #111A1D;
+      padding: 2px 6px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-top: 4px
+    }
+
+    @media (max-width:900px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 46vh 1fr
+      }
+
+      #rail {
+        order: 2;
+        border-right: 0;
+        border-top: 1px solid var(--line)
+      }
+
+      #map {
+        order: 1
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <aside id="rail">
+    <header class="pad">
+      <h1>Where California<br>runs <em>short</em> of care</h1>
+      <p class="sub">A composite index across 1,389 ZIP code areas, combining
+        healthcare supply, health burden and access barriers. Shown with its
+        uncertainty, not without it.</p>
+    </header>
+
+    <section class="pad">
+      <p class="eyebrow">Showing</p>
+      <div class="layers" id="layers"></div>
+    </section>
+
+    <section class="pad">
+      <p class="eyebrow" id="legendTitle">Scale</p>
+      <div class="ramp"></div>
+      <div class="ends"><span id="lo">—</span><span id="hi">—</span></div>
+      <div class="key"><span class="swatch" id="hatchKey"></span>
+        <span>Hatched: rank interval too wide to place this area confidently</span>
+      </div>
+      <div class="key"><span class="swatch" id="nodataKey"></span>
+        <span>No data: too few residents or deaths to estimate</span>
+      </div>
+    </section>
+
+    <section class="pad" id="detail">
+      <p class="eyebrow">Selected area</p>
+      <p class="empty">Click any area on the map to see its rank, the range that
+        rank could plausibly take, and the measurements behind it.</p>
+    </section>
+
+    <footer>
+      Deaths CDPH 2019–24 · Prevalence CDC PLACES 2025 · Population &amp; coverage
+      ACS 2020–24 · Providers NPPES · Health centres HRSA · Boundaries TIGER 2025.
+      Access uses straight-line distance, so travel time is understated in
+      mountainous and coastal areas.
+    </footer>
+  </aside>
+
+  <div id="map">
+    <div id="hover"></div>
+    <div id="boot">
+      <div class="inner">
+        <h2>Waiting for the tiles</h2>
+        <p>This page reads <code>medivu.pmtiles</code> from the same folder using HTTP
+          range requests. Opening it with <code>file://</code> will not work, and neither
+          will <code>python -m http.server</code>, which ignores the Range header.</p>
+        <p>Serve the folder with the range-capable server:</p>
+        <p><code>python web/serve.py</code></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/pmtiles@3.0.6/dist/pmtiles.js"></script>
+  <script>
+    const RAMP = ['#1C262B', '#4A4433', '#7D6B3A', '#B79343', '#F0C86A'];
+    const NO_DATA = '#1A2226';
+
+    /* Each layer declares its own domain and how to phrase itself, so the legend
+       and the readout cannot drift apart.
+
+       IMPORTANT: `stops` must ALWAYS ascend. MapLibre's `interpolate` rejects a
+       descending input domain; setPaintProperty then throws and the map keeps
+       whatever was drawn before, so the switch appears to do nothing. For
+       measures where a LOW value is the bad outcome (rank 1 is the worst area,
+       few providers means scarcity) set `invert` and the colour ramp reverses
+       instead. Bright always means worse. */
+    const LAYERS = [
+      {
+        id: 'prob_worst_decile', name: 'Chance of being among the worst 10%',
+        note: 'The share of simulations placing this area in the bottom decile. The default, because it is the claim the analysis can actually support.',
+        stops: [0, 0.25, 0.5, 0.75, 1], lo: 'never', hi: 'every time',
+        fmt: v => (v * 100).toFixed(0) + '%'
+      },
+      {
+        id: 'rank_equal', name: 'Composite rank (single estimate)',
+        note: 'One number per area, no uncertainty. Included so you can see how much more confident this looks than the evidence warrants.',
+        stops: [1, 250, 600, 1000, 1389], invert: true, lo: 'best', hi: 'worst',
+        fmt: v => '#' + v
+      },
+      {
+        id: 'asmr_per_100k', name: 'Deaths per 100,000, age-adjusted',
+        note: 'All causes, 2019–24, adjusted so an older population does not by itself look unhealthy.',
+        stops: [400, 650, 800, 1000, 1400], lo: '400', hi: '1,400+',
+        fmt: v => Math.round(v).toLocaleString()
+      },
+      {
+        id: 'access_primary_care', name: 'Primary care within reach',
+        note: 'Providers per 100,000 people, weighted by distance and by competition from everyone else nearby.',
+        stops: [40, 150, 230, 300, 400], invert: true, lo: 'plentiful', hi: 'scarce',
+        fmt: v => Math.round(v).toLocaleString()
+      },
+      {
+        id: 'uninsured_pct', name: 'Residents without health cover',
+        note: 'Share of people with no health insurance.',
+        stops: [1, 4, 7, 12, 25], lo: '1%', hi: '25%+',
+        fmt: v => (+v).toFixed(1) + '%'
+      },
+      {
+        id: 'no_vehicle_pct', name: 'Households with no vehicle',
+        note: 'Where care exists but getting to it is the obstacle.',
+        stops: [1, 4, 8, 14, 30], lo: '1%', hi: '30%+',
+        fmt: v => (+v).toFixed(1) + '%'
+      },
+    ];
+
+    const N_ZCTA = 1389;
+    const WIDE = 260;   // rank-interval width above which we hatch
+
+    let map, active = LAYERS[0], selected = null;
+
+    /* ---------- rail: layer switch ---------- */
+    const layersEl = document.getElementById('layers');
+    LAYERS.forEach((L, i) => {
+      const b = document.createElement('button');
+      b.className = 'layer'; b.type = 'button';
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.innerHTML = `<span class="tick">●</span><span>${L.name}<small>${L.note}</small></span>`;
+      b.onclick = () => setLayer(L, b);
+      layersEl.appendChild(b);
+    });
+
+    function setLayer(L, btn) {
+      active = L;
+      [...layersEl.children].forEach(c => c.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      document.getElementById('legendTitle').textContent = L.name;
+      document.getElementById('lo').textContent = L.lo;
+      document.getElementById('hi').textContent = L.hi;
+
+      if (map && map.getLayer('fill')) {
+        // A silent throw here is what made the map look frozen on the previous
+        // layer, so make it loud.
+        try {
+          map.setPaintProperty('fill', 'fill-color', colorExpr(L));
+        } catch (err) {
+          console.error(`layer "${L.id}" paint expression rejected:`, err);
+        }
+      }
+      if (selected) renderDetail(selected);
+    }
+    setLayer(LAYERS[0], layersEl.children[0]);
+
+    /* Interpolate over the layer's own ascending domain. Anything without data
+       falls to a near-background grey, so absence reads as absence rather than
+       as a good result. */
+    function colorExpr(L) {
+      const ramp = L.invert ? [...RAMP].reverse() : RAMP;
+      const e = ['interpolate', ['linear'], ['to-number', ['get', L.id]]];
+      L.stops.forEach((s, i) => e.push(s, ramp[i]));
+      return ['case',
+        ['!', ['has', L.id]], NO_DATA,
+        ['==', ['get', L.id], null], NO_DATA,
+        e];
+    }
+
+    /* ---------- hatch pattern for wide intervals ---------- */
+    function hatch() {
+      const s = 8, c = document.createElement('canvas'); c.width = c.height = s;
+      const x = c.getContext('2d');
+      x.strokeStyle = 'rgba(15,22,25,.62)'; x.lineWidth = 2.4;
+      x.beginPath(); x.moveTo(-s, s); x.lineTo(s, -s);
+      x.moveTo(0, s * 2); x.lineTo(s * 2, 0); x.stroke();
+      return x.getImageData(0, 0, s, s);
+    }
+
+    /* ---------- map ---------- */
+    const boot = document.getElementById('boot');
+    function fail(title, detail) {
+      boot.style.display = 'grid';
+      boot.querySelector('.inner').innerHTML = `<h2>${title}</h2><p>${detail}</p>`;
+    }
+
+    (async function start() {
+      if (typeof pmtiles === 'undefined' || typeof maplibregl === 'undefined')
+        return fail('Libraries did not load',
+          'maplibre-gl or pmtiles could not be fetched from unpkg. Check the network tab.');
+
+      const protocol = new pmtiles.Protocol();
+      maplibregl.addProtocol('pmtiles', protocol.tile);
+
+      // Resolve against the page URL so this works from any subpath.
+      const url = new URL('medivu.pmtiles', location.href).href;
+      const archive = new pmtiles.PMTiles(url);
+      protocol.add(archive);
+
+      let header, meta;
+      try {
+        header = await archive.getHeader();
+        meta = await archive.getMetadata();
+      } catch (e) {
+        return fail('Cannot read the tile archive',
+          `Tried <code>${url}</code> and got: ${e.message}<br><br>
+           Copy <code>medivu.pmtiles</code> next to this file, then serve with
+           <code>python web/serve.py</code> — the built-in http.server does not
+           support range requests.`);
+      }
+
+      // Use the layer name the archive actually contains rather than assuming.
+      const vl = (meta && meta.vector_layers) || [];
+      const srcLayer = vl.length ? vl[0].id : 'zcta';
+      console.log('pmtiles ok —', 'layer:', srcLayer,
+        'zoom', header.minZoom + '-' + header.maxZoom,
+        'layers:', vl.map(l => l.id));
+
+      map = new maplibregl.Map({
+        container: 'map',
+        style: {
+          version: 8, sources: {}, layers: [
+            { id: 'bg', type: 'background', paint: { 'background-color': '#0F1619' } }
+          ]
+        },
+        center: [-119.4, 37.2], zoom: 5.1, minZoom: 3, maxZoom: 12,
+        attributionControl: {
+          compact: true,
+          customAttribution: 'Medi-Vu · CDPH, CDC, Census, HRSA, NPPES'
+        }
+      });
+      map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+
+      map.on('load', () => {
+        map.addImage('hatch', hatch(), { pixelRatio: 2 });
+        map.addSource('zcta', { type: 'vector', url: 'pmtiles://' + url });
+
+        map.addLayer({
+          id: 'fill', type: 'fill', source: 'zcta', 'source-layer': srcLayer,
+          paint: { 'fill-color': colorExpr(active), 'fill-opacity': 0.94 }
+        });
+
+        /* Uncertainty is drawn, not annotated: areas whose rank interval is wide
+           get screened back so confidence is legible across the whole map. */
+        map.addLayer({
+          id: 'uncertain', type: 'fill', source: 'zcta', 'source-layer': srcLayer,
+          filter: ['>', ['coalesce', ['get', 'rank_width'], 0], WIDE],
+          paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0.85 }
+        });
+
+        map.addLayer({
+          id: 'edge', type: 'line', source: 'zcta', 'source-layer': srcLayer,
+          paint: {
+            'line-color': '#0F1619',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.2, 12, 0.9],
+            'line-opacity': 0.55
+          }
+        });
+
+        map.addLayer({
+          id: 'sel', type: 'line', source: 'zcta', 'source-layer': srcLayer,
+          filter: ['==', ['get', 'geo_id'], ''],
+          paint: { 'line-color': '#4FB3A5', 'line-width': 2.1 }
+        });
+
+        if (header.minLon != null) {
+          map.fitBounds([[header.minLon, header.minLat],
+          [header.maxLon, header.maxLat]],
+            { padding: 28, duration: 0 });
+        }
+
+        // Only clear the overlay once features are genuinely rendering.
+        const check = setInterval(() => {
+          if (!map.isSourceLoaded('zcta')) return;
+          clearInterval(check);
+          const n = map.queryRenderedFeatures({ layers: ['fill'] }).length;
+          if (n > 0) boot.style.display = 'none';
+          else fail('Tiles loaded but nothing drew',
+            `Archive layer is <code>${srcLayer}</code>. Zero features rendered at
+             this view. Check the console for the layer list.`);
+        }, 250);
+
+        const tip = document.getElementById('hover');
+        map.on('mousemove', 'fill', e => {
+          map.getCanvas().style.cursor = 'pointer';
+          const p = e.features[0].properties, v = p[active.id];
+          tip.style.display = 'block';
+          tip.style.left = e.point.x + 'px';
+          tip.style.top = e.point.y + 'px';
+          tip.innerHTML = (v == null || v === '')
+            ? `${p.geo_id} &nbsp;<span>no data</span>`
+            : `${p.geo_id} &nbsp;<span>${active.fmt(+v)}</span>`;
+        });
+        map.on('mouseleave', 'fill', () => {
+          map.getCanvas().style.cursor = ''; tip.style.display = 'none';
+        });
+        map.on('click', 'fill', e => {
+          selected = e.features[0].properties;
+          map.setFilter('sel', ['==', ['get', 'geo_id'], selected.geo_id]);
+          renderDetail(selected);
+        });
+      });
+
+      // Log every map error. Silent failures are how the layer switch broke.
+      map.on('error', ev => console.error('maplibre:', ev && ev.error));
+    })();
+
+    /* ---------- selected-area detail ---------- */
+    const ROWS = [
+      ['Deaths per 100k, age-adjusted', 'asmr_per_100k', v => Math.round(v).toLocaleString()],
+      ['Primary care per 100k', 'access_primary_care', v => Math.round(v).toLocaleString()],
+      ['Health centres per 100k', 'access_safety_net', v => (+v).toFixed(1)],
+      ['No health cover', 'uninsured_pct', v => (+v).toFixed(1) + '%'],
+      ['No vehicle', 'no_vehicle_pct', v => (+v).toFixed(1) + '%'],
+      ['COPD', 'copd_pct', v => (+v).toFixed(1) + '%'],
+      ['Diabetes', 'diabetes_pct', v => (+v).toFixed(1) + '%'],
+    ];
+
+    function renderDetail(p) {
+      const el = document.getElementById('detail');
+      const has = p.prob_worst_decile != null && p.prob_worst_decile !== '';
+      const pop = p.population != null ? (+p.population).toLocaleString() : '—';
+
+      if (!has) {
+        el.innerHTML = `<p class="eyebrow">Selected area</p>
+          <p class="place">${p.geo_id}</p>
+          <p class="placesub">${pop} residents</p>
+          <p class="bandnote">No composite score. Either too few residents or too
+          few recorded deaths to estimate a rate that would mean anything.</p>`;
+        return;
+      }
+
+      const p05 = +p.rank_p05, p95 = +p.rank_p95, med = +p.rank_median, w = +p.rank_width;
+      const pct = r => ((N_ZCTA - r) / N_ZCTA) * 100;   // worst rank sits right
+      const left = pct(p95), width = Math.max(pct(p05) - pct(p95), 0.8), medL = pct(med);
+      const prob = (+p.prob_worst_decile * 100).toFixed(0);
+
+      const verdict = (+p.prob_worst_decile >= 0.8)
+        ? `Reliably among the worst-served: it lands in the bottom decile in <b>${prob}%</b> of simulations.`
+        : (+p.prob_worst_decile <= 0.05)
+          ? `Consistently outside the worst decile, in <b>${prob}%</b> of simulations.`
+          : `Uncertain. It reaches the bottom decile in <b>${prob}%</b> of simulations, so its position cannot be stated with confidence.`;
+
+      const rows = ROWS.map(([label, key, fmt]) => {
+        const v = p[key];
+        if (v == null || v === '') return '';
+        return `<tr><th>${label}</th><td>${fmt(v)}</td></tr>`;
+      }).join('');
+
+      el.innerHTML = `
+        <p class="eyebrow">Selected area</p>
+        <p class="place">${p.geo_id}</p>
+        <p class="placesub">${pop} residents</p>
+
+        <div class="band">
+          <div class="bandtrack">
+            <div class="bandspan" style="left:${left}%;width:${width}%"></div>
+            <div class="bandmed" style="left:${medL}%"></div>
+          </div>
+          <div class="bandscale"><span>best of ${N_ZCTA.toLocaleString()}</span><span>worst</span></div>
+        </div>
+        <p class="bandnote">Ranked <b>#${med}</b>, but anywhere from
+          <b>#${p05}</b> to <b>#${p95}</b> is consistent with the data
+          &mdash; a span of ${w} places. ${verdict}</p>
+        ${String(p.low_reliability) === 'true'
+          ? '<span class="flag">Small population — treat with care</span>' : ''}
+        <table>${rows}</table>`;
+    }
+  </script>
+</body>
+
+</html>
