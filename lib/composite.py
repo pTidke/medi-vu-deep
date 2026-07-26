@@ -195,6 +195,48 @@ def weights_expert(scheme: dict[str, float], cols: list[str]) -> dict[str, float
 
 # ---- 6. aggregation ---------------------------------------------------------
 
+#: Fraction of total indicator weight that must be present before a row gets a
+#: score at all. Below it the row is NaN rather than an index built from one
+#: indicator pretending to be the whole thing.
+MIN_COVERAGE = 0.5
+
+
+def complement_geometric_score(
+    p: np.ndarray,
+    w: np.ndarray,
+    *,
+    min_coverage: float = MIN_COVERAGE,
+) -> np.ndarray:
+    """
+    The index's aggregation rule, as one implementation on plain arrays.
+
+    THIS FUNCTION EXISTS BECAUSE THERE USED TO BE TWO OF IT. `build_composite`
+    aggregated with a pandas version of this rule and the Monte Carlo in
+    lib/uncertainty.py aggregated with a numpy version, and the two drifted:
+    they applied the coverage gate to different quantities, so ZCTAs the
+    composite refused to score still came out of the simulation with a rank.
+    Two zero-population ZCTAs were published at 4th worst in California that
+    way. A rule this important gets one implementation, and both callers use it.
+
+    p : (n_rows, n_cols) percentile ranks in (0,1). NaN means "not measured".
+    w : (n_cols,) weights, aligned to p's columns.
+
+    Returns (n_rows,) scores, NaN where present weight is below min_coverage.
+    """
+    present = ~np.isnan(p)
+    covered = present.astype(float) @ w
+
+    # log1p(-p) rather than log(1 - p): more accurate near p = 0, and the clip
+    # keeps p = 1 from producing -inf if a caller ever hands over a closed
+    # interval. percentile_rank already guarantees the open one.
+    logs = np.log1p(-np.clip(np.nan_to_num(p, nan=0.0), 0.0, 1.0 - 1e-12))
+    weighted = (np.where(present, logs, 0.0) * w).sum(axis=1)
+
+    with np.errstate(invalid="ignore", divide="ignore"):
+        score = 1.0 - np.exp(weighted / np.where(covered > 0, covered, np.nan))
+    return np.where(covered >= min_coverage, score, np.nan)
+
+
 def weighted_geometric_mean(
     df: pd.DataFrame,
     weights: dict[str, float],
@@ -236,18 +278,11 @@ def weighted_geometric_mean(
     the whole index.
     """
     cols = list(weights)
-    X = df[cols]
-    W = pd.Series(weights, dtype=float)
-
-    present = X.notna()
-    covered = present.mul(W, axis=1).sum(axis=1)          # weight actually present
-
-    adequacy = np.log(1.0 - X.where(present))
-    weighted = adequacy.mul(W, axis=1).sum(axis=1, skipna=True)
-
-    geo_adequacy = np.exp(weighted / covered.where(covered > 0))
-    out = 1.0 - geo_adequacy
-    return out.where(covered >= min_coverage)
+    w = np.asarray([weights[c] for c in cols], dtype=float)
+    score = complement_geometric_score(
+        df[cols].to_numpy(dtype=float), w, min_coverage=min_coverage,
+    )
+    return pd.Series(score, index=df.index)
 
 
 def weighted_arithmetic_mean(

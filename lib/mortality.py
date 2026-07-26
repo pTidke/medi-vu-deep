@@ -16,6 +16,7 @@ returned for the accessibility model to consume.
 """
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 from lib.contracts import zcta_mortality
 from lib.validate import validate
@@ -86,12 +87,23 @@ def deaths_to_tract(deaths_by_zip_band: pd.DataFrame,
 def standardize(deaths_by_band: dict[str, float],
                 pop_by_band: dict[str, float],
                 per: int = 100_000) -> float:
-    """Direct standardization on the COMBINED partition."""
+    """
+    Direct standardization on the COMBINED partition.
+
+    Returns NaN when no band carries any population: with a zero denominator
+    there is no rate, and reporting 0.0 would claim the best mortality in the
+    state. See lib/deaths.age_standardized_rate for the same rule and the two
+    ZCTAs that made it necessary.
+    """
     rate = 0.0
+    covered = 0.0
     for band in COMBINED_BANDS:
         pop = pop_by_band.get(band, 0)
         if pop and pop > 0:
             rate += (deaths_by_band.get(band, 0) / pop) * STANDARD_WEIGHTS_COMBINED[band]
+            covered += STANDARD_WEIGHTS_COMBINED[band]
+    if covered == 0.0:
+        return float(np.nan)
     return rate * per
 
 

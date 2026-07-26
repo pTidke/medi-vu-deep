@@ -1,0 +1,189 @@
+"""
+Guards for the gold layer.
+
+These exist because of one incident. Two ZCTAs with no residents — an airport
+and a studio backlot — were published at 4th worst in California. Nothing was
+broken in a way any test could see: each stage did what it said, and the
+numbers looked like numbers. Three separate things had to be true at once.
+
+  1. A rate with a zero denominator was written as 0.0 rather than NaN, and 0.0
+     is not "unknown", it is the best mortality rate on the scale.
+  2. The contract on that column said nullable=False, so the honest value was
+     the one the schema forbade.
+  3. The composite and the Monte Carlo each had their own copy of the
+     aggregation rule, and only one of them refused to score the row.
+
+Each test below pins one of those, plus the invariants the new gold contracts
+enforce. They are cheap; the failure they prevent was not.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+from pandera.errors import SchemaError, SchemaErrors
+
+from lib.composite import (
+    MIN_COVERAGE,
+    complement_geometric_score,
+    weighted_geometric_mean,
+)
+from lib.contracts import (
+    supply_by_zip,
+    zcta_composite,
+    zcta_hotspots,
+    zcta_mortality,
+    zcta_uncertainty,
+)
+from lib.deaths import age_standardized_rate
+from lib.mortality import standardize
+from lib.standard_population import CDPH_AGE_BANDS
+
+
+# ---- 1. a rate needs a denominator ------------------------------------------
+
+def test_age_standardized_rate_is_nan_without_any_population():
+    # The airport case: deaths recorded, nobody living there. There is no rate,
+    # and 0.0 would be the best possible one.
+    counts = {b: 0 for b in CDPH_AGE_BANDS}
+    counts["45-54 years"] = 20
+    pop = {b: 0 for b in CDPH_AGE_BANDS}
+    assert np.isnan(age_standardized_rate(counts, pop))
+
+
+def test_combined_partition_standardize_is_nan_without_any_population():
+    assert np.isnan(standardize({"45-54 years": 20.0}, {}))
+
+
+def test_a_genuine_zero_rate_is_still_zero():
+    # Population present, no deaths. That is a real rate of zero and must not
+    # be confused with the undefined case above.
+    assert standardize({}, {"25-34 years": 5_000.0}) == 0.0
+
+
+# ---- 2. the contract must permit the honest value ---------------------------
+
+def test_zcta_mortality_accepts_a_null_rate():
+    df = pd.DataFrame({
+        "geo_id": ["94128"],
+        "asmr_per_100k": [np.nan],
+        "deaths_pooled": [20.0],
+        "population": [0.0],
+        "low_reliability": [True],
+    })
+    zcta_mortality.validate(df)   # must not raise
+
+
+# ---- 3. one aggregation rule, one scored universe ---------------------------
+
+def test_monte_carlo_and_composite_share_one_implementation():
+    # Not a behavioural check: an identity check. lib.uncertainty imports this
+    # exact function, so the two paths cannot drift again.
+    from lib import uncertainty
+    assert uncertainty.complement_geometric_score is complement_geometric_score
+
+
+def test_below_min_coverage_scores_nan_not_a_number():
+    # One indicator present out of four, so 0.25 of the weight. Under the gate,
+    # so there is no score — rather than an index built from a quarter of itself.
+    p = np.array([[0.9, np.nan, np.nan, np.nan]])
+    w = np.full(4, 0.25)
+    assert np.isnan(complement_geometric_score(p, w)[0])
+
+
+def test_at_min_coverage_a_score_is_produced():
+    p = np.array([[0.9, 0.9, np.nan, np.nan]])
+    w = np.full(4, 0.25)
+    got = complement_geometric_score(p, w)[0]
+    assert np.isfinite(got)
+    assert MIN_COVERAGE == 0.5
+
+
+def test_kernel_matches_the_documented_worked_example():
+    # The same pair the methodology page quotes: identical arithmetic means,
+    # and the complement form must rank the catastrophe worse.
+    df = pd.DataFrame({"x": [0.5, 0.9], "y": [0.5, 0.1]})
+    got = weighted_geometric_mean(df, {"x": 0.5, "y": 0.5})
+    assert got.iloc[0] == pytest.approx(0.5)
+    assert got.iloc[1] == pytest.approx(0.7)
+
+
+# ---- gold contracts ---------------------------------------------------------
+
+def _interval_frame(**over) -> pd.DataFrame:
+    df = pd.DataFrame({
+        "geo_id": ["90001", "90002"],
+        "rank_median": [10.0, 500.0],
+        "rank_p05": [5.0, 400.0],
+        "rank_p95": [20.0, 600.0],
+        "rank_width": [15.0, 200.0],
+        "prob_worst_decile": [0.9, 0.1],
+        "population": [1000.0, 2000.0],
+        "low_reliability": [False, False],
+    })
+    return df.assign(**over)
+
+
+def test_uncertainty_contract_accepts_a_well_formed_frame():
+    zcta_uncertainty.validate(_interval_frame())
+
+
+def test_uncertainty_contract_accepts_a_wholly_absent_interval():
+    # An unscorable ZCTA is a fact, not a violation — as long as every interval
+    # column is absent together.
+    df = _interval_frame()
+    cols = ["rank_median", "rank_p05", "rank_p95", "rank_width", "prob_worst_decile"]
+    df.loc[0, cols] = np.nan
+    zcta_uncertainty.validate(df)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("rank_median", [900.0, 500.0]),      # median outside its own interval
+    ("prob_worst_decile", [1.4, 0.1]),    # not a probability
+    ("rank_width", [-3.0, 200.0]),        # negative span
+])
+def test_uncertainty_contract_rejects_impossible_intervals(field, value):
+    with pytest.raises((SchemaError, SchemaErrors)):
+        zcta_uncertainty.validate(_interval_frame(**{field: value}), lazy=True)
+
+
+def test_uncertainty_contract_rejects_half_an_interval():
+    # A median with no bounds would render as a confident point estimate, which
+    # is the one claim this project exists not to make.
+    with pytest.raises((SchemaError, SchemaErrors)):
+        zcta_uncertainty.validate(_interval_frame(rank_p05=[np.nan, 400.0]), lazy=True)
+
+
+def test_hotspots_contract_rejects_an_unknown_cluster_class():
+    df = pd.DataFrame({
+        "geo_id": ["90001"], "gi_star": [2.0], "p_adjusted": [0.01],
+        "cluster": ["hot"], "consensus": ["warm"],
+        "n_hot": [5], "n_cold": [0],
+    })
+    with pytest.raises((SchemaError, SchemaErrors)):
+        zcta_hotspots.validate(df, lazy=True)
+
+
+def test_composite_contract_rejects_a_score_outside_the_unit_interval():
+    df = pd.DataFrame({
+        "geo_id": ["90001"], "population": [100.0], "low_reliability": [False],
+        "score_equal": [1.4], "rank_equal": [1.0],
+        "score_pca": [0.5], "rank_pca": [1.0],
+        "score_expert": [0.5], "rank_expert": [1.0],
+    })
+    with pytest.raises((SchemaError, SchemaErrors)):
+        zcta_composite.validate(df, lazy=True)
+
+
+def test_supply_contract_rejects_duplicate_zips():
+    # A duplicated key fans out on the downstream join and silently doubles
+    # capacity for that ZIP.
+    df = pd.DataFrame({"zip5": ["90001", "90001"], "capacity": [3.0, 4.0]})
+    with pytest.raises((SchemaError, SchemaErrors)):
+        supply_by_zip.validate(df, lazy=True)
+
+
+def test_supply_contract_rejects_a_zero_capacity_row():
+    df = pd.DataFrame({"zip5": ["90001"], "capacity": [0.0]})
+    with pytest.raises((SchemaError, SchemaErrors)):
+        supply_by_zip.validate(df, lazy=True)

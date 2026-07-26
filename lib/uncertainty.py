@@ -49,7 +49,7 @@ import pandas as pd
 
 from lib.deaths import read_deaths, reconstruct_complementary, SUPPRESSED_MIDPOINT
 from lib.mortality import COMBINE_MAP, COMBINED_BANDS, STANDARD_WEIGHTS_COMBINED
-from lib.composite import percentile_rank, winsorize
+from lib.composite import complement_geometric_score, percentile_rank, winsorize
 
 # DiscreteUniform{1..10}: mean 5.5, variance (10^2 - 1)/12 = 8.25
 SUPPRESSION_MEAN = 5.5
@@ -248,7 +248,6 @@ def monte_carlo_ranks(
     n_worst = max(1, int(round(n_zcta * worst_decile_frac)))
 
     ranks = np.empty((n_draws, n_zcta), dtype=float)
-    in_worst = np.zeros(n_zcta, dtype=float)
 
     for i in range(n_draws):
         p = np.empty((n_zcta, len(cols)), dtype=float)
@@ -260,28 +259,37 @@ def monte_carlo_ranks(
             else:
                 p[:, order[c]] = fixed[c]
 
-        w = w_draws[i]
-        present = ~np.isnan(p)
-        covered = (present * w).sum(axis=1)
-        logs = np.log1p(-np.clip(np.nan_to_num(p, nan=0.0), 0, 1 - 1e-12))
-        weighted = (np.where(present, logs, 0.0) * w).sum(axis=1)
-        with np.errstate(invalid="ignore", divide="ignore"):
-            score = 1.0 - np.exp(weighted / np.where(covered > 0, covered, np.nan))
-        score = np.where(covered >= 0.5, score, np.nan)
+        # Same aggregation the composite uses, from the same function. An
+        # unscorable ZCTA comes back NaN here exactly as it does there.
+        score = complement_geometric_score(p, w_draws[i])
 
-        # rank 1 = most underserved
-        r = pd.Series(score).rank(ascending=False, method="min").to_numpy(float)
-        ranks[i] = r
-        in_worst += (r <= n_worst).astype(float)
+        # rank 1 = most underserved; NaN scores keep a NaN rank
+        ranks[i] = pd.Series(score).rank(ascending=False, method="min").to_numpy(float)
 
-    return pd.DataFrame({
-        "geo_id": indicators.index,
-        "rank_median": np.nanmedian(ranks, axis=0),
-        "rank_p05": np.nanpercentile(ranks, 5, axis=0),
-        "rank_p95": np.nanpercentile(ranks, 95, axis=0),
-        "rank_width": np.nanpercentile(ranks, 95, axis=0) - np.nanpercentile(ranks, 5, axis=0),
-        "prob_worst_decile": in_worst / n_draws,
-    })
+    # Probability is conditional on the draws where the ZCTA was scorable at
+    # all. Dividing by n_draws would quietly report "never in the worst decile"
+    # for a ZCTA that was never rankable, which is a different claim.
+    scored = np.isfinite(ranks)
+    n_scored = scored.sum(axis=0)
+    in_worst = (scored & (ranks <= n_worst)).sum(axis=0)
+
+    with np.errstate(invalid="ignore"):
+        out = pd.DataFrame({
+            "geo_id": indicators.index,
+            "rank_median": np.nanmedian(ranks, axis=0),
+            "rank_p05": np.nanpercentile(ranks, 5, axis=0),
+            "rank_p95": np.nanpercentile(ranks, 95, axis=0),
+            "rank_width": (np.nanpercentile(ranks, 95, axis=0)
+                           - np.nanpercentile(ranks, 5, axis=0)),
+            "prob_worst_decile": np.where(n_scored > 0, in_worst / n_scored, np.nan),
+        })
+
+    # A ZCTA scorable in only a handful of draws has a median drawn from those
+    # few, which reads as a confident estimate. Require a majority.
+    thin = n_scored < n_draws / 2
+    out.loc[thin, ["rank_median", "rank_p05", "rank_p95",
+                   "rank_width", "prob_worst_decile"]] = np.nan
+    return out
 
 
 # ---- catchment-size uncertainty in the supply layer -------------------------
@@ -298,27 +306,69 @@ def monte_carlo_ranks(
 # and no single distance catchment is correct statewide. Resampling sigma widens
 # the interval honestly but does not fix that; drive-time routing does.
 
+def draw_prevalence(
+    point: np.ndarray,
+    se: np.ndarray,
+    *,
+    n_draws: int,
+    rng: np.random.Generator | None = None,
+) -> np.ndarray:
+    """
+    Return an (n_draws, n_zcta) array of chronic-disease prevalence draws.
+
+    PLACES prevalence is MODELLED, not measured: a small-area estimate from
+    BRFSS with its own credible interval, which the release publishes and which
+    this project previously discarded. Treating the point estimate as exact made
+    the rank intervals narrower than the evidence supports, and narrowest
+    exactly where the model is least sure.
+
+    Normal on the prevalence scale, truncated at zero. Prevalence is a
+    percentage and a normal draw can wander below it; clipping is the honest
+    floor because a negative prevalence is not a wider interval, it is an
+    impossible value. The upper end needs no clip at these magnitudes — the
+    largest published estimate here is far from 100.
+
+    A ZCTA with no published standard error keeps its point estimate in every
+    draw. That is deliberate: it contributes no width rather than an invented
+    one, which keeps the intervals a lower bound in the same direction as
+    everything else this pipeline does not yet propagate.
+    """
+    rng = rng or np.random.default_rng()
+    point = np.asarray(point, dtype=float)
+    se = np.nan_to_num(np.asarray(se, dtype=float), nan=0.0)
+    draws = rng.normal(point[None, :], se[None, :], size=(n_draws, point.size))
+    return np.maximum(draws, 0.0)
+
+
 SIGMA_LOG_SD = 0.20   # 90% of draws land within roughly 0.72x to 1.39x of base
 
 
 def draw_sigma(
-    base_km: float,
+    base: float,
     *,
     n_draws: int,
     log_sd: float = SIGMA_LOG_SD,
     rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """
-    Lognormal draws for the catchment sigma, centred on `base_km`.
+    Lognormal draws for the catchment sigma, centred on `base`.
 
     Lognormal rather than normal because sigma is a positive scale parameter: a
     catchment twice as wide and one half as wide are equally plausible
     departures, which is multiplicative, not additive. The default log_sd of 0.20
-    puts a 90% interval at roughly 10.8-20.8km around a 15km base, which is the
-    band the sensitivity sweep showed as defensible.
+    puts a 90% interval at roughly 0.72x to 1.39x the base — 10.8-20.8km around
+    a 15km base, the band the sensitivity sweep showed as defensible.
+
+    THE SPREAD TRANSFERS ACROSS UNITS AND THE CENTRE DOES NOT. Because the
+    prior is multiplicative, that same log_sd means the same +/-39% whether the
+    base is kilometres or minutes, so moving the model to drive time does not
+    require re-justifying the width. The base itself does have to move: see
+    lib.accessibility.SIGMA_MINUTES. This parameter was named base_km, which
+    would have made a minutes value look like a kilometres one at every call
+    site.
     """
     rng = rng or np.random.default_rng()
-    return np.exp(rng.normal(np.log(base_km), log_sd, size=n_draws))
+    return np.exp(rng.normal(np.log(base), log_sd, size=n_draws))
 
 
 def population_rollup_matrix(
@@ -368,15 +418,20 @@ def draw_access(
     """
     (n_draws, n_zcta) accessibility, one row per sigma draw.
 
-    D is the precomputed sparse DISTANCE matrix from
-    lib.accessibility.distance_matrix, built once at the widest cutoff. Each draw
-    only re-applies the decay to D.data and runs two sparse matvecs, so the cost
-    per draw is milliseconds rather than the seconds a BallTree rebuild would take.
+    D is the precomputed sparse TRAVEL COST matrix — kilometres from
+    lib.accessibility.distance_matrix, or minutes from the cached OSRM matrix.
+    `sigmas` must be in the same unit as D; the caller owns that, because
+    nothing here can tell the two apart and a 25.5 read as kilometres is a
+    plausible number and a different model.
+
+    Built once at the widest reach. Each draw only re-applies the decay to
+    D.data and runs two sparse matvecs, so the cost per draw is milliseconds
+    rather than the seconds a rebuild would take.
     """
-    from lib.accessibility import weights_from_distances, e2sfca
+    from lib.accessibility import weights_from_travel, e2sfca
 
     out = np.empty((len(sigmas), rollup.shape[0]), dtype=float)
     for i, s in enumerate(sigmas):
-        W = weights_from_distances(D, decay=decay, sigma_km=float(s))
+        W = weights_from_travel(D, decay=decay, sigma=float(s))
         out[i] = rollup @ e2sfca(demand_pop, supply_capacity, W)
     return out

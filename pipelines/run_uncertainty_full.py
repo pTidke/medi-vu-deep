@@ -8,22 +8,31 @@ Supersedes run_uncertainty.py, which held the supply layer fixed.
 WHY THIS EXISTS
 Once supply entered the composite, the top ranks became almost entirely remote
 rural ZCTAs, and that ordering is driven by the accessibility indicators. Those
-depend on a catchment sigma that is a judgment call: the sensitivity sweep showed
-ZCTA rank agreement of 0.98 at 12.5km and 0.94 at 15km against a 10km reference,
-falling to 0.85 at 20km. Holding sigma fixed would treat the least certain input
+depend on a catchment sigma that is a judgment call: the sensitivity sweep shows
+ZCTA rank agreement of 0.98 at 1.25x and 0.93 at 1.5x the reference catchment,
+falling to 0.85 at 2x. Holding sigma fixed would treat the least certain input
 as exact, directly underneath the headline result.
 
 WHAT IS PROPAGATED NOW
   1. Poisson sampling variation in death counts
   2. Suppression-interval uncertainty in imputed death cells
-  3. CATCHMENT SIZE, lognormal around the base sigma (new)
+  3. Catchment size, lognormal around the base sigma
   4. Weight-scheme uncertainty, Dirichlet around the base scheme
+  5. PLACES model credible intervals on chronic-disease prevalence
+
+THE TRAVEL MODEL MUST MATCH run_supply
+--travel drivetime resamples the catchment over the cached OSRM matrix, in
+minutes; --travel haversine does it over straight-line distance, in kilometres.
+Mixing them — a drive-time point estimate with a straight-line interval — would
+produce an interval that describes a model the index does not use, which is a
+harder error to notice than an outright crash.
 
 STILL NOT PROPAGATED (so intervals remain a lower bound)
-  ACS margins of error, PLACES model confidence intervals, ZIP-to-tract
-  allocation uncertainty, and the systematic error from using straight-line
-  distance as a proxy for travel time. That last one is not random and cannot be
-  fixed by resampling: only drive-time routing addresses it.
+  ACS margins of error, and ZIP-to-tract allocation uncertainty.
+
+  The systematic error from straight-line distance used to head this list. It
+  is gone: routing removed it rather than widening around it, which resampling
+  never could, because a bias is not a variance.
 """
 from __future__ import annotations
 
@@ -35,8 +44,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from lib.contracts import zcta_uncertainty
+from lib.validate import validate
 
 SILVER = ROOT / "data" / "silver"
 GOLD = ROOT / "data" / "gold"
@@ -56,22 +69,37 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--draws", type=int, default=500)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--sigma", type=float, default=15.0)
+    ap.add_argument("--travel", choices=["drivetime", "haversine"],
+                    default="drivetime",
+                    help="must match what run_supply used, or the point estimate "
+                         "and its interval describe different models")
+    ap.add_argument("--sigma", type=float, default=None,
+                    help="base catchment; minutes for drivetime, km for haversine")
     ap.add_argument("--cutoff", type=float, default=120.0,
-                    help="distance matrix cutoff; must cover the widest sigma draw")
+                    help="haversine matrix cutoff; must cover the widest sigma draw")
     args = ap.parse_args()
 
+    from lib.accessibility import SIGMA_KM, SIGMA_MINUTES
+    drivetime = args.travel == "drivetime"
+    base_sigma = args.sigma if args.sigma is not None else (
+        SIGMA_MINUTES if drivetime else SIGMA_KM)
+    unit = "min" if drivetime else "km"
+    print(f"travel model: {args.travel}  (base sigma {base_sigma:g} {unit})")
+
     _load_dotenv()
-    os.environ.setdefault("MEDIVU_VALIDATE", "lazy")
+    # This writes a published gold table, so a contract violation halts the
+    # run rather than being logged and shipped. Override for exploration.
+    os.environ.setdefault("MEDIVU_VALIDATE", "strict")
     data_root = Path(os.environ.get("MEDIVU_DATA", Path.home() / "Downloads" / "datasets"))
     rng = np.random.default_rng(args.seed)
 
     from lib.accessibility import distance_matrix
+    from pipelines.run_drivetime import load_cached
     from lib.geography import load_tract_centroids
     from lib.mortality import COMBINE_MAP
     from lib.spatial import build_tract_zcta, build_zcta_centroids
     from lib.uncertainty import (
-        build_zcta_band_table, pivot_bands, draw_asmr,
+        build_zcta_band_table, pivot_bands, draw_asmr, draw_prevalence,
         draw_sigma, draw_access, population_rollup_matrix, monte_carlo_ranks,
     )
     from pipelines.ingest.load_acs import load_population_by_age
@@ -106,6 +134,11 @@ def main() -> int:
 
     # ---- supply draws ------------------------------------------------------
     demand = load_tract_centroids(str(data_root / "CenPop2020_Mean_TR.txt"))
+    # Same filter run_drivetime applied before routing. The cached matrix is
+    # row-aligned to THAT frame, and the manifest check below would reject a
+    # mismatch, but rebuilding the rollup from a different frame would be a
+    # quieter error: every array here derives from these rows.
+    demand = demand.dropna(subset=["longitude", "latitude"])
     zcta_cent = build_zcta_centroids(
         str(data_root / "CenPop2020_Mean_TR.txt"), tract_zcta
     )
@@ -115,20 +148,45 @@ def main() -> int:
     ridx = {z: i for i, z in enumerate(zctas_r)}
     col_take = [ridx.get(z, -1) for z in target]
 
-    sigmas = draw_sigma(args.sigma, n_draws=args.draws, rng=rng)
-    print(f"sigma draws: median {np.median(sigmas):.1f}km  "
-          f"90% band {np.percentile(sigmas, 5):.1f}-{np.percentile(sigmas, 95):.1f}km")
+    sigmas = draw_sigma(base_sigma, n_draws=args.draws, rng=rng)
+    print(f"sigma draws: median {np.median(sigmas):.1f}{unit}  "
+          f"90% band {np.percentile(sigmas, 5):.1f}-"
+          f"{np.percentile(sigmas, 95):.1f}{unit}")
 
     access_draws = {}
-    for name, fname in [("access_primary_care", "supply_primary_care.parquet"),
-                        ("access_safety_net", "supply_health_centers.parquet")]:
+    for name, layer, fname in [
+        ("access_primary_care", "primary_care", "supply_primary_care.parquet"),
+        ("access_safety_net", "safety_net", "supply_health_centers.parquet"),
+    ]:
         placed = place_at_zcta_centroids(pd.read_parquet(SILVER / fname), zcta_cent)
-        print(f"computing {name} distance matrix (cutoff {args.cutoff:.0f}km)...")
-        Dm = distance_matrix(
-            demand[["longitude", "latitude"]].to_numpy(float),
-            placed[["longitude", "latitude"]].to_numpy(float),
-            cutoff_km=args.cutoff,
-        )
+
+        if drivetime:
+            # The same cached matrix run_supply used. Resampling the catchment
+            # over straight-line distance while the point estimate came from
+            # road routing would make the interval describe a model the index
+            # does not use — the point estimate and its uncertainty have to be
+            # answers about the same thing.
+            clean = placed.dropna(subset=["longitude", "latitude", "capacity"])
+            clean = clean[clean["capacity"] > 0]
+            Dm = load_cached(
+                layer,
+                demand[["longitude", "latitude"]].to_numpy(float),
+                clean[["longitude", "latitude"]].to_numpy(float),
+            )
+            if Dm is None:
+                print(f"no cached drive-time matrix for '{layer}'; "
+                      f"run `make drivetime` or pass --travel haversine")
+                return 3
+            placed = clean
+            print(f"{name}: drive-time matrix, {Dm.nnz:,} routed pairs")
+        else:
+            print(f"computing {name} distance matrix (cutoff {args.cutoff:.0f}km)...")
+            Dm = distance_matrix(
+                demand[["longitude", "latitude"]].to_numpy(float),
+                placed[["longitude", "latitude"]].to_numpy(float),
+                cutoff_km=args.cutoff,
+            )
+
         a = draw_access(Dm, tract_pop, placed["capacity"].to_numpy(float), M, sigmas)
         aligned = np.full((args.draws, len(target)), np.nan)
         for j, ci in enumerate(col_take):
@@ -158,13 +216,50 @@ def main() -> int:
     ind["access_primary_care"] = -ind["access_primary_care"]
     ind["access_safety_net"] = -ind["access_safety_net"]
 
-    draws = {"asmr_per_100k": asmr_df.to_numpy(), **access_draws}
+    # ---- prevalence draws --------------------------------------------------
+    # PLACES is modelled, not measured, and the release publishes the model's
+    # own 95% interval. Holding the point estimate fixed treated a small-area
+    # model output as if it were an observation, and did so hardest in small
+    # areas, where the model is least sure and the interval was already
+    # narrowest. Requires a places table built with with_ci=True.
+    places_draws = {}
+    for col in ("copd_pct", "diabetes_pct"):
+        se_col = f"{col}_se"
+        if se_col not in places.columns:
+            print(f"  {col}: no published standard error in the gold table; "
+                  f"held fixed (rerun `make places` to propagate it)")
+            continue
+        se = places[se_col].reindex(target).to_numpy(float)
+        places_draws[col] = draw_prevalence(
+            ind[col].to_numpy(float), se, n_draws=args.draws, rng=rng)
+        print(f"  {col}: median published SE "
+              f"{np.nanmedian(se):.2f} percentage points")
+
+    draws = {"asmr_per_100k": asmr_df.to_numpy(), **access_draws, **places_draws}
     weights = {c: 1 / len(ind.columns) for c in ind.columns}
 
     print("recomputing the composite per draw...")
     res = monte_carlo_ranks(ind, draws, weights, rng=rng)
     res = res.merge(comp[["population", "low_reliability", "rank_equal"]].reset_index(),
                     on="geo_id", how="left")
+
+    # The composite and the simulation must agree on which ZCTAs are scorable.
+    # They did not once: both aggregate with the same rule but each had its own
+    # copy of it, and two zero-population ZCTAs the composite refused to score
+    # came out of the simulation ranked 4th worst in California. They share one
+    # implementation now (lib.composite.complement_geometric_score), and this
+    # asserts the property that implementation exists to guarantee.
+    scored = set(comp.index[comp["score_equal"].notna()].astype(str))
+    ranked = set(res.loc[res["rank_median"].notna(), "geo_id"].astype(str))
+    if scored != ranked:
+        raise ValueError(
+            "composite-scored and Monte-Carlo-ranked ZCTAs disagree: "
+            f"scored not ranked {sorted(scored - ranked)[:10]}, "
+            f"ranked not scored {sorted(ranked - scored)[:10]}"
+        )
+    print(f"scored universe agrees between composite and simulation: {len(ranked)} ZCTAs")
+
+    res = validate(res, zcta_uncertainty, layer="gold", source="zcta_uncertainty")
     res.to_parquet(GOLD / "zcta_composite_uncertainty_full.parquet", index=False)
     print(f"\nwrote {GOLD / 'zcta_composite_uncertainty_full.parquet'}")
 
