@@ -2,39 +2,39 @@
   "width_by_population_quartile": [
     {
       "quartile": "smallest",
-      "mean_width": 242.0,
-      "median_width": 232.0,
+      "mean_width": 275.0,
+      "median_width": 282.0,
       "n": 341
     },
     {
       "quartile": "small",
-      "mean_width": 260.0,
-      "median_width": 251.0,
+      "mean_width": 304.0,
+      "median_width": 307.0,
       "n": 341
     },
     {
       "quartile": "large",
-      "mean_width": 252.0,
-      "median_width": 253.0,
+      "mean_width": 286.0,
+      "median_width": 292.0,
       "n": 340
     },
     {
       "quartile": "largest",
-      "mean_width": 248.0,
-      "median_width": 244.0,
+      "mean_width": 267.0,
+      "median_width": 264.0,
       "n": 341
     }
   ],
   "rural_finding": {
     "small_under_6k": {
       "n": 251,
-      "n_reliably_worst": 77,
-      "share": 0.3068
+      "n_reliably_worst": 73,
+      "share": 0.2908
     },
     "large_6k_plus": {
       "n": 1112,
-      "n_reliably_worst": 19,
-      "share": 0.0171
+      "n_reliably_worst": 17,
+      "share": 0.0153
     }
   },
   "propagated": [
@@ -42,10 +42,11 @@
     "Suppression interval on imputed death cells (1-10 per cell)",
     "Catchment size for the accessibility layer (lognormal around a 25.5-minute drive)",
     "Weight-scheme choice (Dirichlet around the base scheme)",
-    "PLACES model credible intervals on chronic-disease prevalence"
+    "PLACES model credible intervals on chronic-disease prevalence",
+    "ACS margins of error on the uninsured and no-vehicle shares"
   ],
   "not_propagated": [
-    "ACS margins of error",
+    "ACS margins of error on the age-standardisation denominators",
     "ZIP-to-tract allocation uncertainty"
   ],
   "note": "Intervals are a lower bound on total uncertainty. Straight-line distance used to head the second list and no longer appears on it: accessibility is now measured over road drive times, which removes that error rather than widening around it. A bias is not a variance, and resampling could never have fixed it.",

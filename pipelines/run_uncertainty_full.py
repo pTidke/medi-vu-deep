@@ -235,7 +235,26 @@ def main() -> int:
         print(f"  {col}: median published SE "
               f"{np.nanmedian(se):.2f} percentage points")
 
-    draws = {"asmr_per_100k": asmr_df.to_numpy(), **access_draws, **places_draws}
+    # ---- barrier draws -----------------------------------------------------
+    # ACS is a survey. Uninsured share and no-vehicle share were carried as if
+    # counted, which understated the intervals most in small areas — the same
+    # places the rural finding lives in, so the finding was being tested
+    # against a narrower band than the evidence supports.
+    barrier_draws = {}
+    for col in ("uninsured_pct", "no_vehicle_pct"):
+        se_col = f"{col}_se"
+        if se_col not in barriers.columns:
+            print(f"  {col}: no margin in the gold table; held fixed "
+                  f"(rerun `make barriers` to propagate it)")
+            continue
+        se = barriers[se_col].reindex(target).to_numpy(float)
+        barrier_draws[col] = draw_prevalence(
+            ind[col].to_numpy(float), se, n_draws=args.draws, rng=rng)
+        print(f"  {col}: median standard error "
+              f"{np.nanmedian(se):.2f} percentage points")
+
+    draws = {"asmr_per_100k": asmr_df.to_numpy(), **access_draws,
+             **places_draws, **barrier_draws}
     weights = {c: 1 / len(ind.columns) for c in ind.columns}
 
     print("recomputing the composite per draw...")

@@ -21,8 +21,8 @@ on supply, or only on need, would surface one and hide the other.
 
 **The rural penalty is large, and measuring travel properly made it larger.**
 Areas with fewer than 6,000 residents land in the worst-served tenth of the
-state about 31% of the time, against roughly 1.7% for larger areas — an
-eighteen-fold difference. An earlier version of this project measured travel in
+state about 31% of the time, against roughly 1.6% for larger areas — a
+nineteen-fold difference. An earlier version of this project measured travel in
 straight lines and put the gap at fifteen-fold, noting that straight lines
 understate rural isolation and the finding was therefore conservative. Replacing
 them with road drive times tested that claim and confirmed it. The gap holds up
@@ -40,13 +40,13 @@ Here the answer is empirical: it wouldn't have mattered much if we'd picked
 differently.
 
 **But the uncertainty is wide, and honest accounting made it wider.** A typical
-area's rank could plausibly sit anywhere within a band of about 245 places out
-of 1,389. Only 96 areas are in the worst tenth reliably enough to say so. The
-band grew from 220 when the CDC's own credible intervals on modelled prevalence
-were propagated instead of ignored. The largest remaining source is still not
-measurement error: it is the assumption about how far people will drive, which
-is a choice we made rather than something we measured, and it is resampled
-rather than asserted.
+area's rank could plausibly sit anywhere within a band of about 285 places out
+of 1,389, and only 90 areas are in the worst tenth reliably enough to say so.
+That band was 222 before the CDC's credible intervals on modelled prevalence
+and the Census margins of error on the survey indicators were propagated
+instead of ignored — a 28% widening, and five areas that could no longer be
+placed. Both numbers moved in the direction that costs the project its
+confident claims, which is the direction that suggests they are right.
 
 ---
 
@@ -107,7 +107,9 @@ component, and an argued expert scheme, with their agreement reported.
 **Simulate the uncertainty.** Thousands of runs resample the death counts
 (Poisson), the suppressed records (within their published bounds), how far
 people will drive (lognormal around 25.5 minutes), the modelled prevalence
-estimates (within the credible intervals CDC publishes with them), and the
+estimates (within the credible intervals CDC publishes with them), the survey
+shares (within their published margins of error, combined in quadrature across
+tracts and converted with the Census derived-proportion formula), and the
 weights themselves. Each area gets a rank interval, not just a rank.
 
 **Validate against data the index never saw.** The CDC's Social Vulnerability
@@ -146,10 +148,11 @@ project's own headline findings.
   uncertainty is carried through, but imputed is not measured.
 
 - **The published intervals are still a lower bound.** The CDC's credible
-  intervals on modelled prevalence are now propagated, and doing so widened the
-  median band from 222 places to 245. ACS survey margins of error and
-  ZIP-to-tract allocation uncertainty are not yet in, and adding them would
-  widen the bands further.
+  intervals on modelled prevalence and the Census margins of error on the
+  uninsured and no-vehicle shares are now propagated, which widened the median
+  band from 222 places to 285. What is left out is the margin on the population
+  denominators used for age standardisation, and ZIP-to-tract allocation
+  uncertainty. Adding those would widen the bands further.
 
 - **This is a research tool, not a clinical or policy instrument.** It's for
   finding places worth looking at more closely.
@@ -169,6 +172,8 @@ lib/                  the load-bearing maths, unit tested
   routing               OSRM drive-time matrices, snapping and candidate filter
   composite             normalisation, weighting, aggregation
   uncertainty           Monte Carlo rank intervals
+  acs_moe               ACS margin-of-error arithmetic, which is not the
+                        obvious arithmetic
   hotspots              Getis-Ord Gi*, consensus across neighbourhood sizes
   contracts / validate  Pandera schemas enforced at every layer boundary,
                         bronze on read and every gold table on write
@@ -178,7 +183,7 @@ pipelines/
   run_*.py              one runner per output, each reproducible alone
   validate_*.py         external validation against held-out data
 
-tests/                146 tests, mostly known-answer checks on the maths
+tests/                158 tests, mostly known-answer checks on the maths
 config/sources.yaml   every dataset: URL, grain, vintage, ingestion notes
 web/                  Next.js site (static export) + MapLibre map
 data/                 generated, gitignored
@@ -205,7 +210,7 @@ the map tiles.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-make test                                  # 146 tests, no data needed
+make test                                  # 158 tests, no data needed
 export MEDIVU_DATA=~/Downloads/datasets
 
 # Accessibility runs over road drive times, which needs a routing graph first.

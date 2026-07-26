@@ -19,6 +19,7 @@ import os
 import requests
 import pandas as pd
 from pathlib import Path
+from lib.acs_moe import moe_of_sum
 from lib.contracts import acs_population, acs_uninsured, acs_no_vehicle
 from lib.validate import validate
 
@@ -81,6 +82,25 @@ def _female_lines(male_lines: list[str]) -> list[str]:
 
 def _var(table: str, line: str) -> str:
     return f"{table}_{line}E"
+
+
+def _moe_var(estimate_var: str) -> str:
+    """B27001_001E -> B27001_001M. Same line, the margin instead of the value."""
+    return estimate_var[:-1] + "M"
+
+
+def _num(df: pd.DataFrame, col: str) -> pd.Series:
+    """
+    Numeric coercion with the ACS special values turned into NaN.
+
+    The API returns jail codes as negative sentinels: -555555555 means "the
+    estimate is controlled and has no sampling error", -222222222 means the
+    margin could not be computed. Read as numbers they are enormous negative
+    margins, and a negative margin squared is a large positive variance, so
+    they would quietly dominate every root-sum-square they entered.
+    """
+    v = pd.to_numeric(df[col], errors="coerce")
+    return v.where(v > -1e8)
 
 
 def _fetch(varlist: list[str], grain: str, api_key: str) -> pd.DataFrame:
@@ -153,6 +173,7 @@ def load_uninsured(grain: str, api_key: str | None = None) -> pd.DataFrame:
     """
     api_key = api_key or os.environ["CENSUS_API_KEY"]
     varlist = ["B27001_001E"] + [f"B27001_{n}E" for n in _B27001_NOCOV]
+    varlist += [_moe_var(v) for v in varlist]
     df = _fetch(varlist, grain, api_key)
     if grain == "zcta":
         df = df.rename(columns={"zip code tabulation area": "geo_id"})
@@ -160,12 +181,22 @@ def load_uninsured(grain: str, api_key: str | None = None) -> pd.DataFrame:
     else:
         df["geo_id"] = df["state"] + df["county"] + df["tract"]
 
-    denom = pd.to_numeric(df["B27001_001E"], errors="coerce")
-    nocov = sum(pd.to_numeric(df[f"B27001_{n}E"], errors="coerce") for n in _B27001_NOCOV)
+    denom = _num(df, "B27001_001E")
+    parts = [_num(df, f"B27001_{n}E") for n in _B27001_NOCOV]
+    nocov = sum(parts)
+
+    # Uninsured is a sum of eighteen published cells, so its margin is the
+    # root-sum-square of eighteen margins, with the zero-estimate rule applied:
+    # many of these cells are zero in small tracts and each carries a margin
+    # describing the smallest detectable value rather than real variation.
+    part_moes = [_num(df, _moe_var(f"B27001_{n}E")) for n in _B27001_NOCOV]
     df["uninsured"] = nocov
     df["insured_denom"] = denom
+    df["uninsured_moe"] = moe_of_sum(*part_moes, zeros_estimate=parts)
+    df["insured_denom_moe"] = _num(df, _moe_var("B27001_001E"))
     df["uninsured_pct"] = (nocov / denom * 100).where(denom > 0)
-    return df[["geo_id", "uninsured", "insured_denom", "uninsured_pct"]]
+    return df[["geo_id", "uninsured", "insured_denom", "uninsured_pct",
+               "uninsured_moe", "insured_denom_moe"]]
 
 
 def load_no_vehicle(grain: str, api_key: str | None = None) -> pd.DataFrame:
@@ -175,15 +206,21 @@ def load_no_vehicle(grain: str, api_key: str | None = None) -> pd.DataFrame:
     Returns geo_id, no_vehicle_pct.
     """
     api_key = api_key or os.environ["CENSUS_API_KEY"]
-    df = _fetch(["B08201_001E", "B08201_002E"], grain, api_key)
+    df = _fetch(["B08201_001E", "B08201_002E",
+                 "B08201_001M", "B08201_002M"], grain, api_key)
     if grain == "zcta":
         df = df.rename(columns={"zip code tabulation area": "geo_id"})
         df = df[df["geo_id"].between("90001", "96162")]
     else:
         df["geo_id"] = df["state"] + df["county"] + df["tract"]
-    total = pd.to_numeric(df["B08201_001E"], errors="coerce")
-    noveh = pd.to_numeric(df["B08201_002E"], errors="coerce")
+    total = _num(df, "B08201_001E")
+    noveh = _num(df, "B08201_002E")
     df["no_vehicle"] = noveh
     df["hh_denom"] = total
+    df["no_vehicle_moe"] = _num(df, _moe_var("B08201_002E"))
+    df["hh_denom_moe"] = _num(df, _moe_var("B08201_001E"))
     df["no_vehicle_pct"] = (noveh / total * 100).where(total > 0)
-    return validate(df[["geo_id", "no_vehicle", "hh_denom", "no_vehicle_pct"]], acs_no_vehicle, layer="bronze", source="acs_no_vehicle")
+    return validate(
+        df[["geo_id", "no_vehicle", "hh_denom", "no_vehicle_pct",
+            "no_vehicle_moe", "hh_denom_moe"]],
+        acs_no_vehicle, layer="bronze", source="acs_no_vehicle")

@@ -22,11 +22,18 @@ WHAT IS PROPAGATED
      base scheme, so the reported interval covers "reasonable weightings" rather
      than one arbitrary choice.
 
+  4. Catchment size. The decay parameter is a judgement, not a measurement, so
+     it is drawn lognormally around its base rather than asserted.
+  5. PLACES model credible intervals, from the published _Crude95CI columns.
+  6. ACS margins of error on the barrier indicators, combined in quadrature
+     across tracts and converted with the derived-proportion formula. See
+     lib/acs_moe.py — the arithmetic is not the obvious arithmetic.
+
 WHAT IS NOT YET PROPAGATED (state this on the methodology page; do not imply the
 interval is complete)
-  - ACS margins of error on the population denominators and barrier indicators.
-    The loaders currently pull estimates only, not the M columns.
-  - PLACES model confidence intervals, which ship in the _Crude95CI columns.
+  - ACS margins of error on the population denominators used for age
+    standardisation. The barrier indicators carry theirs; the denominators do
+    not yet.
   - Geographic allocation uncertainty in the ZIP-to-tract residential ratios.
   Adding these would widen intervals, so the reported bands are a LOWER BOUND on
   total uncertainty.
@@ -314,7 +321,11 @@ def draw_prevalence(
     rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """
-    Return an (n_draws, n_zcta) array of chronic-disease prevalence draws.
+    Return an (n_draws, n_zcta) array of draws for a published percentage.
+
+    Used for both CDC PLACES prevalence and the ACS barrier shares: both are
+    percentages published with a stated uncertainty that this project used to
+    discard.
 
     PLACES prevalence is MODELLED, not measured: a small-area estimate from
     BRFSS with its own credible interval, which the release publishes and which
@@ -332,6 +343,16 @@ def draw_prevalence(
     draw. That is deliberate: it contributes no width rather than an invented
     one, which keeps the intervals a lower bound in the same direction as
     everything else this pipeline does not yet propagate.
+
+    KNOWN LIMITATION. Clipping a symmetric normal at zero shifts its mean
+    upward, and the shift is large when the standard error rivals the estimate
+    — a 0% area with a 20-point standard error draws a half-normal averaging
+    well above zero. A Beta or logit-normal draw would respect the bounds
+    properly. It matters little here because the estimates with standard errors
+    that large sit on denominators of a few dozen people and are already
+    flagged low-reliability, and because upstream anything whose margin spans
+    the whole scale is dropped rather than drawn. Worth revisiting before
+    trusting a single small area's interval on its own.
     """
     rng = rng or np.random.default_rng()
     point = np.asarray(point, dtype=float)

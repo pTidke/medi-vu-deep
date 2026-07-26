@@ -126,9 +126,44 @@ acs_no_vehicle = DataFrameSchema(
     {
         "geo_id": Column(str, nullable=False),
         "no_vehicle_pct": Column(float, _pct_0_100, nullable=True),
+        # A margin is a spread and cannot be negative. It can legitimately be
+        # zero, on a fully controlled estimate, and the ACS sentinel codes for
+        # "not computable" are turned into NaN before they reach here — read
+        # as numbers they are large negative margins, and a negative margin
+        # squared is a large positive variance that would dominate every
+        # root-sum-square it entered.
+        # coerce: the API returns whole-number margins, so pandas infers
+        # int64. A margin is a float whether or not its published value
+        # happens to be integral.
+        "no_vehicle_moe": Column(float, _nonneg, nullable=True, coerce=True),
+        "hh_denom_moe": Column(float, _nonneg, nullable=True, coerce=True),
     },
     strict=False,
     name="acs_no_vehicle",
+)
+
+
+zcta_barriers = DataFrameSchema(
+    {
+        "geo_id": Column(str, _zcta5, nullable=False),
+        "uninsured_pct": Column(float, _pct_0_100, nullable=True),
+        "no_vehicle_pct": Column(float, _pct_0_100, nullable=True),
+        # Standard errors derived from the published 90% margins, in
+        # percentage points. Bounded at 100 because that is the scale itself:
+        # anything beyond it is arithmetic gone wrong, not a wide estimate.
+        #
+        # The bound started at 50 and immediately caught a legitimate value —
+        # ZCTA 92136 has fifteen people in the coverage universe and a standard
+        # error of 56.7 points, which is not a bug but a survey estimate on a
+        # base of fifteen. The median across ZCTAs is 0.78 and the 99th
+        # percentile 5.15; three areas make up the tail, and all three are
+        # already flagged low-reliability on population grounds.
+        "uninsured_pct_se": Column(float, Check.in_range(0, 100), nullable=True),
+        "no_vehicle_pct_se": Column(float, Check.in_range(0, 100), nullable=True),
+    },
+    strict=False,
+    unique=["geo_id"],
+    name="zcta_barriers",
 )
 
 

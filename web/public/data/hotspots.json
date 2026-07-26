@@ -8,7 +8,7 @@
   ],
   "single_k": {
     "k": 8,
-    "hot": 274,
+    "hot": 275,
     "cold": 259
   },
   "consensus": {
@@ -61,47 +61,47 @@
   "note": "A cluster is only reported when every neighbourhood size tested agrees. Which places are hot proved stable; how many did not, so the count at any single setting would overstate the precision available.",
   "caveat": "Gi* tests against complete spatial randomness, and nearly every geographic variable is spatially autocorrelated. The result establishes where clustering is and how intense, not that clustering exists.",
   "cross_method": {
-    "reliably_worst_decile": 96,
+    "reliably_worst_decile": 90,
     "consensus_hot": 107,
-    "both": 49,
-    "clustered_only": 58
+    "both": 46,
+    "clustered_only": 61
   },
   "clustered_not_extreme": [
     {
       "geo_id": "93527",
       "gi_star": 4.59,
-      "rank_median": 170,
+      "rank_median": 156,
       "population": 1707
     },
     {
       "geo_id": "93555",
       "gi_star": 4.48,
-      "rank_median": 502,
+      "rank_median": 487,
       "population": 33601
     },
     {
       "geo_id": "95666",
       "gi_star": 4.46,
-      "rank_median": 153,
+      "rank_median": 144,
       "population": 6624
     },
     {
+      "geo_id": "95665",
+      "gi_star": 4.34,
+      "rank_median": 101,
+      "population": 4474
+    },
+    {
       "geo_id": "92225",
-      "gi_star": 4.33,
-      "rank_median": 345,
+      "gi_star": 4.34,
+      "rank_median": 354,
       "population": 19163
     },
     {
       "geo_id": "95224",
       "gi_star": 4.3,
-      "rank_median": 173,
+      "rank_median": 162,
       "population": 3139
-    },
-    {
-      "geo_id": "95247",
-      "gi_star": 4.17,
-      "rank_median": 159,
-      "population": 3398
     }
   ],
   "low_reliability_share": {
