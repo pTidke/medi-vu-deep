@@ -1,19 +1,19 @@
 {
-  "generated": "2026-07-25",
+  "generated": "2026-07-26",
   "n_zcta": 1389,
   "n_scored": 1387,
   "n_low_reliability": 26,
   "population_covered": 39284090,
-  "asmr_median": 739.9,
-  "asmr_p25": 606.6,
-  "asmr_p75": 962.8,
-  "access_primary_care_median_per_100k": 230.9,
-  "access_safety_net_median_per_100k": 6.92,
+  "asmr_median": 740.1,
+  "asmr_p25": 607.7,
+  "asmr_p75": 963.1,
+  "access_primary_care_median_per_100k": 233.6,
+  "access_safety_net_median_per_100k": 7.14,
   "uninsured_median_pct": 5.4,
   "no_vehicle_median_pct": 5.0,
   "diabetes_pct_median": 11.8,
   "chd_pct_median": 6.0,
   "copd_pct_median": 5.6,
-  "n_reliably_worst_decile": 95,
-  "rank_width_median": 222.0
+  "n_reliably_worst_decile": 96,
+  "rank_width_median": 245.0
 }

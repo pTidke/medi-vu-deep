@@ -7,7 +7,7 @@ are by healthcare, and publishes each score with the uncertainty around it. Most
 maps like this show a confident ranking. This one shows how much of that
 confidence the evidence actually supports.
 
-Live map: *(add your Vercel URL here)*
+Live map: not deployed yet.
 
 ---
 
@@ -19,11 +19,15 @@ away. Dense urban neighbourhoods score badly despite being surrounded by
 clinics, because health burden and access barriers are high. An index built only
 on supply, or only on need, would surface one and hide the other.
 
-**The rural penalty is large and it survives scrutiny.** Areas with fewer than
-6,000 residents land in the worst-served tenth of the state about 30% of the
-time, against roughly 2% for larger areas — a fifteen-fold difference. That
-holds up after simulating the death-count noise, the suppressed records, and the
-uncertainty in how far people will travel for care. Notably, the CDC's Social
+**The rural penalty is large, and measuring travel properly made it larger.**
+Areas with fewer than 6,000 residents land in the worst-served tenth of the
+state about 31% of the time, against roughly 1.7% for larger areas — an
+eighteen-fold difference. An earlier version of this project measured travel in
+straight lines and put the gap at fifteen-fold, noting that straight lines
+understate rural isolation and the finding was therefore conservative. Replacing
+them with road drive times tested that claim and confirmed it. The gap holds up
+after simulating death-count noise, suppressed records, modelled-prevalence
+uncertainty and how far people will drive. Notably, the CDC's Social
 Vulnerability Index largely misses this pattern, because it weights urban
 poverty and demographic composition; remote communities carrying heavy health
 burden don't register there.
@@ -35,11 +39,14 @@ those weights?" is the first question anyone should ask about a composite index.
 Here the answer is empirical: it wouldn't have mattered much if we'd picked
 differently.
 
-**But the uncertainty is wide.** A typical area's rank could plausibly sit
-anywhere within a band of about 220 places out of 1,389. Only 95 areas are in
-the worst tenth reliably enough to say so. The single biggest source of that
-uncertainty isn't measurement error at all — it's the assumption about how far
-people will travel, which is a choice we made rather than something we measured.
+**But the uncertainty is wide, and honest accounting made it wider.** A typical
+area's rank could plausibly sit anywhere within a band of about 245 places out
+of 1,389. Only 96 areas are in the worst tenth reliably enough to say so. The
+band grew from 220 when the CDC's own credible intervals on modelled prevalence
+were propagated instead of ignored. The largest remaining source is still not
+measurement error: it is the assumption about how far people will drive, which
+is a choice we made rather than something we measured, and it is resampled
+rather than asserted.
 
 ---
 
@@ -69,8 +76,8 @@ them, so leaving one out would systematically miss a kind of place.
 
 | Layer | Indicator | Source |
 |---|---|---|
-| **Supply** | Primary care providers within reach | NPPES |
-| **Supply** | Safety-net health centres within reach | HRSA |
+| **Supply** | Primary care providers within a drive | NPPES |
+| **Supply** | Safety-net health centres within a drive | HRSA |
 | **Need** | Age-adjusted death rate | CDPH |
 | **Need** | Chronic disease prevalence (COPD, diabetes) | CDC PLACES |
 | **Barrier** | Residents with no health insurance | ACS |
@@ -99,8 +106,9 @@ component, and an argued expert scheme, with their agreement reported.
 
 **Simulate the uncertainty.** Thousands of runs resample the death counts
 (Poisson), the suppressed records (within their published bounds), how far
-people travel (lognormal around 15km), and the weights themselves. Each area
-gets a rank interval, not just a rank.
+people will drive (lognormal around 25.5 minutes), the modelled prevalence
+estimates (within the credible intervals CDC publishes with them), and the
+weights themselves. Each area gets a rank interval, not just a rank.
 
 **Validate against data the index never saw.** The CDC's Social Vulnerability
 Index and the federal shortage-area designations are held out entirely, so they
@@ -121,13 +129,13 @@ project's own headline findings.
   excluded by cost, language, documentation status or discrimination. The
   barrier layer catches some of that. It does not catch all of it.
 
-- **Travel is measured in straight lines, not driving time.** Thirty minutes of
-  travel is roughly 12km in city traffic and 45km on a rural highway, so no
-  single distance is correct statewide, and the error runs in opposite
-  directions for urban and rural areas. This understates rural isolation, which
-  means the rural finding above is if anything conservative. Drive-time routing
-  is the planned fix and would remove the largest single source of uncertainty
-  in the index.
+- **Travel is free-flow driving time, not lived travel time.** Accessibility is
+  now measured over the road network with OSRM rather than in straight lines,
+  which removed the largest systematic error in the index. What remains is that
+  OSRM routes at speed limits: it knows no rush hour, no mountain weather, and
+  no bus timetable. For the roughly 5% of California households with no vehicle
+  it is the wrong measure entirely, which is why no-vehicle share is carried
+  separately as a barrier indicator rather than folded into supply.
 
 - **Provider counts come from a registry of *enumerated* providers, not
   practising ones.** Addresses go stale, and there's no measure of hours or
@@ -137,9 +145,11 @@ project's own headline findings.
   small areas. They're imputed within their published bounds and the resulting
   uncertainty is carried through, but imputed is not measured.
 
-- **The published intervals are a lower bound.** Survey margins of error and the
-  confidence intervals on the modelled disease estimates are not yet propagated.
-  Adding them would widen the bands.
+- **The published intervals are still a lower bound.** The CDC's credible
+  intervals on modelled prevalence are now propagated, and doing so widened the
+  median band from 222 places to 245. ACS survey margins of error and
+  ZIP-to-tract allocation uncertainty are not yet in, and adding them would
+  widen the bands further.
 
 - **This is a research tool, not a clinical or policy instrument.** It's for
   finding places worth looking at more closely.
@@ -155,17 +165,20 @@ lib/                  the load-bearing maths, unit tested
   spatial               tract↔ZCTA crosswalk, population-weighted centroids
   deaths                suppression-aware reader, age standardisation
   mortality             the full death→rate chain
-  accessibility         E2SFCA spatial access
+  accessibility         E2SFCA spatial access over a travel-cost matrix
+  routing               OSRM drive-time matrices, snapping and candidate filter
   composite             normalisation, weighting, aggregation
   uncertainty           Monte Carlo rank intervals
-  contracts / validate  Pandera schemas enforced at every layer boundary
+  hotspots              Getis-Ord Gi*, consensus across neighbourhood sizes
+  contracts / validate  Pandera schemas enforced at every layer boundary,
+                        bronze on read and every gold table on write
 
 pipelines/
   ingest/               one loader per source
   run_*.py              one runner per output, each reproducible alone
   validate_*.py         external validation against held-out data
 
-tests/                89 tests, mostly known-answer checks on the maths
+tests/                146 tests, mostly known-answer checks on the maths
 config/sources.yaml   every dataset: URL, grain, vintage, ingestion notes
 web/                  Next.js site (static export) + MapLibre map
 data/                 generated, gitignored
@@ -173,8 +186,11 @@ data/                 generated, gitignored
 
 The tests are worth a look if you're evaluating the code. The interesting ones
 aren't coverage padding: they pin the direction of the aggregation, the
-conservation identity of the accessibility model, and the rule that a suppressed
-death record must never be read as zero.
+conservation identity of the accessibility model, the rule that a suppressed
+death record must never be read as zero, and the rule that a rate with a zero
+denominator is undefined rather than zero. That last one is there because
+getting it wrong put an airport and a film studio backlot — neither with any
+residents — into the published ranking at 4th worst in California.
 
 ---
 
@@ -189,10 +205,23 @@ the map tiles.
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
-make test                                  # 89 tests, no data needed
+make test                                  # 146 tests, no data needed
 export MEDIVU_DATA=~/Downloads/datasets
+
+# Accessibility runs over road drive times, which needs a routing graph first.
+# Build it once (~20 min), keep the server up while the matrices are computed.
+brew install osrm-backend                  # or Docker; see the Makefile
+make osrm-graph
+make osrm-serve
+make drivetime                             # caches the tract-facility matrices
+
 make all                                   # the whole pipeline
 ```
+
+`make all TRAVEL=haversine` skips the routing entirely and reproduces the
+original straight-line model, which is kept runnable so the two can be
+compared. Nothing falls back silently: if drive time is selected and no cached
+matrix exists, the run stops rather than quietly changing what it measures.
 
 `make help` lists the individual stages. Each runner is independently
 reproducible, so you can rebuild one indicator without redoing the rest. The
@@ -243,8 +272,9 @@ things were wrong with that, and fixing them is most of what this repository is:
 
 ## Status
 
-Working end to end: pipeline, index, uncertainty, validation, tiles, site.
+Working end to end: pipeline, index, uncertainty, spatial clustering,
+validation, tiles, site.
 
-Not yet built: drive-time routing to replace straight-line distance, and
-Getis-Ord hotspot statistics to test the geographic clusters the map currently
-only shows.
+Not yet built: drive-time routing to replace straight-line distance. It is the
+largest single source of uncertainty in the index and the only one resampling
+cannot address, because the error is systematic rather than random.

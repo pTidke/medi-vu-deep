@@ -34,19 +34,19 @@
     {
       "a": "equal",
       "b": "pca",
-      "spearman": 0.9547,
+      "spearman": 0.9569,
       "n": 1387
     },
     {
       "a": "equal",
       "b": "expert",
-      "spearman": 0.9697,
+      "spearman": 0.9727,
       "n": 1387
     },
     {
       "a": "pca",
       "b": "expert",
-      "spearman": 0.9383,
+      "spearman": 0.9495,
       "n": 1387
     }
   ]

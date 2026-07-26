@@ -26,32 +26,32 @@
     "rows": [
       {
         "theme": "overall SVI",
-        "spearman": 0.541,
-        "p": "1.11e-103",
+        "spearman": 0.52,
+        "p": "1.37e-94",
         "independence": "PARTIAL (uninsured + no-vehicle)"
       },
       {
         "theme": "socioeconomic",
-        "spearman": 0.669,
-        "p": "8.26e-176",
+        "spearman": 0.659,
+        "p": "4.59e-169",
         "independence": "PARTIAL (contains uninsured)"
       },
       {
         "theme": "household composition",
-        "spearman": 0.493,
-        "p": "8.54e-84",
+        "spearman": 0.476,
+        "p": "2.19e-77",
         "independence": "INDEPENDENT"
       },
       {
         "theme": "minority status",
-        "spearman": 0.115,
-        "p": "2.05e-05",
+        "spearman": 0.077,
+        "p": "4.26e-03",
         "independence": "INDEPENDENT"
       },
       {
         "theme": "housing & transport",
-        "spearman": 0.217,
-        "p": "7.46e-16",
+        "spearman": 0.197,
+        "p": "2.44e-13",
         "independence": "PARTIAL (contains no-vehicle)"
       }
     ],

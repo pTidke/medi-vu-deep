@@ -1,0 +1,111 @@
+{
+  "neighbourhood_sizes": [
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "single_k": {
+    "k": 8,
+    "hot": 274,
+    "cold": 259
+  },
+  "consensus": {
+    "hot": 107,
+    "cold": 116,
+    "none": 1164
+  },
+  "hot_by_region": [
+    {
+      "prefix": "923xx",
+      "n": 13
+    },
+    {
+      "prefix": "935xx",
+      "n": 9
+    },
+    {
+      "prefix": "953xx",
+      "n": 9
+    },
+    {
+      "prefix": "922xx",
+      "n": 8
+    },
+    {
+      "prefix": "900xx",
+      "n": 7
+    },
+    {
+      "prefix": "952xx",
+      "n": 7
+    },
+    {
+      "prefix": "954xx",
+      "n": 7
+    },
+    {
+      "prefix": "960xx",
+      "n": 7
+    },
+    {
+      "prefix": "925xx",
+      "n": 6
+    },
+    {
+      "prefix": "956xx",
+      "n": 6
+    }
+  ],
+  "note": "A cluster is only reported when every neighbourhood size tested agrees. Which places are hot proved stable; how many did not, so the count at any single setting would overstate the precision available.",
+  "caveat": "Gi* tests against complete spatial randomness, and nearly every geographic variable is spatially autocorrelated. The result establishes where clustering is and how intense, not that clustering exists.",
+  "cross_method": {
+    "reliably_worst_decile": 96,
+    "consensus_hot": 107,
+    "both": 49,
+    "clustered_only": 58
+  },
+  "clustered_not_extreme": [
+    {
+      "geo_id": "93527",
+      "gi_star": 4.59,
+      "rank_median": 170,
+      "population": 1707
+    },
+    {
+      "geo_id": "93555",
+      "gi_star": 4.48,
+      "rank_median": 502,
+      "population": 33601
+    },
+    {
+      "geo_id": "95666",
+      "gi_star": 4.46,
+      "rank_median": 153,
+      "population": 6624
+    },
+    {
+      "geo_id": "92225",
+      "gi_star": 4.33,
+      "rank_median": 345,
+      "population": 19163
+    },
+    {
+      "geo_id": "95224",
+      "gi_star": 4.3,
+      "rank_median": 173,
+      "population": 3139
+    },
+    {
+      "geo_id": "95247",
+      "gi_star": 4.17,
+      "rank_median": 159,
+      "population": 3398
+    }
+  ],
+  "low_reliability_share": {
+    "all_areas": 0.0187,
+    "hot_spots": 0.0467
+  }
+}

@@ -2,52 +2,85 @@
   "width_by_population_quartile": [
     {
       "quartile": "smallest",
-      "mean_width": 227.0,
-      "median_width": 224.0,
+      "mean_width": 242.0,
+      "median_width": 232.0,
       "n": 341
     },
     {
       "quartile": "small",
-      "mean_width": 234.0,
-      "median_width": 224.0,
+      "mean_width": 260.0,
+      "median_width": 251.0,
       "n": 341
     },
     {
       "quartile": "large",
-      "mean_width": 233.0,
-      "median_width": 221.0,
+      "mean_width": 252.0,
+      "median_width": 253.0,
       "n": 340
     },
     {
       "quartile": "largest",
-      "mean_width": 225.0,
-      "median_width": 222.0,
+      "mean_width": 248.0,
+      "median_width": 244.0,
       "n": 341
     }
   ],
   "rural_finding": {
     "small_under_6k": {
       "n": 251,
-      "n_reliably_worst": 74,
-      "share": 0.2948
+      "n_reliably_worst": 77,
+      "share": 0.3068
     },
     "large_6k_plus": {
       "n": 1112,
-      "n_reliably_worst": 21,
-      "share": 0.0189
+      "n_reliably_worst": 19,
+      "share": 0.0171
     }
   },
   "propagated": [
     "Poisson sampling variation in death counts",
     "Suppression interval on imputed death cells (1-10 per cell)",
-    "Catchment size for the accessibility layer (lognormal around 15km)",
-    "Weight-scheme choice (Dirichlet around the base scheme)"
+    "Catchment size for the accessibility layer (lognormal around a 25.5-minute drive)",
+    "Weight-scheme choice (Dirichlet around the base scheme)",
+    "PLACES model credible intervals on chronic-disease prevalence"
   ],
   "not_propagated": [
     "ACS margins of error",
-    "PLACES model confidence intervals",
-    "ZIP-to-tract allocation uncertainty",
-    "Systematic error from using straight-line distance for travel time"
+    "ZIP-to-tract allocation uncertainty"
   ],
-  "note": "Intervals are a lower bound on total uncertainty. The last item is systematic rather than random and cannot be fixed by resampling; only drive-time routing addresses it."
+  "note": "Intervals are a lower bound on total uncertainty. Straight-line distance used to head the second list and no longer appears on it: accessibility is now measured over road drive times, which removes that error rather than widening around it. A bias is not a variance, and resampling could never have fixed it.",
+  "catchment_sensitivity": {
+    "travel_model": "drivetime",
+    "unit": "minutes",
+    "reference_sigma": 17.0,
+    "base_sigma": 25.5,
+    "decay": "gaussian",
+    "measure": "access_primary_care",
+    "rows": [
+      {
+        "sigma": 17.0,
+        "spearman": null,
+        "n": 1388,
+        "reference": true
+      },
+      {
+        "sigma": 21.25,
+        "spearman": 0.9758,
+        "n": 1388,
+        "reference": false
+      },
+      {
+        "sigma": 25.5,
+        "spearman": 0.9325,
+        "n": 1388,
+        "reference": false
+      },
+      {
+        "sigma": 34.0,
+        "spearman": 0.8472,
+        "n": 1388,
+        "reference": false
+      }
+    ]
+  }
 }
