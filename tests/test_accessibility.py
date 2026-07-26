@@ -27,7 +27,7 @@ from lib.accessibility import (
 
 def test_gaussian_decay_is_one_at_zero_and_falls_monotonically():
     d = np.array([0.0, 5.0, 15.0, 45.0])
-    w = gaussian_decay(d, sigma_km=15.0)
+    w = gaussian_decay(d, sigma=15.0)
     assert w[0] == pytest.approx(1.0)
     assert np.all(np.diff(w) < 0)
     # at 3 sigma the weight is exp(-4.5) = 0.0111: not zero, but negligible
