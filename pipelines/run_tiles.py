@@ -86,17 +86,30 @@ def main() -> int:
     places = read("zcta_places.parquet")
     barriers = read("zcta_barriers.parquet")
     mort = read("zcta_mortality.parquet")
+    hot = read("zcta_hotspots.parquet")
 
+    # EVERY COLUMN HERE IS READ BY THE SITE. The list is exactly what
+    # web/lib/layers.ts paints and what web/components/map/AreaDetail.tsx puts
+    # in the selected-area table, and nothing else.
+    #
+    # It used to carry seven more: score_equal, score_pca, score_expert,
+    # chd_pct, gi_star, cluster and n_hot. Nothing read any of them. They rode
+    # in the archive that every visitor downloads, and because a tile field is
+    # invisible until something queries it, there was no way to notice. If a
+    # layer needs one back, add it here and rerun `make tiles` — cheaper than
+    # shipping the whole gold layer to a browser on the chance it gets used.
     df = gdf[["geo_id"]].copy()
     for src, cols in [
-        (comp, ["score_equal", "rank_equal", "score_pca", "score_expert",
-                "population", "low_reliability"]),
+        (comp, ["rank_equal", "population", "low_reliability"]),
         (unc, ["rank_median", "rank_p05", "rank_p95", "rank_width",
                "prob_worst_decile"]),
         (supply, ["access_primary_care", "access_safety_net"]),
-        (places, ["copd_pct", "diabetes_pct", "chd_pct"]),
+        (places, ["copd_pct", "diabetes_pct"]),
         (barriers, ["uninsured_pct", "no_vehicle_pct"]),
         (mort, ["asmr_per_100k"]),
+        # The label that survived every neighbourhood size. The single-k answer
+        # (`cluster`) stays out: the map only ever draws the consensus.
+        (hot, ["consensus"]),
     ]:
         if src is None:
             continue
@@ -110,10 +123,10 @@ def main() -> int:
 
     # ---- round, to keep tiles small ---------------------------------------
     rounding = {
-        "prob_worst_decile": 3, "score_equal": 4, "score_pca": 4, "score_expert": 4,
+        "prob_worst_decile": 3,
         "asmr_per_100k": 1, "access_primary_care": 1, "access_safety_net": 2,
         "uninsured_pct": 1, "no_vehicle_pct": 1,
-        "copd_pct": 1, "diabetes_pct": 1, "chd_pct": 1,
+        "copd_pct": 1, "diabetes_pct": 1,
     }
     for c, nd in rounding.items():
         if c in df.columns:
@@ -127,6 +140,10 @@ def main() -> int:
 
     # explicit no-data flag so the frontend never has to guess
     df["has_data"] = df["prob_worst_decile"].notna() if "prob_worst_decile" in df else False
+    # An area that was never tested is not the same as one tested and found
+    # unremarkable, so leave it null rather than filling with "none".
+    if "consensus" in df.columns:
+        df["consensus"] = df["consensus"].where(df["consensus"].notna(), None)
 
     out = gdf.merge(df, on="geo_id", how="left")
 

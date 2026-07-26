@@ -23,6 +23,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from lib.contracts import supply_by_zip
+from lib.validate import validate
+
 # ---------------------------------------------------------------------------
 # NPPES primary-care taxonomies (NUCC)
 #
@@ -115,7 +118,9 @@ def load_health_centers(path: str, *, include_lookalikes: bool = True) -> pd.Dat
 
     df["zip5"] = zip5(df["Site Postal Code"])
     out = df.groupby("zip5", as_index=False).size()
-    return out.rename(columns={"size": "capacity"})
+    out = out.rename(columns={"size": "capacity"})
+    return validate(out, supply_by_zip, layer="silver",
+                    source="hrsa_health_centers")
 
 
 # ---- NPPES providers -------------------------------------------------------
@@ -214,6 +219,8 @@ def load_nppes_primary_care(
             taxo[t] = taxo.get(t, 0) + int(n)
 
     out = pd.DataFrame({"zip5": list(counts), "capacity": list(counts.values())})
+    out = validate(out, supply_by_zip, layer="silver",
+                   source="nppes_primary_care")
     if with_breakdown:
         bd = (pd.DataFrame({"taxonomy": list(taxo), "n": list(taxo.values())})
                 .sort_values("n", ascending=False).reset_index(drop=True))
