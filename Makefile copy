@@ -1,0 +1,109 @@
+# Medi-Vu pipeline.
+#
+# Targets run in dependency order. Everything writes to data/ (gitignored) and
+# the website reads only the JSON and tiles produced by the last two steps.
+#
+# Requires:
+#   MEDIVU_DATA      path to the downloaded source files (default ~/Downloads/datasets)
+#   CENSUS_API_KEY   free key from api.census.gov/data/key_signup.html, or a .env file
+#   tippecanoe       brew install tippecanoe
+
+PY      ?= python
+DATA    ?= $(HOME)/Downloads/datasets
+GOLD     = data/gold
+SILVER   = data/silver
+TILES    = data/tiles
+
+export MEDIVU_DATA = $(DATA)
+
+.PHONY: help all test mortality places barriers supply composite uncertainty \
+        tiles web validate clean deep-clean
+
+help:
+	@echo "make all         run the whole pipeline end to end"
+	@echo "make test        run the test suite (89 tests, no data needed)"
+	@echo "make mortality   age-standardised mortality per ZCTA"
+	@echo "make places      chronic disease prevalence per ZCTA"
+	@echo "make barriers    uninsured and no-vehicle per ZCTA"
+	@echo "make supply      E2SFCA accessibility (slow: scans the 11GB NPPES file)"
+	@echo "make composite   combine every layer into the index"
+	@echo "make uncertainty Monte Carlo rank intervals"
+	@echo "make validate    external validation against PLACES, SVI and HPSA"
+	@echo "make tiles       vector tiles for the map"
+	@echo "make web         JSON exports the website reads"
+	@echo "make clean       remove generated data, keep downloads"
+
+all: composite uncertainty validate tiles web
+
+test:
+	pytest -q
+
+# ---- indicators ------------------------------------------------------------
+# Each writes one gold table. They are independent of each other and can run
+# in any order; the composite needs all of them.
+
+mortality: $(GOLD)/zcta_mortality.parquet
+$(GOLD)/zcta_mortality.parquet:
+	$(PY) pipelines/run_mortality.py
+
+places: $(GOLD)/zcta_places.parquet
+$(GOLD)/zcta_places.parquet:
+	$(PY) pipelines/run_places.py
+
+barriers: $(GOLD)/zcta_barriers.parquet
+$(GOLD)/zcta_barriers.parquet:
+	$(PY) pipelines/run_barriers.py
+
+# Two steps: the extract scans NPPES once and caches provider counts by ZIP,
+# so the accessibility model can be re-run with different catchment sizes
+# without repeating an 11GB read.
+$(SILVER)/supply_primary_care.parquet:
+	$(PY) pipelines/run_supply_extract.py
+
+supply: $(GOLD)/zcta_supply.parquet
+$(GOLD)/zcta_supply.parquet: $(SILVER)/supply_primary_care.parquet
+	$(PY) pipelines/run_supply.py
+
+# ---- index -----------------------------------------------------------------
+
+composite: $(GOLD)/zcta_composite.parquet
+$(GOLD)/zcta_composite.parquet: $(GOLD)/zcta_mortality.parquet \
+                                $(GOLD)/zcta_places.parquet \
+                                $(GOLD)/zcta_barriers.parquet \
+                                $(GOLD)/zcta_supply.parquet
+	$(PY) pipelines/run_composite.py
+
+uncertainty: $(GOLD)/zcta_composite_uncertainty_full.parquet
+$(GOLD)/zcta_composite_uncertainty_full.parquet: $(GOLD)/zcta_composite.parquet
+	$(PY) pipelines/run_uncertainty_full.py
+
+# ---- validation ------------------------------------------------------------
+# Prints to stdout. Nothing downstream depends on it, but the numbers it
+# reports are what the methodology page quotes.
+
+validate: $(GOLD)/zcta_composite.parquet
+	$(PY) pipelines/validate_mortality_places.py
+	$(PY) pipelines/validate_composite_svi.py
+	$(PY) pipelines/validate_composite_hpsa.py
+
+# ---- website artefacts -----------------------------------------------------
+
+tiles: web/public/medivu.pmtiles
+web/public/medivu.pmtiles: $(GOLD)/zcta_composite_uncertainty_full.parquet
+	$(PY) pipelines/run_tiles.py
+	tippecanoe -o $(TILES)/medivu.pmtiles -l zcta -Z4 -z12 --force \
+		--detect-shared-borders --simplification=4 \
+		--drop-densest-as-needed $(TILES)/zcta.geojson
+	cp $(TILES)/medivu.pmtiles web/public/medivu.pmtiles
+
+web: web/public/data/summary.json
+web/public/data/summary.json: $(GOLD)/zcta_composite_uncertainty_full.parquet
+	$(PY) pipelines/run_export_web.py
+
+# ---- housekeeping ----------------------------------------------------------
+
+clean:
+	rm -rf data/silver data/gold data/tiles data/_validation
+
+deep-clean: clean
+	rm -rf data/bronze
