@@ -1,110 +1,183 @@
+/*
+  The map view.
+
+  A two-pane dashboard: a fixed reading rail and a map that takes everything
+  else. The rail scrolls independently, so the map never leaves the screen while
+  you read what it means.
+
+  Below 900px the two stack, map first. The map keeps a little over half the
+  viewport and the rail becomes a sheet under it — the map is the subject, and a
+  rail that pushed it off-screen on a phone would be the wrong trade.
+*/
+
 .shell {
   display: grid;
   grid-template-columns: var(--rail-w) 1fr;
   height: calc(100vh - var(--nav-h));
+  height: calc(100dvh - var(--nav-h));
   overflow: hidden;
+  background: var(--paper);
 }
 
 .rail {
-  background: var(--panel);
+  background: var(--surface);
   border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 
-.pad {
-  padding: 20px 24px;
+.rail::-webkit-scrollbar { width: 10px; }
+.rail::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid var(--surface);
+  border-radius: 6px;
 }
 
-.section {
-  border-bottom: 1px solid var(--line);
-}
+.pad { padding: 20px 22px; }
+.section { border-bottom: 1px solid var(--line); }
+.section:last-of-type { border-bottom: 0; }
+
+/* ---------- masthead ---------- */
 
 .headline {
-  font-size: 28px;
+  font-family: var(--display);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.022em;
   line-height: 1.06;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  color: var(--ink);
 }
 
+/* The one italic on the site. It sits on the word the whole project turns on,
+   which is the only reason to spend an emphasis here. */
 .headline em {
   font-style: italic;
-  color: var(--accent);
+  font-weight: 600;
 }
 
 .sub {
   font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
+  line-height: 1.55;
+  color: var(--ink-3);
   margin: 0;
-  max-width: 32ch;
+  max-width: 36ch;
 }
 
 /* ---------- layer switch ---------- */
-.layers {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
+
+.groupLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin: 16px 0 6px;
 }
+.groupLabel:first-child { margin-top: 0; }
+
+.layers { display: flex; flex-direction: column; gap: 1px; }
 
 .layer {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
   width: 100%;
   text-align: left;
   background: none;
   border: 0;
-  color: var(--muted);
+  color: var(--ink-2);
   font-family: var(--sans);
   font-size: 13.5px;
-  padding: 7px 9px;
-  margin-left: -9px;
-  border-radius: 5px;
+  line-height: 1.3;
+  padding: 8px 10px;
+  margin-left: -10px;
+  border-radius: var(--radius);
   cursor: pointer;
-  transition: color .13s, background .13s;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
-.layer:hover {
-  color: var(--text);
-  background: var(--raised);
-}
+.layer:hover { color: var(--ink); background: var(--sunken); }
+.layer[aria-pressed='true'] { color: var(--ink); background: var(--sunken); font-weight: 500; }
 
-.layer[aria-pressed='true'] {
-  color: var(--text);
-  background: var(--raised);
-}
-
+/* The tick is drawn rather than typed, so it can scale in from nothing instead
+   of appearing at full size. */
 .tick {
-  width: 9px;
-  color: var(--accent);
-  opacity: 0;
-  font-size: 11px;
+  width: 14px;
+  height: 14px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex: none;
+  transition: border-color var(--t) var(--ease);
 }
-
-.layer[aria-pressed='true'] .tick {
-  opacity: 1;
+.tick::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: scale(0);
+  transition: transform var(--t) var(--ease-out);
 }
+.layer[aria-pressed='true'] .tick { border-color: var(--ink); }
+.layer[aria-pressed='true'] .tick::after { transform: scale(1); }
 
+/* The explanation belongs to the layer you are actually looking at. Showing all
+   seven at once turns a control into a wall of text.
+
+   Collapsed with grid-template-rows 0fr → 1fr rather than max-height. A
+   max-height transition has to guess a ceiling, so the easing applies to the
+   guess and the tail of the animation is dead time; 0fr → 1fr animates the
+   content's real height. The inner element owns the overflow and the spacing,
+   so neither has to be animated. */
 .layerNote {
-  display: block;
-  color: var(--dim);
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  color: var(--ink-3);
   font-size: 11.5px;
-  margin-top: 2px;
+  line-height: 1.4;
+  transition: grid-template-rows var(--t-slow) var(--ease-out), opacity var(--t) var(--ease);
+}
+.layerNote > span { overflow: hidden; min-height: 0; }
+.layer[aria-pressed='true'] .layerNote { grid-template-rows: 1fr; opacity: 1; }
+.layer[aria-pressed='true'] .layerNote > span { padding-top: 4px; }
+
+/* ---------- legend ---------- */
+
+.legendHead {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
   line-height: 1.35;
 }
 
-/* ---------- legend ---------- */
+/* Discrete steps, not a smooth gradient: the map interpolates between five
+   stops, and a five-block key states that honestly. A continuous bar would
+   promise a resolution the classification does not have. */
 .ramp {
-  height: 9px;
-  border-radius: 2px;
-  margin: 2px 0 7px;
-  background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4));
+  display: flex;
+  gap: 2px;
+  margin: 0 0 7px;
 }
-
-.rampInvert {
-  background: linear-gradient(90deg, var(--r4), var(--r3), var(--r2), var(--r1), var(--r0));
+.rampStep {
+  height: 10px;
+  flex: 1;
+  border-radius: 1px;
+  transform-origin: bottom center;
+  animation: fade-up 320ms var(--ease-out) both;
 }
 
 .ends {
@@ -112,151 +185,228 @@
   justify-content: space-between;
   font-family: var(--mono);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--ink-3);
 }
 
 .key {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
-  margin-top: 13px;
+  margin-top: 12px;
   font-size: 12px;
-  color: var(--muted);
-  line-height: 1.4;
+  color: var(--ink-3);
+  line-height: 1.45;
 }
 
 .swatch {
-  width: 26px;
-  height: 15px;
+  width: 24px;
+  height: 14px;
   border-radius: 2px;
   flex: none;
-  border: 1px solid var(--line);
+  margin-top: 1px;
+  box-shadow: inset 0 0 0 1px rgba(21, 25, 27, .1);
 }
 
 .swatchHatch {
-  background: var(--r3);
-  background-image: repeating-linear-gradient(-45deg, transparent 0 2px, rgba(15, 22, 25, .62) 2px 4px);
+  background: var(--r2);
+  background-image: repeating-linear-gradient(-45deg, transparent 0 2px, rgba(21, 25, 27, .3) 2px 3.6px);
 }
 
-.swatchNoData {
-  background: var(--no-data);
-}
+.swatchNoData { background: var(--no-data); }
 
-/* ---------- detail ---------- */
+/* ---------- selected area ---------- */
+
 .place {
   font-family: var(--mono);
-  font-size: 23px;
-  letter-spacing: .02em;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: .01em;
   margin: 0;
+  color: var(--ink);
 }
 
 .placeSub {
   font-size: 12.5px;
-  color: var(--muted);
-  margin: 3px 0 0;
+  color: var(--ink-3);
+  margin: 4px 0 0;
 }
 
 .empty {
-  color: var(--dim);
+  color: var(--ink-4);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
 }
 
 .verdict {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin: 9px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin: 10px 0 0;
 }
+.verdict b { color: var(--ink); font-weight: 600; }
 
-.verdict b {
-  color: var(--text);
-  font-weight: 500;
-}
+.detail { animation: fade-up 260ms var(--ease-out) both; }
 
-.rows {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 18px;
-}
+.rows { width: 100%; border-collapse: collapse; margin-top: 18px; }
 
-.rows th,
-.rows td {
-  text-align: left;
-  padding: 6px 0;
+.rows th, .rows td {
+  padding: 7px 0;
   font-size: 12.5px;
   border-bottom: 1px solid var(--line-soft);
 }
-
 .rows th {
+  text-align: left;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--ink-3);
+  padding-right: 12px;
 }
-
 .rows td {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   text-align: right;
+  color: var(--ink);
 }
+.rows tr:last-child th, .rows tr:last-child td { border-bottom: 0; }
 
-.rows tr:last-child th,
-.rows tr:last-child td {
-  border-bottom: 0;
-}
+/* ---------- shortlist ---------- */
 
-.flag {
-  display: inline-block;
+.shortlist { display: flex; flex-direction: column; gap: 1px; }
+
+.pick {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  margin-left: -10px;
+  width: calc(100% + 20px);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  cursor: pointer;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  color: #E4B25C;
-  border: 1px solid #4A3A20;
-  background: #241C10;
-  border-radius: 3px;
-  padding: 3px 7px;
-  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
+.pick:hover { background: var(--sunken); color: var(--ink); }
+.pick[aria-current='true'] { background: var(--sunken); color: var(--ink); }
+.pickBar { min-width: 0; }
 
 .foot {
   margin-top: auto;
-  padding: 18px 24px 24px;
+  padding: 18px 22px 26px;
   font-size: 11.5px;
-  color: var(--dim);
-  line-height: 1.55;
+  color: var(--ink-4);
+  line-height: 1.6;
+  border-top: 1px solid var(--line);
 }
 
 /* ---------- canvas ---------- */
+
 .canvasWrap {
   position: relative;
   height: 100%;
+  background: var(--paper);
 }
 
-.canvas {
-  width: 100%;
-  height: 100%;
+.canvas { width: 100%; height: 100%; }
+
+/* MapLibre's own controls, brought into the design rather than left as a
+   default blue-focus browser widget. */
+.canvasWrap :global(.maplibregl-ctrl-group) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  overflow: hidden;
 }
+.canvasWrap :global(.maplibregl-ctrl-group button) {
+  width: 32px;
+  height: 32px;
+  transition: background var(--t-fast) var(--ease);
+}
+.canvasWrap :global(.maplibregl-ctrl-group button + button) {
+  border-top: 1px solid var(--line-soft);
+}
+.canvasWrap :global(.maplibregl-ctrl-group button:hover) { background: var(--sunken); }
+.canvasWrap :global(.maplibregl-ctrl-attrib) {
+  background: rgba(255, 255, 255, .84);
+  font-size: 10.5px;
+}
+.canvasWrap :global(.maplibregl-ctrl-attrib a) { color: var(--ink-3); }
 
 .tip {
   position: absolute;
   pointer-events: none;
   z-index: 5;
-  padding: 6px 9px;
-  background: rgba(10, 15, 17, .94);
+  padding: 7px 10px;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  font-size: 11.5px;
-  color: var(--text);
-  transform: translate(12px, 12px);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  transform: translate(14px, 14px);
   white-space: nowrap;
+  animation: fade-in 90ms linear both;
 }
 
-.tip span {
-  color: var(--r4);
+.tipId {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
 }
+
+.tipVal {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+.tipVal b {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--ink);
+}
+.tipChip {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex: none;
+  box-shadow: inset 0 0 0 1px rgba(21, 25, 27, .12);
+}
+
+/* A reset-view button appears only once the view has moved, so it never
+   occupies the frame explaining an action there is no reason to take. */
+.reset {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  cursor: pointer;
+  box-shadow: var(--lift);
+  animation: fade-up 220ms var(--ease-out) both;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.reset:hover { color: var(--ink); background: var(--raised); }
 
 /* Semi-transparent and click-through on purpose. An opaque, interactive
    overlay turned a false alarm into an apparently dead map twice; this way a
@@ -267,54 +417,98 @@
   display: grid;
   place-items: center;
   z-index: 20;
-  background: rgba(15, 22, 25, .86);
+  background: rgba(246, 246, 243, .9);
   text-align: center;
   padding: 32px;
   pointer-events: none;
+  animation: fade-in 160ms linear both;
 }
 
-.bootInner {
-  max-width: 46ch;
-}
+.bootInner { max-width: 44ch; }
 
 .bootInner h2 {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: 21px;
-  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 8px;
+  color: var(--ink);
 }
 
 .bootInner p {
-  font-size: 13.5px;
-  color: var(--muted);
+  font-size: 13px;
+  color: var(--ink-3);
   line-height: 1.6;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
-.bootInner code {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--accent);
-  background: #111A1D;
-  padding: 2px 6px;
-  border-radius: 3px;
-  display: inline-block;
-  margin-top: 4px;
+/* A determinate-looking bar would be a lie — there is no progress event to read
+   — so this is a travelling highlight that only says "working". */
+.bootBar {
+  height: 2px;
+  width: 168px;
+  margin: 0 auto 16px;
+  border-radius: 2px;
+  background: var(--line);
+  background-image: linear-gradient(90deg, transparent, var(--r3), transparent);
+  background-size: 60% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.15s linear infinite;
 }
+
+.bootError .bootBar { display: none; }
+.bootError code {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+/* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
   .shell {
     grid-template-columns: 1fr;
-    grid-template-rows: 46vh 1fr;
+    grid-template-rows: 54dvh 1fr;
   }
 
   .rail {
     order: 2;
     border-right: 0;
     border-top: 1px solid var(--line);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    margin-top: -10px;
+    box-shadow: 0 -8px 24px -18px rgba(21, 25, 27, .4);
+    position: relative;
+    z-index: 2;
   }
 
-  .canvasWrap {
-    order: 1;
+  /* A grip, so the panel reads as a sheet under the map rather than as content
+     that happens to start there. */
+  .rail::before {
+    content: '';
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: block;
+    height: 18px;
+    background:
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      radial-gradient(closest-side, var(--line-strong) 96%, transparent) no-repeat center / 34px 3px;
+    margin-bottom: -4px;
   }
+
+  .canvasWrap { order: 1; }
+  .pad { padding: 16px 18px; }
+}
+
+@media (max-width: 520px) {
+  .headline { font-size: 23px; }
+  .place { font-size: 21px; }
 }

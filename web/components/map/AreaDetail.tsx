@@ -1,6 +1,6 @@
 'use client';
 
-import RankInterval from '@/components/RankInterval';
+import RankInterval from '@/components/charts/RankInterval';
 import { n0, n1, DASH } from '@/lib/format';
 import s from './map.module.css';
 
@@ -30,8 +30,9 @@ export default function AreaDetail({ p }: { p: Props | null }) {
       <>
         <p className="eyebrow">Selected area</p>
         <p className={s.empty}>
-          Click any area on the map to see its rank, the range that rank could
-          plausibly take, and the measurements behind it.
+          Click any area on the map — or any row in the shortlist below — to see
+          its rank, the range that rank could plausibly take, and the
+          measurements behind it.
         </p>
       </>
     );
@@ -56,13 +57,13 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   // say which fact it is.
   if (prob == null || med == null || p05 == null || p95 == null) {
     return (
-      <>
+      <div className={s.detail} key={String(p.geo_id)}>
         {head}
         <p className={s.verdict}>
           No composite score. Either too few residents or too few recorded
           deaths to estimate a rate that would mean anything.
         </p>
-      </>
+      </div>
     );
   }
 
@@ -75,9 +76,11 @@ export default function AreaDetail({ p }: { p: Props | null }) {
         : <>Uncertain. It reaches the bottom decile in <b>{pc}%</b> of simulations, so its position cannot be stated with confidence.</>;
 
   return (
-    <>
+    // Keyed on the area, so picking a new one replays the entrance rather than
+    // silently swapping numbers under the reader's eyes.
+    <div className={s.detail} key={String(p.geo_id)}>
       {head}
-      <div style={{ margin: '19px 0 4px' }}>
+      <div style={{ margin: '18px 0 4px' }}>
         <RankInterval median={med} p05={p05} p95={p95} />
       </div>
       <p className={s.verdict}>
@@ -86,7 +89,9 @@ export default function AreaDetail({ p }: { p: Props | null }) {
         {width != null && <> — a span of {n0(width)} places</>}. {verdict}
       </p>
       {String(p.low_reliability) === 'true' && (
-        <span className={s.flag}>Small population — treat with care</span>
+        <p style={{ margin: '14px 0 0' }}>
+          <span className="flag">Small population — treat with care</span>
+        </p>
       )}
       <table className={s.rows}>
         <tbody>
@@ -102,6 +107,6 @@ export default function AreaDetail({ p }: { p: Props | null }) {
           })}
         </tbody>
       </table>
-    </>
+    </div>
   );
 }

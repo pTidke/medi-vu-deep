@@ -1,78 +1,120 @@
-export const metadata = { title: 'About — Medi-Vu' };
+export const metadata = { title: 'About' };
+
+/* Four numbered claims, each with the thing it replaces. Written as data rather
+   than as markup so the pairing stays parallel — the point is the contrast
+   between the two columns, and prose would let one side drift longer than the
+   other. */
+const CHANGES = [
+  {
+    was: 'Crude death rates',
+    now: 'Age-standardised mortality',
+    why: 'A map of crude rates is substantially a map of age structure. Standardising means an older population does not by itself register as underserved.',
+  },
+  {
+    was: 'Facilities counted inside a boundary',
+    now: 'A floating catchment with distance decay',
+    why: 'People cross ZIP lines for care, and clinics are shared between the areas around them. Counting inside a line misses both.',
+  },
+  {
+    was: 'Weights that felt about right',
+    now: 'Three schemes, published with their agreement',
+    why: 'If the ranking depended on the weights, that would now be visible rather than hidden. It largely does not, and the number saying so is on the methodology page.',
+  },
+  {
+    was: 'One rank per area',
+    now: 'A rank interval from resampling',
+    why: 'A single number implies a precision nobody has. The map shades the areas whose interval is too wide to place at all.',
+  },
+];
 
 export default function About() {
   return (
-    <main className="prose-page">
-      <article className="prose">
-        <p className="eyebrow">About</p>
-        <h1>Why this exists</h1>
-        <p className="lede">
-          Most healthcare access maps show a confident ranking. This one shows how
-          much of that confidence the evidence actually supports.
-        </p>
+    <main className="page">
+      <div className="doc solo">
+        <div className="doc-main">
+          <header className="page-head" data-reveal>
+            <p className="eyebrow">About</p>
+            <h1>Why this exists</h1>
+            <p className="lede">
+              Most healthcare access maps show a confident ranking. This one shows
+              how much of that confidence the evidence actually supports.
+            </p>
+          </header>
 
-        <h2>The problem with the usual approach</h2>
-        <p>
-          A composite index is easy to build badly. Pick some indicators, assign
-          weights that feel about right, add them up, colour a map. The result
-          looks authoritative and is close to unfalsifiable: nobody can tell which
-          of the weights drove the answer, whether the indicators were measuring
-          the same thing twice, or how much the ranking would move under a
-          slightly different choice.
-        </p>
-        <p>
-          Crude mortality rates make this worse. Areas with older populations look
-          unhealthy because they are old, not because care is failing them, and a
-          map of crude death rates is substantially a map of age structure.
-        </p>
+          <article className="prose">
+            <h2 data-reveal>The problem with the usual approach</h2>
+            <p data-reveal>
+              A composite index is easy to build badly. Pick some indicators, assign
+              weights that feel about right, add them up, colour a map. The result
+              looks authoritative and is close to unfalsifiable: nobody can tell
+              which of the weights drove the answer, whether the indicators were
+              measuring the same thing twice, or how much the ranking would move
+              under a slightly different choice.
+            </p>
+            <p data-reveal>
+              This project began as a rebuild of an earlier San Diego County student
+              piece that did exactly that. Four things were wrong with it, and
+              fixing them is most of what the repository now is.
+            </p>
 
-        <h2>What is different here</h2>
-        <ul>
-          <li>
-            Mortality is age-standardised, so an older population does not by
-            itself register as underserved.
-          </li>
-          <li>
-            Access is modelled as a floating catchment rather than as facilities
-            inside a boundary, because people cross ZIP lines for care.
-          </li>
-          <li>
-            Three weight schemes are published side by side, and their agreement
-            is reported. If the ranking depended on the weights, that would be
-            visible instead of hidden.
-          </li>
-          <li>
-            Every rank carries an interval from resampling the inputs, and the
-            map shades areas whose interval is too wide to place confidently.
-          </li>
-          <li>
-            Two independent datasets are held out entirely from the index so they
-            can validate it without circularity.
-          </li>
-        </ul>
+            <h2 data-reveal>What is different here</h2>
+            <div className="grid" data-reveal style={{ margin: '24px 0 30px' }}>
+              {CHANGES.map((c, i) => (
+                <div className="card" key={c.now}>
+                  <div className="card-head">
+                    <h3>{c.now}</h3>
+                    <span className="meta">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <p style={{
+                    fontSize: 12,
+                    color: 'var(--ink-4)',
+                    margin: '0 0 10px',
+                    textDecoration: 'line-through',
+                    textDecorationColor: 'var(--line-strong)',
+                  }}>
+                    {c.was}
+                  </p>
+                  <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--ink-2)', margin: 0 }}>
+                    {c.why}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p data-reveal>
+              Two further datasets — the CDC&rsquo;s Social Vulnerability Index and
+              the federal shortage designations — are held out of the index
+              entirely, so they can check the result without circularity.
+            </p>
 
-        <h2>What it is not</h2>
-        <p>
-          This measures <em>potential</em> access: whether care exists within
-          reach of where people live. It cannot see whether people are actually
-          able to use it. An area surrounded by clinics scores well on supply even
-          where residents are excluded from them by cost, language, documentation
-          status or discrimination. The barrier layer catches some of that, not
-          all of it.
-        </p>
-        <p>
-          It is also not a clinical or policy instrument. It is a research tool
-          for finding places worth looking at more closely.
-        </p>
+            <h2 data-reveal>What it is not</h2>
+            <p data-reveal>
+              This measures <em>potential</em> access: whether care exists within
+              reach of where people live. It cannot see whether people are actually
+              able to use it. An area surrounded by clinics scores well on supply
+              even where residents are excluded from them by cost, language,
+              documentation status or discrimination. The barrier layer catches some
+              of that, not all of it.
+            </p>
+            <p data-reveal>
+              It is also not a clinical or policy instrument. It is a research tool
+              for finding places worth looking at more closely.
+            </p>
 
-        <h2>Reproducing it</h2>
-        <p>
-          Every figure on this site is generated by the pipeline rather than typed
-          in, so rerunning the pipeline updates the site. The analysis runs on
-          open data with a tested Python codebase, and the map is a single vector
-          tile archive served as a static file.
-        </p>
-      </article>
+            <h2 data-reveal>Reproducing it</h2>
+            <p data-reveal>
+              Every figure on this site is generated by the pipeline rather than
+              typed in, so rerunning the pipeline updates the site. The analysis
+              runs on open data with a tested Python codebase, and the map is a
+              single vector tile archive served as a static file — no server, no
+              database, no API.
+            </p>
+            <p className="note" data-reveal>
+              A number that is missing from a page is missing because the pipeline
+              could not compute it. Nothing here falls back to a guess.
+            </p>
+          </article>
+        </div>
+      </div>
     </main>
   );
 }

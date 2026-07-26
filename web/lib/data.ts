@@ -14,6 +14,7 @@ import weights from '@/public/data/weights.json';
 import validation from '@/public/data/validation.json';
 import uncertainty from '@/public/data/uncertainty.json';
 import rankings from '@/public/data/rankings.json';
+import hotspots from '@/public/data/hotspots.json';
 
 export interface Summary {
   generated?: string;
@@ -51,6 +52,16 @@ export interface Validation {
   composite_vs_hpsa?: { result: string; note: string };
 }
 
+export interface SweepRow { sigma: number; spearman?: number | null; n?: number; reference?: boolean }
+export interface CatchmentSensitivity {
+  travel_model?: 'drivetime' | 'haversine';
+  unit?: string;
+  reference_sigma?: number;
+  base_sigma?: number;
+  decay?: string;
+  rows?: SweepRow[];
+}
+
 export interface WidthRow { quartile: string; mean_width?: number; median_width?: number; n?: number }
 export interface RuralShare { n: number; n_reliably_worst: number; share: number }
 export interface Uncertainty {
@@ -59,7 +70,7 @@ export interface Uncertainty {
   propagated?: string[];
   not_propagated?: string[];
   note?: string;
-  catchment_sensitivity?: unknown;
+  catchment_sensitivity?: CatchmentSensitivity;
 }
 
 export interface RankRow {
@@ -81,11 +92,37 @@ export interface Rankings {
   widest_intervals?: RankRow[];
 }
 
+export interface RegionCount { prefix: string; n: number }
+export interface ClusteredArea {
+  geo_id: string;
+  gi_star?: number | null;
+  rank_median?: number | null;
+  population?: number | null;
+}
+export interface Hotspots {
+  neighbourhood_sizes?: number[];
+  single_k?: { k?: number; hot?: number; cold?: number };
+  consensus?: { hot?: number; cold?: number; none?: number };
+  hot_by_region?: RegionCount[];
+  cross_method?: {
+    reliably_worst_decile?: number;
+    consensus_hot?: number;
+    both?: number;
+    clustered_only?: number;
+  };
+  clustered_not_extreme?: ClusteredArea[];
+  low_reliability_share?: { all_areas?: number; hot_spots?: number };
+  note?: string;
+  caveat?: string;
+  error?: string;
+}
+
 export const SUMMARY = summary as Summary;
 export const WEIGHTS = weights as Weights;
 export const VALIDATION = validation as Validation;
 export const UNCERTAINTY = uncertainty as Uncertainty;
 export const RANKINGS = rankings as Rankings;
+export const HOTSPOTS = hotspots as Hotspots;
 
 /** Ratio behind the rural finding, computed rather than quoted. */
 export function ruralEnrichment(): number | null {
