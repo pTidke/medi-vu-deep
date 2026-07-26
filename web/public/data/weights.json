@@ -1,0 +1,53 @@
+{
+  "expert_scheme": {
+    "access_primary_care": 0.25,
+    "access_safety_net": 0.1,
+    "asmr_per_100k": 0.2,
+    "diabetes_pct": 0.05,
+    "chd_pct": 0.05,
+    "copd_pct": 0.05,
+    "uninsured_pct": 0.2,
+    "no_vehicle_pct": 0.1
+  },
+  "direction": {
+    "access_primary_care": "higher is better",
+    "access_safety_net": "higher is better",
+    "asmr_per_100k": "higher is worse",
+    "diabetes_pct": "higher is worse",
+    "chd_pct": "higher is worse",
+    "copd_pct": "higher is worse",
+    "uninsured_pct": "higher is worse",
+    "no_vehicle_pct": "higher is worse"
+  },
+  "priority_order": [
+    "asmr_per_100k",
+    "access_primary_care",
+    "uninsured_pct",
+    "no_vehicle_pct",
+    "access_safety_net",
+    "copd_pct",
+    "chd_pct",
+    "diabetes_pct"
+  ],
+  "correlation_threshold": 0.85,
+  "scheme_agreement": [
+    {
+      "a": "equal",
+      "b": "pca",
+      "spearman": 0.9547,
+      "n": 1387
+    },
+    {
+      "a": "equal",
+      "b": "expert",
+      "spearman": 0.9697,
+      "n": 1387
+    },
+    {
+      "a": "pca",
+      "b": "expert",
+      "spearman": 0.9383,
+      "n": 1387
+    }
+  ]
+}

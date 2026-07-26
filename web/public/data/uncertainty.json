@@ -1,0 +1,53 @@
+{
+  "width_by_population_quartile": [
+    {
+      "quartile": "smallest",
+      "mean_width": 227.0,
+      "median_width": 224.0,
+      "n": 341
+    },
+    {
+      "quartile": "small",
+      "mean_width": 234.0,
+      "median_width": 224.0,
+      "n": 341
+    },
+    {
+      "quartile": "large",
+      "mean_width": 233.0,
+      "median_width": 221.0,
+      "n": 340
+    },
+    {
+      "quartile": "largest",
+      "mean_width": 225.0,
+      "median_width": 222.0,
+      "n": 341
+    }
+  ],
+  "rural_finding": {
+    "small_under_6k": {
+      "n": 251,
+      "n_reliably_worst": 74,
+      "share": 0.2948
+    },
+    "large_6k_plus": {
+      "n": 1112,
+      "n_reliably_worst": 21,
+      "share": 0.0189
+    }
+  },
+  "propagated": [
+    "Poisson sampling variation in death counts",
+    "Suppression interval on imputed death cells (1-10 per cell)",
+    "Catchment size for the accessibility layer (lognormal around 15km)",
+    "Weight-scheme choice (Dirichlet around the base scheme)"
+  ],
+  "not_propagated": [
+    "ACS margins of error",
+    "PLACES model confidence intervals",
+    "ZIP-to-tract allocation uncertainty",
+    "Systematic error from using straight-line distance for travel time"
+  ],
+  "note": "Intervals are a lower bound on total uncertainty. The last item is systematic rather than random and cannot be fixed by resampling; only drive-time routing addresses it."
+}

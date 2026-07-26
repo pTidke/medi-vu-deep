@@ -1,0 +1,107 @@
+'use client';
+
+import RankInterval from '@/components/RankInterval';
+import { n0, n1, DASH } from '@/lib/format';
+import s from './map.module.css';
+
+/** Feature properties arrive from vector tiles as loosely typed values. */
+export type Props = Record<string, string | number | boolean | null | undefined>;
+
+const num = (p: Props, k: string): number | null => {
+  const v = p[k];
+  if (v === null || v === undefined || v === '') return null;
+  const f = Number(v);
+  return Number.isFinite(f) ? f : null;
+};
+
+const ROWS: [string, string, (v: number) => string][] = [
+  ['Deaths per 100k, age-adjusted', 'asmr_per_100k', n0],
+  ['Primary care per 100k', 'access_primary_care', n0],
+  ['Health centres per 100k', 'access_safety_net', n1],
+  ['No health cover', 'uninsured_pct', (v) => n1(v) + '%'],
+  ['No vehicle', 'no_vehicle_pct', (v) => n1(v) + '%'],
+  ['COPD', 'copd_pct', (v) => n1(v) + '%'],
+  ['Diabetes', 'diabetes_pct', (v) => n1(v) + '%'],
+];
+
+export default function AreaDetail({ p }: { p: Props | null }) {
+  if (!p) {
+    return (
+      <>
+        <p className="eyebrow">Selected area</p>
+        <p className={s.empty}>
+          Click any area on the map to see its rank, the range that rank could
+          plausibly take, and the measurements behind it.
+        </p>
+      </>
+    );
+  }
+
+  const pop = num(p, 'population');
+  const prob = num(p, 'prob_worst_decile');
+  const med = num(p, 'rank_median');
+  const p05 = num(p, 'rank_p05');
+  const p95 = num(p, 'rank_p95');
+  const width = num(p, 'rank_width');
+
+  const head = (
+    <>
+      <p className="eyebrow">Selected area</p>
+      <p className={s.place}>{String(p.geo_id ?? DASH)}</p>
+      <p className={s.placeSub}>{pop == null ? DASH : n0(pop)} residents</p>
+    </>
+  );
+
+  // No composite score is a fact about the area, not a rendering failure, so
+  // say which fact it is.
+  if (prob == null || med == null || p05 == null || p95 == null) {
+    return (
+      <>
+        {head}
+        <p className={s.verdict}>
+          No composite score. Either too few residents or too few recorded
+          deaths to estimate a rate that would mean anything.
+        </p>
+      </>
+    );
+  }
+
+  const pc = (prob * 100).toFixed(0);
+  const verdict =
+    prob >= 0.8
+      ? <>Reliably among the worst-served: it lands in the bottom decile in <b>{pc}%</b> of simulations.</>
+      : prob <= 0.05
+        ? <>Consistently outside the worst decile, in <b>{pc}%</b> of simulations.</>
+        : <>Uncertain. It reaches the bottom decile in <b>{pc}%</b> of simulations, so its position cannot be stated with confidence.</>;
+
+  return (
+    <>
+      {head}
+      <div style={{ margin: '19px 0 4px' }}>
+        <RankInterval median={med} p05={p05} p95={p95} />
+      </div>
+      <p className={s.verdict}>
+        Ranked <b>#{n0(med)}</b>, but anywhere from <b>#{n0(p05)}</b> to{' '}
+        <b>#{n0(p95)}</b> is consistent with the data
+        {width != null && <> — a span of {n0(width)} places</>}. {verdict}
+      </p>
+      {String(p.low_reliability) === 'true' && (
+        <span className={s.flag}>Small population — treat with care</span>
+      )}
+      <table className={s.rows}>
+        <tbody>
+          {ROWS.map(([label, key, fmt]) => {
+            const v = num(p, key);
+            if (v == null) return null;
+            return (
+              <tr key={key}>
+                <th scope="row">{label}</th>
+                <td>{fmt(v)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </>
+  );
+}

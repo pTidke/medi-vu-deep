@@ -1,0 +1,65 @@
+{
+  "mortality_vs_prevalence": {
+    "rows": [
+      {
+        "measure": "diabetes",
+        "spearman": 0.51,
+        "p": "3.78e-91",
+        "n": 1362
+      },
+      {
+        "measure": "coronary heart disease",
+        "spearman": 0.588,
+        "p": "1.58e-127",
+        "n": 1362
+      },
+      {
+        "measure": "COPD",
+        "spearman": 0.706,
+        "p": "2.40e-206",
+        "n": 1362
+      }
+    ],
+    "note": "Different agencies, different source data. Agreement is evidence the mortality surface is signal. The ordering is epidemiologically right: COPD and heart disease track mortality harder than diabetes, which is more survivable with management."
+  },
+  "composite_vs_svi": {
+    "rows": [
+      {
+        "theme": "overall SVI",
+        "spearman": 0.541,
+        "p": "1.11e-103",
+        "independence": "PARTIAL (uninsured + no-vehicle)"
+      },
+      {
+        "theme": "socioeconomic",
+        "spearman": 0.669,
+        "p": "8.26e-176",
+        "independence": "PARTIAL (contains uninsured)"
+      },
+      {
+        "theme": "household composition",
+        "spearman": 0.493,
+        "p": "8.54e-84",
+        "independence": "INDEPENDENT"
+      },
+      {
+        "theme": "minority status",
+        "spearman": 0.115,
+        "p": "2.05e-05",
+        "independence": "INDEPENDENT"
+      },
+      {
+        "theme": "housing & transport",
+        "spearman": 0.217,
+        "p": "7.46e-16",
+        "independence": "PARTIAL (contains no-vehicle)"
+      }
+    ],
+    "n": 1363,
+    "note": "SVI includes uninsured and no-vehicle among its sixteen variables, which are also two of our barrier indicators. Only the themes marked INDEPENDENT are clean tests."
+  },
+  "composite_vs_hpsa": {
+    "result": "inconclusive",
+    "note": "Every one of California's 58 counties carries a designated primary care HPSA, so at county grain the variable cannot discriminate. HPSA also measures provider supply, which this index only gained late. A sharper test needs the tract-level HRSA shapefile. Reported because a null result you explain is worth more than a validation you quietly omit."
+  }
+}

@@ -12,6 +12,12 @@ dist/
 build/
 .pytest_cache/
 
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
 # Environment files & credentials
 .env
 .env.local
@@ -20,6 +26,11 @@ build/
 .DS_Store
 Thumbs.db
 
-# Large generated data files / outputs
-data/
+# Pipeline output. LEADING SLASH MATTERS: an unanchored `data/` also matches
+# web/public/data/, which holds the JSON every page reads, and the Vercel build
+# fails on the missing imports rather than degrading visibly.
+/data/
 *.parquet
+
+# web/public/medivu.pmtiles is deliberately committed (~11 MB). Vercel builds
+# from the repo, so an ignored tile archive means a blank map in production.

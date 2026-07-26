@@ -1,0 +1,320 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail-w) 1fr;
+  height: calc(100vh - var(--nav-h));
+  overflow: hidden;
+}
+
+.rail {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pad {
+  padding: 20px 24px;
+}
+
+.section {
+  border-bottom: 1px solid var(--line);
+}
+
+.headline {
+  font-size: 28px;
+  line-height: 1.06;
+  margin: 0 0 8px;
+}
+
+.headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+  max-width: 32ch;
+}
+
+/* ---------- layer switch ---------- */
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.layer {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 9px;
+  margin-left: -9px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color .13s, background .13s;
+}
+
+.layer:hover {
+  color: var(--text);
+  background: var(--raised);
+}
+
+.layer[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--raised);
+}
+
+.tick {
+  width: 9px;
+  color: var(--accent);
+  opacity: 0;
+  font-size: 11px;
+}
+
+.layer[aria-pressed='true'] .tick {
+  opacity: 1;
+}
+
+.layerNote {
+  display: block;
+  color: var(--dim);
+  font-size: 11.5px;
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* ---------- legend ---------- */
+.ramp {
+  height: 9px;
+  border-radius: 2px;
+  margin: 2px 0 7px;
+  background: linear-gradient(90deg, var(--r0), var(--r1), var(--r2), var(--r3), var(--r4));
+}
+
+.rampInvert {
+  background: linear-gradient(90deg, var(--r4), var(--r3), var(--r2), var(--r1), var(--r0));
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.swatch {
+  width: 26px;
+  height: 15px;
+  border-radius: 2px;
+  flex: none;
+  border: 1px solid var(--line);
+}
+
+.swatchHatch {
+  background: var(--r3);
+  background-image: repeating-linear-gradient(-45deg, transparent 0 2px, rgba(15, 22, 25, .62) 2px 4px);
+}
+
+.swatchNoData {
+  background: var(--no-data);
+}
+
+/* ---------- detail ---------- */
+.place {
+  font-family: var(--mono);
+  font-size: 23px;
+  letter-spacing: .02em;
+  margin: 0;
+}
+
+.placeSub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 3px 0 0;
+}
+
+.empty {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.verdict {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 9px 0 0;
+}
+
+.verdict b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.rows {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+}
+
+.rows th,
+.rows td {
+  text-align: left;
+  padding: 6px 0;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.rows th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.rows td {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.rows tr:last-child th,
+.rows tr:last-child td {
+  border-bottom: 0;
+}
+
+.flag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #E4B25C;
+  border: 1px solid #4A3A20;
+  background: #241C10;
+  border-radius: 3px;
+  padding: 3px 7px;
+  margin-top: 14px;
+}
+
+.foot {
+  margin-top: auto;
+  padding: 18px 24px 24px;
+  font-size: 11.5px;
+  color: var(--dim);
+  line-height: 1.55;
+}
+
+/* ---------- canvas ---------- */
+.canvasWrap {
+  position: relative;
+  height: 100%;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.tip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  padding: 6px 9px;
+  background: rgba(10, 15, 17, .94);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--text);
+  transform: translate(12px, 12px);
+  white-space: nowrap;
+}
+
+.tip span {
+  color: var(--r4);
+}
+
+/* Semi-transparent and click-through on purpose. An opaque, interactive
+   overlay turned a false alarm into an apparently dead map twice; this way a
+   working map stays visible and usable even when the readiness check is wrong. */
+.boot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  background: rgba(15, 22, 25, .86);
+  text-align: center;
+  padding: 32px;
+  pointer-events: none;
+}
+
+.bootInner {
+  max-width: 46ch;
+}
+
+.bootInner h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.bootInner p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.bootInner code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: #111A1D;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46vh 1fr;
+  }
+
+  .rail {
+    order: 2;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .canvasWrap {
+    order: 1;
+  }
+}

@@ -1,0 +1,162 @@
+/*
+  Design tokens.
+
+  ONE RULE DOES MOST OF THE WORK: data and interface never share a hue.
+  Every measurement on screen is drawn in the amber ramp; every control, link
+  and selection state is teal. You can always tell at a glance which marks are
+  the data and which are the chrome, without a legend.
+
+  The ramp is single-hue and ordered by luminance, so on the ink background
+  well-served areas sink away and underserved areas glow. Bright always means
+  worse, on the map and in the charts.
+*/
+:root {
+  --ink: #0F1619;
+  --panel: #141D21;
+  --raised: #1B272B;
+  --line: #243237;
+  --line-soft: #1B2529;
+  --text: #D8DDD9;
+  --muted: #7A8A87;
+  --dim: #55635F;
+  --accent: #4FB3A5;
+  --accent-dim: #2E6C64;
+
+  --r0: #1C262B;
+  --r1: #4A4433;
+  --r2: #7D6B3A;
+  --r3: #B79343;
+  --r4: #F0C86A;
+  --no-data: #1A2226;
+
+  --sans: var(--font-plex-sans), system-ui, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, monospace;
+  --display: var(--font-fraunces), Georgia, serif;
+
+  --rail-w: 392px;
+  --nav-h: 52px;
+  --measure: 68ch;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Numerals are data, so they are always mono and always tabular: columns of
+   figures line up and a changing value does not reflow its neighbours. */
+.num, table td, .mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0 0 11px;
+}
+
+/* ---------- nav ---------- */
+.nav {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.nav .wordmark {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--text);
+}
+.nav .wordmark:hover { text-decoration: none; color: var(--accent); }
+.nav nav { display: flex; gap: 20px; margin-left: auto; }
+.nav nav a {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 3px 0;
+  border-bottom: 1px solid transparent;
+}
+.nav nav a:hover { color: var(--text); text-decoration: none; }
+.nav nav a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- prose pages ---------- */
+.prose-page { padding: 56px 22px 96px; }
+.prose { max-width: var(--measure); margin: 0 auto; }
+.prose h1 { font-size: 40px; margin-bottom: 14px; }
+.prose h2 { font-size: 24px; margin: 46px 0 12px; }
+.prose h3 { font-size: 17px; margin: 30px 0 8px; font-weight: 600; }
+.prose p, .prose li {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #C3CCC8;
+}
+.prose .lede { font-size: 18px; color: var(--muted); line-height: 1.6; }
+.prose ul { padding-left: 20px; }
+.prose li { margin-bottom: 7px; }
+.prose code {
+  font-family: var(--mono);
+  font-size: .88em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+th, td {
+  text-align: left;
+  padding: 8px 10px 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line-soft);
+}
+th { font-weight: 500; color: var(--muted); }
+td { color: var(--text); text-align: right; }
+td:first-child, th:first-child { text-align: left; font-family: var(--sans); }
+
+.note {
+  border-left: 2px solid var(--accent-dim);
+  padding: 2px 0 2px 15px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.caveat { border-left-color: var(--r2); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
