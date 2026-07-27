@@ -17,7 +17,7 @@ const num = (p: Props, k: string): number | null => {
 const ROWS: [string, string, (v: number) => string][] = [
   ['Deaths per 100k, age-adjusted', 'asmr_per_100k', n0],
   ['Primary care per 100k', 'access_primary_care', n0],
-  ['Health centres per 100k', 'access_safety_net', n1],
+  ['Clinic staff FTE per 100k', 'access_safety_net', n1],
   ['No health cover', 'uninsured_pct', (v) => n1(v) + '%'],
   ['No vehicle', 'no_vehicle_pct', (v) => n1(v) + '%'],
   ['COPD', 'copd_pct', (v) => n1(v) + '%'],

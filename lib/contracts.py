@@ -67,6 +67,30 @@ supply_by_zip = DataFrameSchema(
 )
 
 
+#: HCAI Primary Care Clinic Annual Utilization, reduced to what the supply
+#: model needs. Unlike NPPES and HRSA this source carries its own coordinates,
+#: so these rows are never placed at a ZCTA centroid — the accessibility model
+#: routes from the clinic's actual location.
+hcai_clinic = DataFrameSchema(
+    {
+        "fac_no": Column(str, nullable=False),
+        "zip5": Column(str, _zip5, nullable=False),
+        # California's bounding box. A transposed lat/lon pair, or a row where
+        # the geocoder gave up and returned zeros, lands outside it — and a
+        # clinic at (0, 0) would be routed from the Gulf of Guinea.
+        "longitude": Column(float, Check.in_range(-125.0, -114.0), nullable=False),
+        "latitude": Column(float, Check.in_range(32.0, 42.5), nullable=False),
+        # Primary-care provider FTE: salaried + contract + volunteer.
+        "capacity": Column(float, Check.greater_than(0), nullable=False),
+        "encounters": Column(float, _nonneg, nullable=True),
+        "fqhc": Column(bool, nullable=False),
+    },
+    strict=False,
+    unique=["fac_no"],
+    name="hcai_clinic",
+)
+
+
 hcai_facility = DataFrameSchema(
     {
         "HCAI_ID": Column(str, nullable=False),

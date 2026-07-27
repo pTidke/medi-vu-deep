@@ -2,39 +2,39 @@
   "width_by_population_quartile": [
     {
       "quartile": "smallest",
-      "mean_width": 320.0,
-      "median_width": 308.0,
+      "mean_width": 330.0,
+      "median_width": 332.0,
       "n": 341
     },
     {
       "quartile": "small",
-      "mean_width": 327.0,
-      "median_width": 331.0,
+      "mean_width": 329.0,
+      "median_width": 332.0,
       "n": 341
     },
     {
       "quartile": "large",
-      "mean_width": 299.0,
-      "median_width": 303.0,
+      "mean_width": 301.0,
+      "median_width": 307.0,
       "n": 340
     },
     {
       "quartile": "largest",
       "mean_width": 276.0,
-      "median_width": 276.0,
+      "median_width": 280.0,
       "n": 341
     }
   ],
   "rural_finding": {
     "small_under_6k": {
       "n": 251,
-      "n_reliably_worst": 69,
-      "share": 0.2749
+      "n_reliably_worst": 67,
+      "share": 0.2669
     },
     "large_6k_plus": {
       "n": 1112,
-      "n_reliably_worst": 16,
-      "share": 0.0144
+      "n_reliably_worst": 18,
+      "share": 0.0162
     }
   },
   "propagated": [

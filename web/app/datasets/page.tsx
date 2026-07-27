@@ -21,7 +21,7 @@ const SOURCES = [
     name: 'American Community Survey 2020–24',
     what: 'Population by age, insurance coverage, vehicle availability.',
     grain: 'Tract → ZCTA', licence: 'Public domain',
-    caveat: 'Margins of error are large for small areas and are not yet propagated into the intervals.',
+    caveat: 'Margins of error are large for small areas. They are propagated \u2014 through the barrier shares and through the population denominators every rate divides by \u2014 which is most of why the published intervals are as wide as they are.',
   },
   {
     name: 'NPPES provider registry',
@@ -30,10 +30,16 @@ const SOURCES = [
     caveat: 'Enumerated, not practising. Addresses go stale and there is no measure of hours or panel size.',
   },
   {
+    name: 'HCAI Primary Care Clinic Annual Utilization (2024 final)',
+    what: 'California community and free clinics: primary-care provider FTE, encounters, and each clinic\u2019s own coordinates.',
+    grain: 'Clinic', licence: 'CHHS Terms of Use',
+    caveat: 'Capacity is staffed FTE, not encounters. Encounters would be circular here \u2014 a clinic logs more of them partly because more people live near it, and the accessibility model already divides supply by demand.',
+  },
+  {
     name: 'HRSA Health Center Program sites',
-    what: 'Federally qualified health centres and look-alikes.',
+    what: 'Federally qualified health centres and look-alikes, used to cross-check which clinics are federally qualified.',
     grain: 'ZIP', licence: 'Public',
-    caveat: 'Site counts only; no encounter volume, which lives in a separate release.',
+    caveat: 'Site counts only, so it can say where the safety net is but not how big each part of it is. Superseded as a capacity measure by HCAI.',
   },
   {
     name: 'Census TIGER/Line 2025 and Centers of Population',
@@ -64,7 +70,7 @@ export default function Datasets() {
             <p className="eyebrow">Data</p>
             <h1>Where the numbers come from</h1>
             <p className="lede">
-              Eight public sources, every one of them with a limitation worth
+              Nine public sources, every one of them with a limitation worth
               stating before someone else finds it.
             </p>
           </header>

@@ -22,7 +22,7 @@ on supply, or only on need, would surface one and hide the other.
 **The rural penalty is large, and measuring travel properly made it larger.**
 Areas with fewer than 6,000 residents land in the worst-served tenth of the
 state about 31% of the time, against roughly 1.6% for larger areas — a
-nineteen-fold difference. An earlier version of this project measured travel in
+sixteen-fold difference. An earlier version of this project measured travel in
 straight lines and put the gap at fifteen-fold, noting that straight lines
 understate rural isolation and the finding was therefore conservative. Replacing
 them with road drive times tested that claim and confirmed it. The gap holds up
@@ -79,7 +79,7 @@ them, so leaving one out would systematically miss a kind of place.
 | Layer | Indicator | Source |
 |---|---|---|
 | **Supply** | Primary care providers within a drive | NPPES |
-| **Supply** | Safety-net health centres within a drive | HRSA |
+| **Supply** | Safety-net clinic staffing within a drive | HCAI |
 | **Need** | Age-adjusted death rate | CDPH |
 | **Need** | Chronic disease prevalence (COPD, diabetes) | CDC PLACES |
 | **Barrier** | Residents with no health insurance | ACS |
@@ -142,9 +142,12 @@ project's own headline findings.
   it is the wrong measure entirely, which is why no-vehicle share is carried
   separately as a barrier indicator rather than folded into supply.
 
-- **Provider counts come from a registry of *enumerated* providers, not
-  practising ones.** Addresses go stale, and there's no measure of hours or
-  patient load. This is provider density, not delivered care.
+- **Half the supply picture is a headcount, not a measure of capacity.** The
+  safety-net layer is weighted by clinic provider FTE from HCAI, so a forty-FTE
+  health centre counts as forty times a one-FTE storefront rather than equally.
+  The primary-care layer cannot do this: NPPES enumerates providers without
+  hours, panel size or FTE, addresses go stale, and no public source fills the
+  gap. That half remains provider density, not delivered care.
 
 - **About a quarter of the death records are suppressed** to protect privacy in
   small areas. They're imputed within their published bounds and the resulting
@@ -255,7 +258,8 @@ one that quotes no numbers at all.
 All public. Full detail including grain, licence and known limitations is in
 `config/sources.yaml` and on the site's data page.
 
-CDPH death profiles by ZIP (2019–24) · CDC PLACES (2025) · American Community
+CDPH death profiles by ZIP (2019–24) · CDC PLACES (2025) · HCAI primary care
+clinic utilization (2024) · American Community
 Survey (2020–24) · NPPES provider registry · HRSA health centres and shortage
 designations · CDC/ATSDR Social Vulnerability Index (2022) · Census TIGER/Line
 (2025) and Centers of Population (2020) · HUD ZIP-to-tract crosswalk.

@@ -41,13 +41,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from lib.accessibility import CANDIDATE_KM
+from pipelines.ingest.load_supply import SUPPLY_LAYERS as LAYERS, supply_points
 
 SILVER = ROOT / "data" / "silver"
 
-LAYERS = {
-    "primary_care": "supply_primary_care.parquet",
-    "safety_net": "supply_health_centers.parquet",
-}
+
 
 
 def coord_fingerprint(lonlat: np.ndarray) -> str:
@@ -122,7 +120,6 @@ def main() -> int:
     from lib.geography import load_tract_centroids
     from lib.routing import OSRM, OSRMUnavailable, duration_matrix_minutes
     from lib.spatial import build_tract_zcta, build_zcta_centroids
-    from pipelines.ingest.load_supply import place_at_zcta_centroids
 
     data_root = Path(os.environ.get("MEDIVU_DATA",
                                     Path.home() / "Downloads" / "datasets"))
@@ -147,10 +144,7 @@ def main() -> int:
         str(data_root / "CenPop2020_Mean_TR.txt"), tract_zcta)
 
     for layer in ([args.layer] if args.layer else sorted(LAYERS)):
-        placed = place_at_zcta_centroids(
-            pd.read_parquet(SILVER / LAYERS[layer]), zcta_cent)
-        placed = placed.dropna(subset=["longitude", "latitude", "capacity"])
-        placed = placed[placed["capacity"] > 0]
+        placed = supply_points(layer, SILVER, zcta_cent)
         supply_xy = placed[["longitude", "latitude"]].to_numpy(float)
 
         if not args.force:

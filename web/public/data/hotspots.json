@@ -8,104 +8,104 @@
   ],
   "single_k": {
     "k": 8,
-    "hot": 275,
-    "cold": 259
+    "hot": 268,
+    "cold": 250
   },
   "consensus": {
-    "hot": 107,
-    "cold": 116,
-    "none": 1164
+    "hot": 87,
+    "cold": 106,
+    "none": 1194
   },
   "hot_by_region": [
+    {
+      "prefix": "935xx",
+      "n": 14
+    },
     {
       "prefix": "923xx",
       "n": 13
     },
     {
-      "prefix": "935xx",
-      "n": 9
-    },
-    {
-      "prefix": "953xx",
-      "n": 9
-    },
-    {
       "prefix": "922xx",
-      "n": 8
+      "n": 11
+    },
+    {
+      "prefix": "960xx",
+      "n": 9
     },
     {
       "prefix": "900xx",
       "n": 7
     },
     {
-      "prefix": "952xx",
-      "n": 7
-    },
-    {
-      "prefix": "954xx",
-      "n": 7
-    },
-    {
-      "prefix": "960xx",
-      "n": 7
-    },
-    {
-      "prefix": "925xx",
-      "n": 6
-    },
-    {
       "prefix": "956xx",
       "n": 6
+    },
+    {
+      "prefix": "932xx",
+      "n": 5
+    },
+    {
+      "prefix": "961xx",
+      "n": 5
+    },
+    {
+      "prefix": "924xx",
+      "n": 4
+    },
+    {
+      "prefix": "936xx",
+      "n": 3
     }
   ],
   "note": "A cluster is only reported when every neighbourhood size tested agrees. Which places are hot proved stable; how many did not, so the count at any single setting would overstate the precision available.",
   "caveat": "Gi* tests against complete spatial randomness, and nearly every geographic variable is spatially autocorrelated. The result establishes where clustering is and how intense, not that clustering exists.",
   "cross_method": {
     "reliably_worst_decile": 85,
-    "consensus_hot": 107,
-    "both": 46,
-    "clustered_only": 61
+    "consensus_hot": 87,
+    "both": 44,
+    "clustered_only": 43
   },
   "clustered_not_extreme": [
     {
       "geo_id": "93527",
-      "gi_star": 4.59,
-      "rank_median": 163,
+      "gi_star": 4.72,
+      "rank_median": 175,
       "population": 1707
     },
     {
       "geo_id": "93555",
-      "gi_star": 4.48,
-      "rank_median": 513,
+      "gi_star": 4.64,
+      "rank_median": 561,
       "population": 33601
     },
     {
-      "geo_id": "95666",
-      "gi_star": 4.46,
-      "rank_median": 146,
-      "population": 6624
-    },
-    {
-      "geo_id": "95665",
-      "gi_star": 4.34,
-      "rank_median": 105,
-      "population": 4474
-    },
-    {
       "geo_id": "92225",
-      "gi_star": 4.34,
-      "rank_median": 348,
+      "gi_star": 4.22,
+      "rank_median": 309,
       "population": 19163
     },
     {
-      "geo_id": "95224",
-      "gi_star": 4.3,
-      "rank_median": 187,
-      "population": 3139
+      "geo_id": "95666",
+      "gi_star": 4.21,
+      "rank_median": 139,
+      "population": 6624
+    },
+    {
+      "geo_id": "92310",
+      "gi_star": 4.13,
+      "rank_median": 455,
+      "population": 8445
+    },
+    {
+      "geo_id": "96032",
+      "gi_star": 4.05,
+      "rank_median": 176,
+      "population": 1617
     }
   ],
   "low_reliability_share": {
     "all_areas": 0.0187,
-    "hot_spots": 0.0467
+    "hot_spots": 0.046
   }
 }

@@ -93,7 +93,7 @@ def main() -> int:
     )
     from lib.geography import load_tract_centroids
     from lib.spatial import build_tract_zcta, build_zcta_centroids
-    from pipelines.ingest.load_supply import place_at_zcta_centroids
+    from pipelines.ingest.load_supply import SUPPLY_LAYERS, supply_points
 
     # ---- demand: tract population-weighted centroids -----------------------
     demand = load_tract_centroids(str(data_root / "CenPop2020_Mean_TR.txt"))
@@ -111,20 +111,20 @@ def main() -> int:
     print(f"ZCTA centroids: {len(zcta_cent):,}")
 
     # ---- supply ------------------------------------------------------------
-    sources = {
-        "primary_care": SILVER / "supply_primary_care.parquet",
-        "safety_net": SILVER / "supply_health_centers.parquet",
-    }
     supply = {}
-    for name, path in sources.items():
-        if not path.exists():
-            print(f"missing {path}; run pipelines/run_supply_extract.py first")
+    for name in SUPPLY_LAYERS:
+        try:
+            placed = supply_points(name, SILVER, zcta_cent)
+        except FileNotFoundError as e:
+            print(e)
             return 2
-        raw = pd.read_parquet(path)
-        placed = place_at_zcta_centroids(raw, zcta_cent)
         supply[name] = placed
-        print(f"{name:14s} ZIPs {len(placed):>5,}  "
-              f"capacity {int(placed['capacity'].sum()):>7,}")
+        # NOT `unit`: that name already holds the travel unit for the whole run,
+        # and rebinding it here made the sensitivity sweep report its catchment
+        # sizes in "FTE".
+        cap_unit = "FTE" if name == "safety_net" else "providers"
+        print(f"{name:14s} sites {len(placed):>5,}  "
+              f"capacity {placed['capacity'].sum():>9,.0f} {cap_unit}")
 
     # ---- accessibility -----------------------------------------------------
     out = pd.DataFrame({"geo_id": sorted(tract_zcta["zcta"].unique())})
@@ -138,12 +138,10 @@ def main() -> int:
             # output saying which, is worse than a run that stops.
             from pipelines.run_drivetime import load_cached
             d_clean = demand.dropna(subset=["longitude", "latitude"])
-            s_clean = s.dropna(subset=["longitude", "latitude", "capacity"])
-            s_clean = s_clean[s_clean["capacity"] > 0]
             travel = load_cached(
                 name,
                 d_clean[["longitude", "latitude"]].to_numpy(float),
-                s_clean[["longitude", "latitude"]].to_numpy(float),
+                s[["longitude", "latitude"]].to_numpy(float),
             )
             if travel is None:
                 print(f"\nno cached drive-time matrix for '{name}'.\n"

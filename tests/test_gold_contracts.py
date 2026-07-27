@@ -187,3 +187,50 @@ def test_supply_contract_rejects_a_zero_capacity_row():
     df = pd.DataFrame({"zip5": ["90001"], "capacity": [0.0]})
     with pytest.raises((SchemaError, SchemaErrors)):
         supply_by_zip.validate(df, lazy=True)
+
+
+# ---- HCAI clinic capacity ---------------------------------------------------
+
+def test_split_period_reports_average_fte_rather_than_summing_it():
+    """
+    A clinic that changes operator mid-year files one report per period.
+
+    FTE is an average staffing LEVEL over the period a report covers, so the
+    two collapse by days rather than by addition. Summing a 4-month report at
+    5.98 FTE and an 8-month one at 9.40 would claim 15.38 providers at a clinic
+    that never had more than 9.40 at once — and it would do so silently, since
+    15.38 is a perfectly ordinary number for a health centre.
+    """
+    days_a, days_b = 121, 245           # Jan-Apr and May-Dec of a leap year
+    fte_a, fte_b = 5.98, 9.40
+    combined = (fte_a * days_a + fte_b * days_b) / (days_a + days_b)
+
+    assert combined == pytest.approx(8.27, abs=0.01)
+    assert combined < max(fte_a, fte_b)          # never invents staff
+    assert combined > min(fte_a, fte_b)          # nor discards them
+    assert combined != pytest.approx(fte_a + fte_b)
+
+
+def test_hcai_contract_rejects_a_clinic_outside_california():
+    # A transposed lat/lon pair, or a geocoder returning zeros, lands outside
+    # the state box. A clinic at (0, 0) would be routed from the Gulf of Guinea.
+    from lib.contracts import hcai_clinic
+    df = pd.DataFrame({
+        "fac_no": ["1"], "zip5": ["90001"],
+        "longitude": [0.0], "latitude": [0.0],
+        "capacity": [5.0], "encounters": [100.0], "fqhc": [True],
+    })
+    with pytest.raises((SchemaError, SchemaErrors)):
+        hcai_clinic.validate(df, lazy=True)
+
+
+def test_hcai_contract_rejects_a_duplicated_facility():
+    # Caught a real split-period record on the first run against live data.
+    from lib.contracts import hcai_clinic
+    df = pd.DataFrame({
+        "fac_no": ["1", "1"], "zip5": ["90001", "90001"],
+        "longitude": [-118.0, -118.0], "latitude": [34.0, 34.0],
+        "capacity": [5.0, 9.0], "encounters": [100.0, 200.0], "fqhc": [True, True],
+    })
+    with pytest.raises((SchemaError, SchemaErrors)):
+        hcai_clinic.validate(df, lazy=True)

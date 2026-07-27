@@ -1,20 +1,25 @@
 """
 Supply-side loaders for the accessibility layer.
 
-Both sources carry a practice ZIP but no coordinates, so facilities are placed at
-the population-weighted centroid of their ZCTA (lib.spatial.build_zcta_centroids).
-Geocoding tens of thousands of addresses is its own project, and centroid
-placement is consistent with the precision straight-line distance already implies.
+NPPES and HRSA carry a practice ZIP but no coordinates, so those facilities are
+placed at the population-weighted centroid of their ZCTA
+(lib.spatial.build_zcta_centroids). Geocoding tens of thousands of addresses is
+its own project. HCAI clinics ship their own coordinates and skip that step.
 
-CAPACITY IS A COUNT, NOT A VOLUME
-Neither source ships a capacity measure we can use directly. An HRSA site file
-has no encounter counts (those live in the separate UDS release) and an NPPES
-record has no FTE, panel size, or hours. So capacity is 1 per site and 1 per
-provider. That means this measures FACILITY AND PROVIDER DENSITY, not delivered
-care volume: a two-physician rural clinic and a forty-physician urban practice
-count per provider, but a provider working one day a week counts the same as a
-full-time one. State this on the methodology page. HCAI clinic utilization
-(encounters, staffing FTEs) is the upgrade path.
+CAPACITY: A COUNT FOR NPPES, STAFFED TIME FOR CLINICS
+NPPES has no FTE, panel size or hours, so a provider there counts as 1 and the
+primary-care layer measures PROVIDER DENSITY: a provider working one day a week
+weighs the same as a full-timer.
+
+The safety-net layer no longer has that problem. It reads HCAI's Primary Care
+Clinic Annual Utilization report, where capacity is primary-care provider FTE,
+so a forty-FTE community health centre counts as forty times a one-FTE storefront
+instead of equally. HCAI also publishes each clinic's coordinates, so those rows
+are routed from where the clinic is rather than from its ZCTA's centroid.
+
+Fixing the same flaw for NPPES would need a provider-level hours source that
+does not exist publicly, so the limitation is stated on the methodology page
+rather than papered over.
 """
 from __future__ import annotations
 
@@ -23,7 +28,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from lib.contracts import supply_by_zip
+from lib.contracts import hcai_clinic, supply_by_zip
 from lib.validate import validate
 
 # ---------------------------------------------------------------------------
@@ -257,3 +262,161 @@ def place_at_zcta_centroids(
         lost = int(merged.loc[dropped, "capacity"].sum())
         print(f"  note: {dropped.sum()} ZIPs ({lost} capacity) had no ZCTA centroid")
     return merged[~dropped].reset_index(drop=True)
+
+
+# ---- HCAI community clinics -------------------------------------------------
+
+#: Salaried + contract + volunteer FTE across every primary-care provider
+#: discipline the report separates. HCAI totals these itself.
+_FTE_COL = "TOT_OF_TOT_FTE_BY_PRIM_CARE_PROVIDER_FOR_ENC"
+_ENC_COL = "TOT_ENC_BY_PRIM_CARE_PROVIDER_FOR_ENC"
+
+
+def load_clinic_capacity(path: str) -> pd.DataFrame:
+    """
+    HCAI Primary Care Clinic Annual Utilization -> [fac_no, zip5, longitude,
+    latitude, capacity, encounters, fqhc].
+
+    THIS IS THE MEASURE THE MODULE DOCSTRING PROMISED. Everywhere else in this
+    pipeline a facility counts as one unit of supply, so a two-physician rural
+    clinic and a forty-physician urban one are equal and a provider working one
+    day a week is worth a full-timer. Here capacity is primary-care provider
+    FTE, which is what that flaw was waiting for.
+
+    FTE RATHER THAN ENCOUNTERS, and the choice matters. Encounters are the
+    obvious "delivered care" number and they are the wrong input: a clinic
+    records more encounters partly because more people live near it, and E2SFCA
+    already divides supply by the demand competing for it. Feeding a
+    demand-driven quantity in as supply puts demand on both sides of that
+    division. FTE is what the clinic can staff regardless of who turns up.
+    Encounters come along anyway, as a cross-check rather than as an input.
+
+    Rows are kept only where the clinic was open, operating in the reporting
+    year, and staffed. The workbook also carries a few header and footer rows
+    that survive as text in numeric columns; requiring positive FTE and
+    in-state coordinates drops them without special-casing anything.
+    """
+    df = pd.read_excel(path, sheet_name="Page 1-8")
+    df.columns = [str(c).strip() for c in df.columns]
+
+    missing = {_FTE_COL, "FAC_NO", "LONGITUDE", "LATITUDE"} - set(df.columns)
+    if missing:
+        raise ValueError(
+            f"HCAI clinic file is missing {sorted(missing)}. The column names "
+            f"change between report years; check the vintage in sources.yaml."
+        )
+
+    num = lambda c: pd.to_numeric(df[c], errors="coerce")
+    text = lambda c: df[c].astype(str).str.strip() if c in df else pd.Series("", index=df.index)
+
+    begin = pd.to_datetime(df.get("FAC_OP_PER_BEGIN_DT"), format="mixed", errors="coerce")
+    end = pd.to_datetime(df.get("FAC_OP_PER_END_DT"), format="mixed", errors="coerce")
+    # Days covered by this report, defaulting to a full year when the dates are
+    # unusable. Used only to weight the FTE average below.
+    days = (end - begin).dt.days.add(1).where(lambda d: d > 0).fillna(365.0)
+
+    out = pd.DataFrame({
+        "fac_no": text("FAC_NO"),
+        "zip5": text("FAC_ZIP").str.extract(r"(\d{5})", expand=False),
+        "longitude": num("LONGITUDE"),
+        "latitude": num("LATITUDE"),
+        "capacity": num(_FTE_COL),
+        "encounters": num(_ENC_COL) if _ENC_COL in df else pd.NA,
+        "fqhc": text("FED_QUALIFIED").str.startswith("FQHC"),
+        "_days": days,
+        "_open": text("LICENSE_STATUS").str.lower().eq("open"),
+        "_ran": text("FAC_OPERATED_THIS_YR").str.lower().eq("yes"),
+    })
+
+    keep = (
+        out["_open"] & out["_ran"]
+        & out["capacity"].gt(0)
+        & out["zip5"].notna()
+        & out["longitude"].between(-125.0, -114.0)
+        & out["latitude"].between(32.0, 42.5)
+    )
+    dropped = int((~keep).sum())
+    out = out[keep].drop(columns=["_open", "_ran"]).reset_index(drop=True)
+    out["encounters"] = pd.to_numeric(out["encounters"], errors="coerce")
+
+    # A clinic that changed operator mid-year files one report per period, so
+    # the same FAC_NO appears twice. The two quantities collapse differently
+    # and getting that backwards invents staff: encounters accumulate over the
+    # year and add, but FTE is an average staffing LEVEL over the period it
+    # covers. Summing a 4-month report at 5.98 FTE and an 8-month one at 9.40
+    # would claim 15.38 providers at a clinic that never had more than 9.4 at
+    # once. Weighting by days covered gives 8.26, which is the annual average.
+    if out["fac_no"].duplicated().any():
+        n_split = int(out["fac_no"].duplicated().sum())
+        out["_w"] = out["capacity"] * out["_days"]
+        g = out.groupby("fac_no", as_index=False).agg(
+            zip5=("zip5", "first"),
+            longitude=("longitude", "first"),
+            latitude=("latitude", "first"),
+            fqhc=("fqhc", "max"),
+            encounters=("encounters", "sum"),
+            _w=("_w", "sum"),
+            _days=("_days", "sum"),
+        )
+        g["capacity"] = g.pop("_w") / g["_days"]
+        out = g
+        print(f"    {n_split} facility report(s) split across periods, "
+              f"combined by days covered")
+
+    out = out.drop(columns=["_days"], errors="ignore")
+
+    print(f"  HCAI clinics: {len(out):,} usable, {dropped:,} dropped "
+          f"(closed, not operating, unstaffed or ungeocoded)")
+    print(f"    primary-care FTE {out['capacity'].sum():,.0f}, "
+          f"{int(out['fqhc'].sum()):,} federally qualified")
+
+    return validate(out, hcai_clinic, layer="silver", source="hcai_clinic")
+
+
+# ---- the one place a supply layer becomes points -----------------------------
+
+#: Which silver table backs each accessibility layer, and whether its rows
+#: already know where they are.
+#:
+#: safety_net moved from HRSA site counts to HCAI clinic FTE. Both describe
+#: California's safety net, but HCAI reports staffing and ships coordinates,
+#: so the layer stopped being "how many doors are near you" and became "how
+#: much clinical time is near you". HRSA stays in the repo as an independent
+#: check on which clinics are federally qualified.
+SUPPLY_LAYERS = {
+    "primary_care": ("supply_primary_care.parquet", False),
+    "safety_net": ("supply_clinics.parquet", True),
+}
+
+
+def supply_points(layer: str, silver: Path, zcta_centroids: pd.DataFrame) -> pd.DataFrame:
+    """
+    The supply frame for a layer, as points, filtered exactly once.
+
+    BOTH THE ROUTER AND THE MODEL CALL THIS. run_drivetime builds a matrix whose
+    columns are these rows in this order, and run_supply multiplies that matrix
+    by these capacities. If the two ever filtered differently — a dropped
+    zero-capacity row here, a kept one there — column j would mean a different
+    clinic on each side and no output would look wrong. The manifest check
+    catches a mismatch, but only because there is a single definition to check
+    against.
+
+    Returns [longitude, latitude, capacity, ...], NaN- and zero-capacity rows
+    already removed.
+    """
+    if layer not in SUPPLY_LAYERS:
+        raise ValueError(f"unknown supply layer {layer!r}; "
+                         f"expected one of {sorted(SUPPLY_LAYERS)}")
+    fname, has_coords = SUPPLY_LAYERS[layer]
+    path = Path(silver) / fname
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} is missing. Run `python pipelines/run_supply_extract.py` "
+            f"to build the silver supply tables."
+        )
+
+    df = pd.read_parquet(path)
+    placed = df if has_coords else place_at_zcta_centroids(df, zcta_centroids)
+
+    placed = placed.dropna(subset=["longitude", "latitude", "capacity"])
+    return placed[placed["capacity"] > 0].reset_index(drop=True)

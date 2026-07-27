@@ -107,7 +107,7 @@ def main() -> int:
         draw_sigma, draw_access, population_rollup_matrix, monte_carlo_ranks,
     )
     from pipelines.ingest.load_acs import load_population_by_age
-    from pipelines.ingest.load_supply import place_at_zcta_centroids
+    from pipelines.ingest.load_supply import supply_points
 
     comp = pd.read_parquet(GOLD / "zcta_composite.parquet").set_index("geo_id")
     target = list(comp.index)
@@ -169,11 +169,11 @@ def main() -> int:
           f"{np.percentile(sigmas, 95):.1f}{unit}")
 
     access_draws = {}
-    for name, layer, fname in [
-        ("access_primary_care", "primary_care", "supply_primary_care.parquet"),
-        ("access_safety_net", "safety_net", "supply_health_centers.parquet"),
-    ]:
-        placed = place_at_zcta_centroids(pd.read_parquet(SILVER / fname), zcta_cent)
+    for name, layer in [("access_primary_care", "primary_care"),
+                        ("access_safety_net", "safety_net")]:
+        # Same helper run_supply and run_drivetime use, so all three agree on
+        # which facilities exist and in what order.
+        placed = supply_points(layer, SILVER, zcta_cent)
 
         if drivetime:
             # The same cached matrix run_supply used. Resampling the catchment
@@ -181,18 +181,15 @@ def main() -> int:
             # road routing would make the interval describe a model the index
             # does not use — the point estimate and its uncertainty have to be
             # answers about the same thing.
-            clean = placed.dropna(subset=["longitude", "latitude", "capacity"])
-            clean = clean[clean["capacity"] > 0]
             Dm = load_cached(
                 layer,
                 demand[["longitude", "latitude"]].to_numpy(float),
-                clean[["longitude", "latitude"]].to_numpy(float),
+                placed[["longitude", "latitude"]].to_numpy(float),
             )
             if Dm is None:
                 print(f"no cached drive-time matrix for '{layer}'; "
                       f"run `make drivetime` or pass --travel haversine")
                 return 3
-            placed = clean
             print(f"{name}: drive-time matrix, {Dm.nnz:,} routed pairs")
         else:
             print(f"computing {name} distance matrix (cutoff {args.cutoff:.0f}km)...")

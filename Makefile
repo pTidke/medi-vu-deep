@@ -37,7 +37,7 @@ export MEDIVU_DATA = $(DATA)
 
 help:
 	@echo "make all         run the whole pipeline end to end"
-	@echo "make test        run the test suite (158 tests, no data needed)"
+	@echo "make test        run the test suite (161 tests, no data needed)"
 	@echo "make mortality   age-standardised mortality per ZCTA"
 	@echo "make places      chronic disease prevalence per ZCTA"
 	@echo "make barriers    uninsured and no-vehicle per ZCTA"
@@ -131,8 +131,11 @@ osrm-graph: $(OSRM)/california.osrm.mldgr
 osrm-serve: $(OSRM)/california.osrm.mldgr
 ifdef OSRM_NATIVE
 	@pkill -f "osrm-routed.*california" 2>/dev/null || true
-	osrm-routed --algorithm mld --max-table-size $(OSRM_MAX_TABLE) \
-		--port $(OSRM_PORT) $(OSRM)/california.osrm &
+	@# Output goes to a file, not the terminal: make waits on its shell's stdout,
+	@# so a bare `&` starts the server and then hangs the target forever.
+	nohup osrm-routed --algorithm mld --max-table-size $(OSRM_MAX_TABLE) \
+		--port $(OSRM_PORT) $(OSRM)/california.osrm \
+		> $(OSRM)/routed.log 2>&1 &
 else
 	docker rm -f medivu-osrm 2>/dev/null || true
 	docker run -d --name medivu-osrm -p $(OSRM_PORT):5000 \
