@@ -171,11 +171,21 @@ def age_standardized_rate(
     Returns the age-standardized rate per `per` people.
 
     Missing bands contribute 0. Zero-population bands contribute 0 (no divide).
+
+    If NO band carries any population the rate is undefined, and this returns
+    NaN rather than 0.0. That distinction is load-bearing: 0.0 is not "no
+    information", it is the best mortality rate achievable, and a ZCTA that is
+    an airport or a studio backlot was being ranked among the worst-served
+    places in the state off the back of it. A rate needs a denominator.
     """
     rate = 0.0
+    covered = 0.0
     for band in CDPH_AGE_BANDS:
         pop = age_population.get(band, 0)
         if pop and pop > 0:
             band_rate = age_counts.get(band, 0) / pop
             rate += band_rate * STANDARD_WEIGHTS[band]
+            covered += STANDARD_WEIGHTS[band]
+    if covered == 0.0:
+        return float(np.nan)
     return rate * per

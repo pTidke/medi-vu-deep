@@ -112,7 +112,14 @@ supply:
     grain: facility
     key: FAC_NO
     license: CHHS Terms of Use
-    note: PRELIM - overwrites in place at final; pin the hash
+    note: >
+      USED AS THE SAFETY-NET CAPACITY MEASURE. capacity = primary-care provider
+      FTE (TOT_OF_TOT_FTE_BY_PRIM_CARE_PROVIDER_FOR_ENC), not encounters:
+      encounters are demand-driven and E2SFCA already divides supply by demand.
+      Ships LONGITUDE/LATITUDE, so these rows skip ZCTA-centroid placement.
+      Prefer the FINAL file (pcc24_util_data_final.xlsx). HCAI replaces the
+      preliminary file in place when the desk-audited version lands, so a
+      prelim URL silently serves different data later.
 
   ltc_staffing:
     title: HCAI Long-Term Care Facility Nurse Staffing

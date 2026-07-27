@@ -47,8 +47,12 @@ from pathlib import Path
 
 import pandas as pd
 
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+
+from lib.contracts import zcta_composite
+from lib.validate import validate
 
 GOLD = ROOT / "data" / "gold"
 
@@ -153,6 +157,7 @@ def main() -> int:
     out = out.reset_index()
 
     out_path = GOLD / "zcta_composite.parquet"
+    out = validate(out, zcta_composite, layer="gold", source="zcta_composite")
     out.to_parquet(out_path, index=False)
     print(f"\nwrote {out_path}")
 

@@ -26,7 +26,10 @@ def main() -> int:
     from pipelines.ingest.load_places import load_places
 
     src = data_root / "PLACES__ZCTA_Data_(GIS_Friendly_Format),_2025_release_20260723.csv"
-    df = load_places(str(src), grain="zcta")
+    # with_ci carries the model's own credible interval through to the gold
+    # table as a standard error per measure, so the Monte Carlo can resample
+    # prevalence instead of treating a modelled estimate as if it were measured.
+    df = load_places(str(src), grain="zcta", with_ci=True)
 
     out_path = ROOT / "data" / "gold" / "zcta_places.parquet"
     out_path.parent.mkdir(parents=True, exist_ok=True)

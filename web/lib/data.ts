@@ -14,6 +14,7 @@ import weights from '@/public/data/weights.json';
 import validation from '@/public/data/validation.json';
 import uncertainty from '@/public/data/uncertainty.json';
 import rankings from '@/public/data/rankings.json';
+import hotspots from '@/public/data/hotspots.json';
 
 export interface Summary {
   generated?: string;
@@ -48,7 +49,32 @@ export interface CorrRow { measure?: string; theme?: string; spearman?: number; 
 export interface Validation {
   mortality_vs_prevalence?: { rows: CorrRow[]; note: string };
   composite_vs_svi?: { rows?: CorrRow[]; n?: number; note?: string; error?: string };
-  composite_vs_hpsa?: { result: string; note: string };
+  composite_vs_hpsa?: {
+    grain?: string;
+    designation_type?: string;
+    n_counties?: number;
+    n_designated?: number;
+    discrimination?: {
+      designated_median?: number;
+      undesignated_median?: number;
+      p?: string;
+      agrees?: boolean;
+    };
+    severity?: { spearman?: number; p?: string; n?: number };
+    note?: string;
+    severity_note?: string;
+    error?: string;
+  };
+}
+
+export interface SweepRow { sigma: number; spearman?: number | null; n?: number; reference?: boolean }
+export interface CatchmentSensitivity {
+  travel_model?: 'drivetime' | 'haversine';
+  unit?: string;
+  reference_sigma?: number;
+  base_sigma?: number;
+  decay?: string;
+  rows?: SweepRow[];
 }
 
 export interface WidthRow { quartile: string; mean_width?: number; median_width?: number; n?: number }
@@ -59,11 +85,15 @@ export interface Uncertainty {
   propagated?: string[];
   not_propagated?: string[];
   note?: string;
-  catchment_sensitivity?: unknown;
+  catchment_sensitivity?: CatchmentSensitivity;
 }
 
 export interface RankRow {
   geo_id: string;
+  /** Display label, e.g. "near Dorris, Siskiyou County". A LABEL, never a key:
+   *  two ZCTAs in one town share it. geo_id remains the identity. */
+  label?: string | null;
+  county?: string | null;
   rank_median?: number | null;
   rank_p05?: number | null;
   rank_p95?: number | null;
@@ -81,11 +111,40 @@ export interface Rankings {
   widest_intervals?: RankRow[];
 }
 
+/** Clusters counted by county. Was a three-digit ZIP prefix, which named
+ *  nothing a reader could locate. */
+export interface RegionCount { region: string; n: number }
+export interface ClusteredArea {
+  geo_id: string;
+  label?: string | null;
+  gi_star?: number | null;
+  rank_median?: number | null;
+  population?: number | null;
+}
+export interface Hotspots {
+  neighbourhood_sizes?: number[];
+  single_k?: { k?: number; hot?: number; cold?: number };
+  consensus?: { hot?: number; cold?: number; none?: number };
+  hot_by_region?: RegionCount[];
+  cross_method?: {
+    reliably_worst_decile?: number;
+    consensus_hot?: number;
+    both?: number;
+    clustered_only?: number;
+  };
+  clustered_not_extreme?: ClusteredArea[];
+  low_reliability_share?: { all_areas?: number; hot_spots?: number };
+  note?: string;
+  caveat?: string;
+  error?: string;
+}
+
 export const SUMMARY = summary as Summary;
 export const WEIGHTS = weights as Weights;
 export const VALIDATION = validation as Validation;
 export const UNCERTAINTY = uncertainty as Uncertainty;
 export const RANKINGS = rankings as Rankings;
+export const HOTSPOTS = hotspots as Hotspots;
 
 /** Ratio behind the rural finding, computed rather than quoted. */
 export function ruralEnrichment(): number | null {

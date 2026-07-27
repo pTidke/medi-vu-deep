@@ -26,7 +26,7 @@ def main() -> int:
         return 2
 
     from pipelines.ingest.load_supply import (
-        load_health_centers, load_nppes_primary_care,
+        load_clinic_capacity, load_health_centers, load_nppes_primary_care,
     )
 
     SILVER.mkdir(parents=True, exist_ok=True)
@@ -37,6 +37,18 @@ def main() -> int:
     )
     hc.to_parquet(SILVER / "supply_health_centers.parquet", index=False)
     print(f"  ZIPs: {len(hc):,}   sites: {int(hc['capacity'].sum()):,}")
+
+    # HCAI community clinics. Unlike the two sources above this one reports
+    # staffing, so its capacity is provider FTE rather than a count of doors,
+    # and it ships coordinates so nothing is placed at a ZCTA centroid.
+    clinics_src = sorted(data_root.glob("pcc*_util_data_final.xlsx"))
+    if clinics_src:
+        print(f"\nloading HCAI clinic utilization ({clinics_src[-1].name})...")
+        cl = load_clinic_capacity(str(clinics_src[-1]))
+        cl.to_parquet(SILVER / "supply_clinics.parquet", index=False)
+    else:
+        print("\nno pcc*_util_data_final.xlsx in the data root; skipping HCAI "
+              "clinics. `make supply` will fall back to HRSA site counts.")
 
     nppes = (data_root / "NPPES_Data_Dissemination_July_2026_V2"
              / "npidata_pfile_20050523-20260712.csv")

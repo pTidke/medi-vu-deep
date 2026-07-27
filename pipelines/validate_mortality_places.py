@@ -21,6 +21,45 @@ from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+MEASURES = [
+    ("diabetes_pct", "diabetes"),
+    ("chd_pct", "coronary heart disease"),
+    ("copd_pct", "COPD"),
+]
+
+
+def correlate_mortality_prevalence(mort: pd.DataFrame,
+                                   places: pd.DataFrame) -> list[dict]:
+    """
+    Spearman of age-standardised mortality against each prevalence measure.
+
+    THE ONE IMPLEMENTATION. This ran twice with two different sampling rules:
+    here on a single set of ZCTAs, and again inside run_export_web.build_validation
+    with a per-measure dropna. That gave three correlations computed on three
+    different denominators while the site presented them as a comparable set.
+    They agreed by luck — PLACES suppresses the same ZCTAs across all three
+    measures — but the rules were never the same, and the next source that
+    suppresses unevenly would have separated them silently.
+
+    One common sample for all three, so the numbers are comparable to each
+    other. Low-reliability ZCTAs are dropped, as everywhere else, and so is any
+    ZCTA missing mortality or any prevalence measure.
+    """
+    merged = mort.merge(places, on="geo_id", how="inner")
+    if "low_reliability" in merged:
+        merged = merged[~merged["low_reliability"]]
+    cols = ["asmr_per_100k"] + [c for c, _ in MEASURES]
+    ok = merged.dropna(subset=[c for c in cols if c in merged])
+
+    rows = []
+    for col, label in MEASURES:
+        if col not in ok:
+            continue
+        rho, p = spearmanr(ok["asmr_per_100k"], ok[col])
+        rows.append({"measure": label, "spearman": float(rho),
+                     "p": float(p), "n": int(len(ok))})
+    return rows
+
 
 def main() -> int:
     os.environ.setdefault("MEDIVU_VALIDATE", "lazy")
@@ -43,14 +82,12 @@ def main() -> int:
     print(f"matched to PLACES: {len(merged) - n_missing}")
     print(f"missing prevalence (PLACES-suppressed): {n_missing}")
 
-    # correlate on reliable ZCTAs with prevalence present
-    ok = merged[~merged["low_reliability"] & merged["diabetes_pct"].notna()]
-    print(f"\ncorrelating on {len(ok)} reliable ZCTAs with prevalence:")
-    for col, label in [("diabetes_pct", "diabetes"),
-                       ("chd_pct", "coronary heart disease"),
-                       ("copd_pct", "COPD")]:
-        rho, p = spearmanr(ok["asmr_per_100k"], ok[col])
-        print(f"  ASMR vs {label:24s} rho={rho:+.3f}  p={p:.2e}")
+    rows = correlate_mortality_prevalence(mort, places)
+    if rows:
+        print(f"\ncorrelating on {rows[0]['n']} reliable ZCTAs with prevalence:")
+    for r in rows:
+        print(f"  ASMR vs {r['measure']:24s} "
+              f"rho={r['spearman']:+.3f}  p={r['p']:.2e}")
 
     return 0
 

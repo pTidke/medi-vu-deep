@@ -3,7 +3,8 @@ Export every number the website quotes, as JSON.
 
     python pipelines/run_export_web.py
 
-Writes web/public/data/{summary,weights,validation,uncertainty,rankings}.json.
+Writes web/public/data/{summary,weights,validation,uncertainty,rankings,
+hotspots}.json.
 
 WHY THIS EXISTS
 The methodology and analysis pages quote dozens of figures: rank agreement
@@ -53,10 +54,37 @@ def read_gold(name):
     return pd.read_parquet(p) if p.exists() else None
 
 
+#: A ZCTA counts as reliably worst-decile when the simulation puts it there in
+#: at least this share of draws.
+RELIABLE_PROB = 0.80
+
+
+def reliably_worst(unc) -> set[str]:
+    """
+    The ZCTAs the index will claim are in the worst decile, as ONE definition.
+
+    There were two. build_summary counted on the low-reliability-filtered frame
+    and reported 95; build_hotspots counted on the unfiltered frame and reported
+    99. Both numbers shipped in the same site, describing the same quantity, and
+    a reader comparing the analysis page against the cluster section would have
+    found them contradicting each other.
+
+    The filtered definition wins because it is the one every other export
+    already uses: the rankings tables, the rural finding and the width
+    quartiles all drop low-reliability ZCTAs first. A small-population area
+    whose rate is flagged unstable should not be quietly readmitted for the
+    headline count.
+    """
+    if unc is None:
+        return set()
+    ok = unc[~unc["low_reliability"]] if "low_reliability" in unc else unc
+    hit = ok["prob_worst_decile"] >= RELIABLE_PROB
+    return set(ok.loc[hit, "geo_id"].astype(str))
+
+
 # ---------------------------------------------------------------- summary ---
 
 def build_summary(comp, unc, supply, places, barriers, mort):
-    rel = comp[~comp["low_reliability"]] if comp is not None else None
     s = {
         "generated": date.today().isoformat(),
         "n_zcta": int(len(comp)) if comp is not None else None,
@@ -82,7 +110,7 @@ def build_summary(comp, unc, supply, places, barriers, mort):
                 s[f"{c}_median"] = _r(places[c].median(), 1)
     if unc is not None:
         u = unc[~unc["low_reliability"]] if "low_reliability" in unc else unc
-        s["n_reliably_worst_decile"] = int((u["prob_worst_decile"] >= 0.8).sum())
+        s["n_reliably_worst_decile"] = len(reliably_worst(unc))
         s["rank_width_median"] = _r(u["rank_width"].median(), 0)
     return s
 
@@ -133,7 +161,7 @@ def build_weights(comp):
 
 # ------------------------------------------------------------- validation ---
 
-def build_validation(comp, mort, places, data_root):
+def build_validation(comp, mort, places, data_root, names=None):
     """
     The two external validators, plus the mortality/prevalence cross-check.
 
@@ -144,19 +172,16 @@ def build_validation(comp, mort, places, data_root):
     from scipy.stats import spearmanr
     v = {}
 
-    # mortality vs PLACES prevalence
+    # mortality vs PLACES prevalence, computed by the same function that the
+    # standalone validator prints, so the site and the console cannot diverge.
     if mort is not None and places is not None:
-        m = mort.merge(places, on="geo_id", how="inner")
-        m = m[~m["low_reliability"]] if "low_reliability" in m else m
-        rows = []
-        for col, label in [("diabetes_pct", "diabetes"),
-                           ("chd_pct", "coronary heart disease"),
-                           ("copd_pct", "COPD")]:
-            sub = m[["asmr_per_100k", col]].dropna()
-            if len(sub) > 30:
-                rho, p = spearmanr(sub["asmr_per_100k"], sub[col])
-                rows.append({"measure": label, "spearman": _r(rho, 3),
-                             "p": f"{p:.2e}", "n": int(len(sub))})
+        from pipelines.validate_mortality_places import correlate_mortality_prevalence
+        rows = [
+            {"measure": r["measure"], "spearman": _r(r["spearman"], 3),
+             "p": f"{r['p']:.2e}", "n": r["n"]}
+            for r in correlate_mortality_prevalence(mort, places)
+            if r["n"] > 30
+        ]
         v["mortality_vs_prevalence"] = {
             "rows": rows,
             "note": ("Different agencies, different source data. Agreement is "
@@ -191,15 +216,34 @@ def build_validation(comp, mort, places, data_root):
         except Exception as e:
             v["composite_vs_svi"] = {"error": str(e)}
 
-    v["composite_vs_hpsa"] = {
-        "result": "inconclusive",
-        "note": ("Every one of California's 58 counties carries a designated "
-                 "primary care HPSA, so at county grain the variable cannot "
-                 "discriminate. HPSA also measures provider supply, which this "
-                 "index only gained late. A sharper test needs the tract-level "
-                 "HRSA shapefile. Reported because a null result you explain is "
-                 "worth more than a validation you quietly omit."),
-    }
+    hpsa_path = data_root / "HPSA_DASHBOARD.csv"
+    if names is not None and comp is not None and hpsa_path.exists():
+        from pipelines.validate_composite_hpsa import compare_composite_to_hpsa
+        r = compare_composite_to_hpsa(comp, names, str(hpsa_path))
+        r["note"] = (
+            "This test used to report inconclusive, and the reason was the "
+            "question rather than the answer. Every one of California's 58 "
+            "counties carries a designated primary care HPSA, so asking "
+            "whether a county has one could not discriminate. But HRSA "
+            "designates three different things and only Geographic Area is a "
+            "claim about a place: the other two mark a subgroup or a single "
+            "site, so a wealthy county with a correctional-facility HPSA "
+            "scored high while saying nothing about whether the county is "
+            "underserved. Restricted to area designations the variable splits "
+            "26 counties from 32 and discriminates cleanly."
+        )
+        r["severity_note"] = (
+            "The severity test is a genuine null: among designated counties "
+            "our composite does not track HRSA's score. We agree with the "
+            "federal government about WHICH counties are short of care and "
+            "not about HOW short. That is unsurprising at 26 points with a "
+            "score capped at 25, and it is reported rather than dropped."
+        )
+        v["composite_vs_hpsa"] = r
+    else:
+        v["composite_vs_hpsa"] = {
+            "error": "HPSA_DASHBOARD.csv or the names table is missing",
+        }
     return v
 
 
@@ -234,18 +278,21 @@ def build_uncertainty(unc):
         "propagated": [
             "Poisson sampling variation in death counts",
             "Suppression interval on imputed death cells (1-10 per cell)",
-            "Catchment size for the accessibility layer (lognormal around 15km)",
+            "Catchment size for the accessibility layer "
+            "(lognormal around a 25.5-minute drive)",
             "Weight-scheme choice (Dirichlet around the base scheme)",
+            "PLACES model credible intervals on chronic-disease prevalence",
+            "ACS margins of error on the uninsured and no-vehicle shares",
+            "ACS margins of error on the age-standardisation denominators",
         ],
         "not_propagated": [
-            "ACS margins of error",
-            "PLACES model confidence intervals",
             "ZIP-to-tract allocation uncertainty",
-            "Systematic error from using straight-line distance for travel time",
         ],
-        "note": ("Intervals are a lower bound on total uncertainty. The last "
-                 "item is systematic rather than random and cannot be fixed by "
-                 "resampling; only drive-time routing addresses it."),
+        "note": ("Intervals are a lower bound on total uncertainty. Straight-line "
+                 "distance used to head the second list and no longer appears on "
+                 "it: accessibility is now measured over road drive times, which "
+                 "removes that error rather than widening around it. A bias is "
+                 "not a variance, and resampling could never have fixed it."),
     }
 
     sweep = SILVER / "supply_sensitivity.json"
@@ -256,7 +303,158 @@ def build_uncertainty(unc):
 
 # -------------------------------------------------------------- rankings ---
 
-def build_rankings(unc, comp, supply, places, barriers, mort, n=25):
+def attach_names(df, names):
+    """
+    Left-join the human label onto a frame keyed on geo_id.
+
+    Left, never inner: a ZCTA with no name is still a ZCTA, and dropping it
+    here would silently shrink a ranking table because of a geography lookup.
+    """
+    if names is None or df is None or not len(df):
+        return df
+    return df.merge(names[["geo_id", "label", "county"]], on="geo_id", how="left")
+
+
+def build_hotspots(hot, comp, unc=None, names=None):
+    """
+    Spatial clustering, reported with the caveat that makes it honest.
+
+    Gi* tests against complete spatial randomness. Almost every geographic
+    variable is spatially autocorrelated, so "is there clustering" was nearly
+    certain to come back yes. What the test establishes is where the clusters
+    are and how intense, not that they exist at all.
+    """
+    if hot is None:
+        return {}
+    HOT, COLD, NONE = "hot", "cold", "none"
+
+    # A hotspot table written by an older version of the pipeline will not have
+    # the consensus column. Say so and skip, rather than aborting the whole
+    # export over one optional input: the other four files are still correct.
+    required = {"consensus", "cluster", "geo_id"}
+    missing = required - set(hot.columns)
+    if missing:
+        return {"error": f"zcta_hotspots.parquet is missing {sorted(missing)}; "
+                         "rerun `make hotspots` to rebuild it"}
+    ks = sorted(int(c.split("_")[-1]) for c in hot.columns
+                if c.startswith("gi_star_"))
+
+    def region_counts(frame):
+        """
+        Where the clusters are, by county.
+
+        This used to report three-digit ZIP prefixes — "922xx, 935xx" — which
+        is not a place anybody can locate, act on, or check. The clusters are
+        the most geographic finding in the project and they were the least
+        legible thing on the page.
+        """
+        if not len(frame):
+            return []
+        if names is not None:
+            j = frame.merge(names[["geo_id", "county"]], on="geo_id", how="left")
+            c = j["county"].dropna().value_counts().head(10)
+            return [{"region": str(k), "n": int(v)} for k, v in c.items()]
+        # No names table: say so rather than quietly emitting ZIP prefixes that
+        # look like an intended answer.
+        p = frame["geo_id"].astype(str).str[:3].value_counts().head(10)
+        return [{"region": f"{k}xx (no names table)", "n": int(v)} for k, v in p.items()]
+
+    con_hot = hot[hot["consensus"] == HOT]
+    con_cold = hot[hot["consensus"] == COLD]
+
+    out = {
+        "neighbourhood_sizes": ks,
+        "single_k": {
+            "k": ks[len(ks) // 2] if ks else None,
+            "hot": int((hot["cluster"] == HOT).sum()),
+            "cold": int((hot["cluster"] == COLD).sum()),
+        },
+        "consensus": {
+            "hot": int(len(con_hot)),
+            "cold": int(len(con_cold)),
+            "none": int((hot["consensus"] == NONE).sum()),
+        },
+        "hot_by_region": region_counts(con_hot),
+        "note": ("A cluster is only reported when every neighbourhood size "
+                 "tested agrees. Which places are hot proved stable; how many "
+                 "did not, so the count at any single setting would overstate "
+                 "the precision available."),
+        "caveat": ("Gi* tests against complete spatial randomness, and nearly "
+                   "every geographic variable is spatially autocorrelated. The "
+                   "result establishes where clustering is and how intense, "
+                   "not that clustering exists."),
+    }
+
+    # Two routes to "this place has a problem": the area's own rank interval,
+    # and whether its neighbourhood is collectively extreme. Where they diverge
+    # is the point of running both. The rank map's worst areas are almost all
+    # tiny; the cluster test surfaces mid-ranked towns of tens of thousands
+    # sitting inside badly served regions, which a rank map structurally cannot
+    # see.
+    if unc is not None and len(con_hot):
+        u = unc[["geo_id", "prob_worst_decile", "rank_median", "population"]]
+        j = con_hot.merge(u, on="geo_id", how="left", suffixes=("", "_u"))
+        # One definition, shared with the summary. See reliably_worst().
+        reliable = reliably_worst(unc)
+        in_both = j["geo_id"].astype(str).isin(reliable)
+        both = int(in_both.sum())
+        out["cross_method"] = {
+            "reliably_worst_decile": len(reliable),
+            "consensus_hot": int(len(con_hot)),
+            "both": both,
+            "clustered_only": int(len(con_hot)) - both,
+        }
+        only = attach_names(j[~in_both].nlargest(6, "gi_star"), names)
+        pop_col = "population_u" if "population_u" in only else "population"
+        out["clustered_not_extreme"] = [
+            {"geo_id": str(r["geo_id"]),
+             "label": None if pd.isna(r.get("label")) else str(r["label"]),
+             "gi_star": _r(r["gi_star"], 2),
+             "rank_median": None if pd.isna(r["rank_median"]) else int(r["rank_median"]),
+             "population": None if pd.isna(r[pop_col]) else int(r[pop_col])}
+            for _, r in only.iterrows()
+        ]
+
+    if comp is not None and len(con_hot):
+        m = con_hot.merge(comp[["geo_id", "low_reliability"]], on="geo_id",
+                          how="left", suffixes=("", "_c"))
+        col = "low_reliability_c" if "low_reliability_c" in m else "low_reliability"
+        if col in m:
+            out["low_reliability_share"] = {
+                "all_areas": _r(comp["low_reliability"].mean(), 4),
+                "hot_spots": _r(m[col].mean(), 4),
+            }
+    return out
+
+
+def build_search_index(names, unc):
+    """
+    Every named area, for the map's search box.
+
+    Compact on purpose: pairs rather than objects, because this file is loaded
+    by the map page itself and 1,389 objects with four keys each is several
+    times the size of 1,389 two-element arrays for exactly the same content.
+
+    Only the label ships. Everything the selected-area panel shows already
+    lives in the vector tiles, so duplicating it here would mean two copies of
+    the same numbers that could disagree after a partial rebuild. Search finds
+    the geo_id; the tile supplies the facts.
+    """
+    if names is None:
+        return {}
+    df = names[["geo_id", "label"]].copy()
+    if unc is not None and "rank_median" in unc:
+        # Rank orders the results, so a search for "Los Angeles" leads with the
+        # worst-served match rather than the lowest ZIP code.
+        df = df.merge(unc[["geo_id", "rank_median"]], on="geo_id", how="left")
+        df = df.sort_values("rank_median", na_position="last")
+    return {
+        "generated": date.today().isoformat(),
+        "areas": [[str(r.geo_id), str(r.label)] for r in df.itertuples()],
+    }
+
+
+def build_rankings(unc, comp, supply, places, barriers, mort, names=None, n=25):
     if unc is None:
         return {}
     df = unc.copy()
@@ -273,16 +471,23 @@ def build_rankings(unc, comp, supply, places, barriers, mort, n=25):
             "access_primary_care", "uninsured_pct", "no_vehicle_pct"]
     keep = [c for c in keep if c in df.columns]
 
+    # Before `rel` is sliced, not after: every subset below is taken from `df`,
+    # so a column added afterwards never reaches them.
+    has_label = names is not None
+    if has_label:
+        df = df.merge(names[["geo_id", "label", "county"]], on="geo_id", how="left")
+
     rel = df[~df["low_reliability"] & df["rank_median"].notna()]
 
     def rows(frame):
+        cols = keep + (["label", "county"] if has_label else [])
         out = []
-        for _, r in frame[keep].iterrows():
+        for _, r in frame[cols].iterrows():
             d = {}
-            for c in keep:
+            for c in cols:
                 val = r[c]
-                if c == "geo_id":
-                    d[c] = str(val)
+                if c in ("geo_id", "label", "county"):
+                    d[c] = None if pd.isna(val) else str(val)
                 elif c in ("access_primary_care", "access_safety_net"):
                     d[c] = _r(val * 1e5, 1) if pd.notna(val) else None
                 elif c.startswith("rank") or c == "population":
@@ -302,6 +507,11 @@ def build_rankings(unc, comp, supply, places, barriers, mort, n=25):
 # ------------------------------------------------------------------ main ---
 
 def main() -> int:
+    # Lazy on purpose, and it is not the exception it looks like. This step
+    # creates no gold table: it reads tables that were already validated under
+    # strict on the way in, and writes JSON. The only schemas it could trip are
+    # the bronze ones re-read by the SVI validator, where a halt would cost the
+    # other five exports over one optional input.
     os.environ.setdefault("MEDIVU_VALIDATE", "lazy")
     data_root = Path(os.environ.get("MEDIVU_DATA",
                                     Path.home() / "Downloads" / "datasets"))
@@ -312,6 +522,11 @@ def main() -> int:
     places = read_gold("zcta_places.parquet")
     barriers = read_gold("zcta_barriers.parquet")
     mort = read_gold("zcta_mortality.parquet")
+    hot = read_gold("zcta_hotspots.parquet")
+    names = read_gold("zcta_names.parquet")
+    if names is None:
+        print("note: no zcta_names.parquet; run `make placenames` for town and "
+              "county labels")
 
     missing = [n for n, d in [("composite", comp), ("uncertainty", unc)]
                if d is None]
@@ -323,13 +538,22 @@ def main() -> int:
     files = {
         "summary.json": build_summary(comp, unc, supply, places, barriers, mort),
         "weights.json": build_weights(comp),
-        "validation.json": build_validation(comp, mort, places, data_root),
+        "validation.json": build_validation(comp, mort, places, data_root,
+                                            names=names),
         "uncertainty.json": build_uncertainty(unc),
-        "rankings.json": build_rankings(unc, comp, supply, places, barriers, mort),
+        "rankings.json": build_rankings(unc, comp, supply, places, barriers,
+                                        mort, names=names),
+        "hotspots.json": build_hotspots(hot, comp, unc, names=names),
+        "places.json": build_search_index(names, unc),
     }
+    # Indented for the files a person reads while checking a figure against the
+    # site. places.json is a 1,395-row index nobody reads by eye, and the
+    # indentation was 40% of its bytes on a file the map page downloads.
     for name, payload in files.items():
         p = OUT / name
-        p.write_text(json.dumps(payload, indent=2))
+        compact = name == "places.json"
+        p.write_text(json.dumps(payload, indent=None if compact else 2,
+                                separators=(",", ":") if compact else None))
         print(f"wrote {p.relative_to(ROOT)}  ({p.stat().st_size / 1024:.1f} KB)")
 
     print("\nspot checks:")

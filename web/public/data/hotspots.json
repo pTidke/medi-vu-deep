@@ -1,0 +1,117 @@
+{
+  "neighbourhood_sizes": [
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "single_k": {
+    "k": 8,
+    "hot": 268,
+    "cold": 250
+  },
+  "consensus": {
+    "hot": 87,
+    "cold": 106,
+    "none": 1194
+  },
+  "hot_by_region": [
+    {
+      "region": "San Bernardino",
+      "n": 23
+    },
+    {
+      "region": "Kern",
+      "n": 12
+    },
+    {
+      "region": "Los Angeles",
+      "n": 10
+    },
+    {
+      "region": "Riverside",
+      "n": 5
+    },
+    {
+      "region": "Amador",
+      "n": 5
+    },
+    {
+      "region": "Siskiyou",
+      "n": 5
+    },
+    {
+      "region": "Inyo",
+      "n": 3
+    },
+    {
+      "region": "Humboldt",
+      "n": 3
+    },
+    {
+      "region": "Plumas",
+      "n": 3
+    },
+    {
+      "region": "Modoc",
+      "n": 3
+    }
+  ],
+  "note": "A cluster is only reported when every neighbourhood size tested agrees. Which places are hot proved stable; how many did not, so the count at any single setting would overstate the precision available.",
+  "caveat": "Gi* tests against complete spatial randomness, and nearly every geographic variable is spatially autocorrelated. The result establishes where clustering is and how intense, not that clustering exists.",
+  "cross_method": {
+    "reliably_worst_decile": 85,
+    "consensus_hot": 87,
+    "both": 44,
+    "clustered_only": 43
+  },
+  "clustered_not_extreme": [
+    {
+      "geo_id": "93527",
+      "label": "Inyokern, Kern County",
+      "gi_star": 4.72,
+      "rank_median": 175,
+      "population": 1707
+    },
+    {
+      "geo_id": "93555",
+      "label": "Ridgecrest, Kern County",
+      "gi_star": 4.64,
+      "rank_median": 561,
+      "population": 33601
+    },
+    {
+      "geo_id": "92225",
+      "label": "near Mesa Verde, Riverside County",
+      "gi_star": 4.22,
+      "rank_median": 309,
+      "population": 19163
+    },
+    {
+      "geo_id": "95666",
+      "label": "Buckhorn, Amador County",
+      "gi_star": 4.21,
+      "rank_median": 139,
+      "population": 6624
+    },
+    {
+      "geo_id": "92310",
+      "label": "San Bernardino County",
+      "gi_star": 4.13,
+      "rank_median": 455,
+      "population": 8445
+    },
+    {
+      "geo_id": "96032",
+      "label": "near Fort Jones, Siskiyou County",
+      "gi_star": 4.05,
+      "rank_median": 176,
+      "population": 1617
+    }
+  ],
+  "low_reliability_share": {
+    "all_areas": 0.0187,
+    "hot_spots": 0.046
+  }
+}

@@ -1,82 +1,178 @@
 /*
   Design tokens.
 
-  ONE RULE DOES MOST OF THE WORK: data and interface never share a hue.
-  Every measurement on screen is drawn in the amber ramp; every control, link
-  and selection state is teal. You can always tell at a glance which marks are
-  the data and which are the chrome, without a legend.
+  ONE RULE DOES MOST OF THE WORK: only data carries hue.
 
-  The ramp is single-hue and ordered by luminance, so on the ink background
-  well-served areas sink away and underserved areas glow. Bright always means
-  worse, on the map and in the charts.
+  Every measurement on screen — map fills, bars, rank intervals, legend swatches
+  — is drawn from the ochre ramp, or from the two-pole diverging pair reserved
+  for the cluster classification. Everything else (nav, links, buttons, focus
+  rings, the selected-area outline, table rules) is achromatic ink. You can
+  always tell at a glance which marks are the data and which are the chrome,
+  without a legend and without learning a convention.
+
+  This is stricter than the old dark build, which used teal for chrome. On a
+  light surface teal and the cluster blue measure ΔE 10.7 in normal vision —
+  below the 15 floor, so full-colour readers would struggle to separate a
+  control from a cold-spot polygon. Removing hue from the interface fixes that
+  by construction rather than by tuning.
+
+  The ramp is single-hue (32° spread, ochre→rust) and ordered by luminance, so
+  on paper well-served areas recede toward the background and underserved areas
+  darken. DARK ALWAYS MEANS WORSE, on the map and in every chart. (The dark
+  build ran the other way round; the map, the legend and the charts all flipped
+  together, which is why the ramp lives in exactly one place.)
 */
 :root {
-  --ink: #0F1619;
-  --panel: #141D21;
-  --raised: #1B272B;
-  --line: #243237;
-  --line-soft: #1B2529;
-  --text: #D8DDD9;
-  --muted: #7A8A87;
-  --dim: #55635F;
-  --accent: #4FB3A5;
-  --accent-dim: #2E6C64;
+  color-scheme: light;
 
-  --r0: #1C262B;
-  --r1: #4A4433;
-  --r2: #7D6B3A;
-  --r3: #B79343;
-  --r4: #F0C86A;
-  --no-data: #1A2226;
+  /* --- surfaces, achromatic ------------------------------------------- */
+  --paper: #F6F6F3;        /* page plane */
+  --surface: #FFFFFF;      /* cards, rail, popovers */
+  --sunken: #F1F1ED;       /* wells, table heads, tracks */
+  --raised: #FAFAF8;       /* hover wash on a white surface */
 
-  --sans: var(--font-plex-sans), system-ui, sans-serif;
-  --mono: var(--font-plex-mono), ui-monospace, monospace;
+  --line: #E2E3DE;         /* hairline */
+  --line-soft: #EDEEE9;    /* hairline, quieter */
+  --line-strong: #CFD1CB;  /* baselines, axis rules */
+
+  --ink: #15191B;          /* primary text, selection, focus */
+  --ink-2: #454E51;        /* secondary text */
+  --ink-3: #68716F;        /* muted: axis labels, captions (4.6:1 on white) */
+  --ink-4: #949B98;        /* faintest legible: units, tick text */
+
+  /* --- data: sequential ramp, light → dark, worse = darker ------------- */
+  --r0: #FBEDD6;
+  --r1: #EFCE96;
+  --r2: #DDA353;
+  --r3: #C0762A;
+  --r4: #8E4715;
+
+  /* Single-series charts take the ramp's fourth step: dark enough to read as
+     a mark on white, light enough that a row of them is not a wall of ink. */
+  --series: #C0762A;
+  --series-soft: #F3DFC1;  /* track / wash under the series colour */
+
+  /* --- data: diverging pair, clusters only ----------------------------- */
+  /* Validated all-pairs on this surface: CVD ΔE 20.0, normal ΔE 25.5. */
+  --hot: #B44A17;
+  --cold: #2C6FA6;
+  /* Tested and unremarkable: light enough to recede on the map, dark enough to
+     read as a filled segment on a white card. */
+  --neutral: #EDEEE9;
+  /* Never tested. Deliberately a step darker than --neutral, because "we did
+     not measure this" and "we measured this and found nothing" are different
+     claims and must not land on the same grey. */
+  --no-data: #DCDEDA;
+
+  /* --- type ------------------------------------------------------------ */
+  --sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   --display: var(--font-fraunces), Georgia, serif;
 
-  --rail-w: 392px;
-  --nav-h: 52px;
+  /* --- metrics --------------------------------------------------------- */
+  --rail-w: 408px;
+  --nav-h: 56px;
   --measure: 68ch;
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* --- motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --t-fast: 110ms;
+  --t: 200ms;
+  --t-slow: 420ms;
+
+  /* Shadows are used for one thing only: lifting a surface that genuinely
+     floats over the map. Never for decoration on a flat page. */
+  --lift: 0 1px 2px rgba(21, 25, 27, .05), 0 8px 24px -12px rgba(21, 25, 27, .18);
 }
 
 * { box-sizing: border-box; }
 
+/* Available to a screen reader, absent from the layout. Used for table
+   captions, where the visible card head already names the table. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--ink);
-  color: var(--text);
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--sans);
+  font-size: 16px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { overflow-x: hidden; }
 
-/* Numerals are data, so they are always mono and always tabular: columns of
-   figures line up and a changing value does not reflow its neighbours. */
-.num, table td, .mono {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
+/* Links are ink with a hairline underline that thickens on hover. No hue: the
+   underline is the affordance. */
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color var(--t-fast) var(--ease);
+}
+a:hover { text-decoration-color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
-h1, h2, h3 {
+::selection { background: var(--r1); color: var(--ink); }
+
+/* Numerals are data, so they are always mono and always tabular: columns of
+   figures line up and a changing value does not reflow its neighbours. The
+   exception is a display-size figure, where equal-width digits look loose —
+   .figure below opts back out. */
+.num, .mono, table td {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---------- typography ---------- */
+
+h1 {
   font-family: var(--display);
   font-optical-sizing: auto;
   font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1.08;
+  letter-spacing: -.02em;
+  line-height: 1.04;
+  margin: 0;
+}
+
+h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.2;
   margin: 0;
 }
 
 .eyebrow {
   font-family: var(--mono);
   font-size: 10.5px;
-  letter-spacing: .14em;
+  font-weight: 500;
+  letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--dim);
-  margin: 0 0 11px;
+  color: var(--ink-4);
+  margin: 0 0 12px;
 }
 
 /* ---------- nav ---------- */
@@ -84,79 +180,474 @@ h1, h2, h3 {
   height: var(--nav-h);
   display: flex;
   align-items: center;
-  gap: 26px;
-  padding: 0 22px;
+  gap: 24px;
+  padding: 0 20px;
   border-bottom: 1px solid var(--line);
-  background: var(--panel);
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
   position: sticky;
   top: 0;
-  z-index: 30;
-}
-.nav .wordmark {
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -.01em;
-  color: var(--text);
-}
-.nav .wordmark:hover { text-decoration: none; color: var(--accent); }
-.nav nav { display: flex; gap: 20px; margin-left: auto; }
-.nav nav a {
-  font-size: 13px;
-  color: var(--muted);
-  padding: 3px 0;
-  border-bottom: 1px solid transparent;
-}
-.nav nav a:hover { color: var(--text); text-decoration: none; }
-.nav nav a[aria-current="page"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
+  z-index: 40;
 }
 
-/* ---------- prose pages ---------- */
-.prose-page { padding: 56px 22px 96px; }
-.prose { max-width: var(--measure); margin: 0 auto; }
-.prose h1 { font-size: 40px; margin-bottom: 14px; }
-.prose h2 { font-size: 24px; margin: 46px 0 12px; }
-.prose h3 { font-size: 17px; margin: 30px 0 8px; font-weight: 600; }
+.nav .wordmark {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+}
+.nav .wordmark::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t) var(--ease-out);
+}
+.nav .wordmark:hover::after { transform: scaleX(1); }
+
+/* position: relative is load-bearing, not cosmetic. Without it the absolutely
+   positioned marker resolves against the sticky <header>, escapes this scroll
+   container, and pushes the document 39px wider than the viewport on a 360px
+   screen — a horizontal scrollbar on every page, traced back to one missing
+   containing block. */
+.nav .links {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(90deg, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+.nav .links::-webkit-scrollbar { display: none; }
+
+.nav .links a {
+  position: relative;
+  flex: none;
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--ink-3);
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.nav .links a:hover { color: var(--ink); background: var(--sunken); }
+.nav .links a[aria-current='page'] { color: var(--ink); }
+
+/* The active marker is one element that slides between items rather than a
+   border appearing under each. Movement makes the change legible; a border
+   that blinks on and off does not. */
+/* Base width is 1px and the slide is a single transform: translateX for the
+   position, scaleX for the length. Animating `width` would relayout the marker
+   on every frame for no visual gain. */
+.nav .marker {
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  width: 1px;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  transition: transform var(--t-slow) var(--ease-out), opacity var(--t) var(--ease);
+  pointer-events: none;
+}
+
+.nav .stamp {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--ink-4);
+  padding-left: 18px;
+  margin-left: 2px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+/* ---------- page scaffolding ---------- */
+.page { padding: 44px 22px 112px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+.page-head { margin: 0 0 36px; }
+.page-head h1 { font-size: clamp(32px, 4.4vw, 46px); margin-bottom: 16px; }
+.lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+  max-width: 58ch;
+}
+
+/* A two-column reading layout: the article, and a sticky contents rail to its
+   right. The rail is on the right so the article's left edge is the page's left
+   edge — the heading, the stat row and the body all start on the same line.
+   Below 1120px the rail is dropped rather than stacked: a table of contents
+   above the content it indexes is furniture, not navigation.
+
+   The rail's width and the gap are in rem, not px. The article column is sized
+   in ch, which scales with the root font size; mixing a fixed px rail against a
+   scaling text column meant the two drifted apart under browser zoom until they
+   collided. Everything here now scales together. */
+.doc {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) 12rem;
+  gap: 0 3.5rem;
+  justify-content: center;
+  align-items: start;
+}
+.doc-main { grid-column: 1; min-width: 0; }
+/* A page short enough not to need a contents rail drops the second column
+   rather than leaving a 196px hole that pushes the article off centre. */
+.doc.solo { grid-template-columns: minmax(0, var(--measure)); }
+
+.toc {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+  font-size: 12.5px;
+  line-height: 1.5;
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.toc a {
+  display: block;
+  padding: 5px 0;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease);
+}
+.toc a:hover { color: var(--ink); }
+.toc a[data-active='true'] { color: var(--ink); font-weight: 500; }
+
+/* ---------- prose ---------- */
+.prose { max-width: var(--measure); }
+.prose > h2 {
+  font-size: 21px;
+  margin: 56px 0 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.prose > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.prose h3 {
+  font-size: 15px;
+  margin: 34px 0 10px;
+  color: var(--ink);
+}
 .prose p, .prose li {
   font-size: 15.5px;
-  line-height: 1.68;
-  color: #C3CCC8;
+  line-height: 1.66;
+  color: var(--ink-2);
 }
-.prose .lede { font-size: 18px; color: var(--muted); line-height: 1.6; }
-.prose ul { padding-left: 20px; }
-.prose li { margin-bottom: 7px; }
+.prose p { margin: 0 0 14px; }
+.prose strong { color: var(--ink); font-weight: 600; }
+.prose ul { padding-left: 18px; margin: 0 0 14px; }
+.prose li { margin-bottom: 8px; }
+.prose li::marker { color: var(--ink-4); }
 .prose code {
   font-family: var(--mono);
   font-size: .88em;
-  background: var(--panel);
+  background: var(--sunken);
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 1px 5px;
 }
+.prose .num { color: var(--ink); font-size: .96em; }
 
-table { width: 100%; border-collapse: collapse; margin: 18px 0; }
-th, td {
-  text-align: left;
-  padding: 8px 10px 8px 0;
-  font-size: 13px;
-  border-bottom: 1px solid var(--line-soft);
+/* ---------- tables ---------- */
+/* Every table is wrapped so a wide one scrolls inside its own box instead of
+   pushing the page sideways on a phone. */
+.table-wrap {
+  overflow-x: auto;
+  margin: 20px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
 }
-th { font-weight: 500; color: var(--muted); }
-td { color: var(--text); text-align: right; }
-td:first-child, th:first-child { text-align: left; font-family: var(--sans); }
 
+table { width: 100%; border-collapse: collapse; min-width: 340px; }
+
+th, td {
+  text-align: right;
+  padding: 9px 14px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--line-soft);
+  white-space: nowrap;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--sunken);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--line);
+}
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody tr { transition: background var(--t-fast) var(--ease); }
+tbody tr:hover { background: var(--raised); }
+
+td { color: var(--ink); }
+th:first-child, td:first-child {
+  text-align: left;
+  font-family: var(--sans);
+  font-variant-numeric: normal;
+  color: var(--ink-2);
+  white-space: normal;
+  min-width: 8rem;
+}
+/* Opt a cell back into prose when it holds a sentence rather than a figure. */
+.cell-text {
+  text-align: left;
+  font-family: var(--sans);
+  font-variant-numeric: normal;
+  white-space: normal;
+  color: var(--ink-2);
+  min-width: 14rem;
+}
+
+/* ---------- notes ---------- */
 .note {
-  border-left: 2px solid var(--accent-dim);
-  padding: 2px 0 2px 15px;
-  margin: 20px 0;
-  color: var(--muted);
-  font-size: 14px;
+  border-left: 2px solid var(--line-strong);
+  padding: 3px 0 3px 16px;
+  margin: 22px 0;
+  color: var(--ink-3);
+  font-size: 13.5px;
   line-height: 1.6;
 }
+/* A caveat is data speaking about its own limits, so it is allowed the ramp. */
 .caveat { border-left-color: var(--r2); }
 
+/* ---------- cards and tiles ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+}
+/* A card set into running text needs the same vertical rhythm as a paragraph
+   block, so it does not have to be spaced by hand at every call site — but a
+   card inside a grid is spaced by the grid, and stacking both gave the
+   datasets page a 68px trench between every row. */
+.prose .card { margin: 24px 0 28px; }
+.prose .grid .card { margin: 0; }
+
+/* Grid rows stretch their cards to a common height, so anything that should
+   line up across a row — a metadata strip, a footnote — is pushed to the
+   bottom rather than left floating under text of whatever length. */
+.card-foot { margin-top: auto; padding-top: 14px; }
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+/* Wins over .prose h3 on order, and resets the prose margin with it — a card
+   title sits at the top of its card, not 34px down. */
+.card-head h3 { font-size: 14px; margin: 0; color: var(--ink); }
+.card-head .meta {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Stat tiles. Values use proportional figures: at 30px, tabular digits make a
+   number like 121 look gap-toothed. */
+/* The hairlines here are 1px gaps showing the container through, so an unfilled
+   cell would show as a grey block. auto-fit would leave one at most widths, so
+   the column count is stated rather than derived: two on a narrow screen or in
+   the rail, four when there is room. Every caller passes four tiles. */
+.tiles {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 900px) {
+  .tiles { grid-template-columns: repeat(var(--tile-cols, 4), minmax(0, 1fr)); }
+}
+.tile {
+  background: var(--surface);
+  padding: 15px 17px 16px;
+  transition: background var(--t) var(--ease);
+}
+.tile:hover { background: var(--raised); }
+.tile .label {
+  font-size: 11px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin: 0 0 9px;
+  line-height: 1.3;
+}
+.tile .figure {
+  font-family: var(--sans);
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: normal;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1;
+  color: var(--ink);
+  display: block;
+}
+.tile .unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-left: 3px;
+  letter-spacing: 0;
+}
+.tile .foot {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+  margin: 8px 0 0;
+}
+
+/* ---------- chart chrome ---------- */
+.chart { margin: 4px 0 2px; }
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.chart-sub {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.legend-row span.k { display: inline-flex; align-items: center; gap: 7px; }
+.legend-row i {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  flex: none;
+  display: block;
+}
+
+/* ---------- flags ---------- */
+.flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  background: var(--sunken);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.flag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--r3);
+  flex: none;
+}
+
+/* ---------- motion ---------- */
+/* One entrance, used everywhere: 10px up and a fade, once, on first sight.
+   Elements opt in with data-reveal; the observer in components/ui/Reveal.tsx
+   flips data-shown. Anything the observer never reaches stays visible, so a
+   failed script cannot hide content. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--t-slow) var(--ease-out), transform var(--t-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal][data-shown='true'] {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes shimmer {
+  from { background-position: -160% 0; }
+  to { background-position: 260% 0; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1120px) {
+  .doc { grid-template-columns: minmax(0, var(--measure)); gap: 0; }
+  .toc { display: none; }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 28px 16px 80px; }
+  .nav { gap: 14px; padding: 0 14px; }
+  .nav .stamp { display: none; }
+  .nav .links a { padding: 8px 8px; font-size: 13px; }
+  .lede { font-size: 16.5px; }
+  .prose p, .prose li { font-size: 15px; }
+  .prose > h2 { margin-top: 40px; font-size: 19px; }
+  .card { padding: 16px; }
+  .tile { padding: 13px 14px 14px; }
+  .tile .figure { font-size: 23px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; animation: none !important; }
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+}
+
+@media print {
+  .nav, .toc { display: none; }
+  body { background: #fff; }
+  [data-reveal] { opacity: 1; transform: none; }
 }

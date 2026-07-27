@@ -1,0 +1,202 @@
+/*
+  Chart chrome.
+
+  Two rules carry most of it. Marks wear the data hue and nothing else does:
+  tracks, baselines, rules and every piece of text stay achromatic, so a mark is
+  the only coloured thing in the frame. And white does the separating — a 2px
+  surface gap between touching segments rather than a stroke around each one,
+  because a stroke adds ink that is not data.
+
+  Growth animations key off the [data-reveal] wrapper the page puts around a
+  chart. Written the other way round on purpose: a bar is at full size by
+  default and is only pulled back to zero *inside* a reveal wrapper, so a chart
+  used without one, or with scripting off, is never stuck at zero width.
+*/
+
+.chart { width: 100%; }
+
+/* ---------- horizontal bars ---------- */
+
+.bars {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 3px 14px;
+  margin: 0;
+}
+
+.row {
+  display: contents;
+}
+
+.label {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  padding: 5px 0;
+  text-align: left;
+}
+
+.sub {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-4);
+  margin-top: 1px;
+}
+
+/* The track is interface, not data: it shows the extent of the scale, so it is
+   the same neutral as every other well on the page. */
+.track {
+  position: relative;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px 4px 4px 2px;
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-out);
+}
+
+[data-reveal] .fill { transform: scaleX(0); }
+[data-reveal][data-shown='true'] .fill { transform: scaleX(1); }
+
+.value {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  color: var(--ink);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Hovering a row lifts the whole triplet, which is why the highlight is drawn
+   as a full-width backdrop rather than a background on each cell. */
+.bars:hover .row:not(:hover) .label,
+.bars:hover .row:not(:hover) .value { color: var(--ink-3); }
+
+/* ---------- stacked part-to-whole ---------- */
+
+.stack {
+  display: flex;
+  height: 28px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--surface);
+  gap: 2px;              /* the surface gap — never a stroke */
+}
+
+.seg {
+  position: relative;
+  min-width: 2px;
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-out), filter var(--t-fast) var(--ease);
+}
+
+[data-reveal] .seg { transform: scaleX(0); }
+[data-reveal][data-shown='true'] .seg { transform: scaleX(1); }
+
+.stack:hover .seg { filter: saturate(.55) opacity(.72); }
+.stack .seg:hover { filter: none; }
+
+.segLabel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  letter-spacing: .02em;
+  pointer-events: none;
+}
+
+/* ---------- rank interval ---------- */
+
+.interval {
+  position: relative;
+  border-radius: 3px;
+  background: var(--sunken);
+  overflow: hidden;
+}
+
+/* The band is the claim: the span of ranks consistent with the data. It grows
+   outward from the median so the reader sees the estimate widen into its
+   uncertainty rather than a bar sliding in from the edge. */
+.band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--r2);
+  transition: transform 700ms var(--ease-out);
+}
+
+[data-reveal] .band { transform: scaleX(0); }
+[data-reveal][data-shown='true'] .band { transform: scaleX(1); }
+
+.median {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--r4);
+  transition: opacity 300ms var(--ease) 240ms;
+}
+
+[data-reveal] .median { opacity: 0; }
+[data-reveal][data-shown='true'] .median { opacity: 1; }
+
+/* The worst decile is a threshold we chose, not something measured, so the zone
+   and its edge are drawn in interface neutrals rather than the ramp.
+
+   The zone matters more than it looks: for the worst-served areas the interval
+   itself is a two-percent sliver at the far right, and against a plain track
+   the card read as empty. The shaded region gives those slivers something to
+   sit inside. */
+.decile {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 90%;
+  right: 0;
+  background: var(--line);
+}
+
+.threshold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-4);
+  margin-top: 5px;
+}
+
+/* ---------- shared ---------- */
+
+.caption {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-4);
+  margin: 12px 0 0;
+}
+
+@media (max-width: 520px) {
+  .bars { grid-template-columns: minmax(0, 1fr) max-content; gap: 2px 12px; }
+  /* On a narrow screen the label takes its own line above the bar rather than
+     squeezing the bar into nothing. */
+  .label { grid-column: 1 / -1; padding: 8px 0 2px; }
+}

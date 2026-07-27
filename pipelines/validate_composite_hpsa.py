@@ -10,16 +10,31 @@ from provider-to-population ratios we never touch. If our index agrees, that is
 independent corroboration on the SUPPLY side, complementing the SVI check which
 corroborates on the need/vulnerability side.
 
-WHAT THIS TEST CANNOT DO (stated up front, because the grain matters)
-HPSA_DASHBOARD.csv is HRSA's summary file. It carries County and a facility ZIP,
-but no census-tract identifiers for geographic-area designations. So this
-comparison runs at COUNTY grain: ~58 California counties against 1,389 ZCTAs.
-That is coarse. Every ZCTA in a county inherits the same HPSA score, which
-attenuates any correlation badly and cannot detect within-county variation.
+WHY THIS USED TO REPORT "INCONCLUSIVE", AND WHY IT NO LONGER DOES
+The earlier version asked whether a county carries a designated primary care
+HPSA. Every one of California's 58 does, so the variable could not discriminate
+and the honest answer was no answer.
 
-Read the result as "does the index broadly agree with federal shortage
-designations", not as a precise spatial validation. A finer test needs the
-geographic HPSA shapefile from data.hrsa.gov, which is a separate download.
+That question was too blunt in a specific way. HRSA designates three different
+things and only one of them describes an AREA:
+
+  Geographic Area   this place is short of care          <- comparable to us
+  Population Group  this subgroup within a place is      <- not an area claim
+  Facility          this one site serves a shortage      <- not an area claim
+
+Only 26 of 58 counties carry a Geographic Area designation, so that variable
+discriminates perfectly well. Mixing the three is what flattened the signal:
+a wealthy county with a correctional-facility HPSA scores high on the pooled
+measure while saying nothing about whether the county is underserved.
+
+WHAT THIS TEST CANNOT DO (stated up front, because the grain still matters)
+HPSA_DASHBOARD.csv carries County and a facility ZIP, but no census-tract
+identifiers, so the comparison runs at COUNTY grain: 58 counties against 1,389
+ZCTAs. Every ZCTA in a county inherits the same designation, which attenuates
+any correlation and cannot see within-county variation. Read the result as
+"does the index broadly agree with federal shortage designations", not as a
+precise spatial validation. A finer test needs the geographic HPSA shapefile
+from data.hrsa.gov, a separate download.
 
 A SECOND, SHARPER TEST
 The SVI comparison surfaced a rural pattern: our index flags small remote
@@ -43,11 +58,12 @@ sys.path.insert(0, str(ROOT))
 
 def zcta_to_county(data_root: Path) -> pd.DataFrame:
     """
-    Assign each ZCTA to the county holding the plurality of its population.
+    DEPRECATED. Use the gold names table, which is the single answer now.
 
-    Uses the cached tract->ZCTA crosswalk plus 2020 tract populations. A tract
-    GEOID's first five digits are its state+county FIPS, so no extra join is
-    needed to get county.
+    Kept only so an old invocation does not break. Deriving the county here as
+    well as in lib.placenames meant two answers to "which county is this ZCTA
+    in", which is the same failure mode that put a zero-population airport into
+    the published ranking.
     """
     xw = pd.read_parquet(ROOT / "data" / "silver" / "tract_zcta.parquet")
     xw["geoid"] = xw["geoid"].astype(str).str.zfill(11)
@@ -189,3 +205,112 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# ---- the sharpened test, callable from the exporter -------------------------
+
+#: HRSA designates three different things. Only one of them is a claim about an
+#: AREA, which is the only kind comparable to an area-based index.
+AREA_TYPE = "Geographic Area"
+
+
+def load_area_hpsa(path: str) -> pd.DataFrame:
+    """
+    California primary-care GEOGRAPHIC AREA designations, by county.
+
+    Returns [county, hpsa_score, n_designations].
+
+    County names are normalised to TIGER's NAME field, which is the bare
+    "Modoc" rather than HRSA's "Modoc County, CA". Both suffixes are stripped
+    here rather than at the join, because a name join that silently matches
+    nothing looks exactly like a dataset with no designations in it — which is
+    what the first run of this reported.
+    """
+    df = pd.read_csv(path, dtype=str, low_memory=False)
+    col = "Proper County Name and State Abbreviation"
+
+    df = df[df[col].astype(str).str.endswith(", CA")]
+    df = df[df["Discipline"].astype(str)
+              .str.contains("primary care", case=False, na=False)]
+    df = df[df["HPSA Status"].astype(str).str.strip().str.lower().eq("designated")]
+    df = df[df["HPSA Type (Category)"].astype(str).str.strip().eq(AREA_TYPE)]
+
+    df = df.assign(
+        county=(df[col].str.replace(", CA", "", regex=False)
+                       .str.replace(r"\s+County$", "", regex=True)
+                       .str.strip()),
+        score=pd.to_numeric(df["HPSA Score"], errors="coerce"),
+    )
+    return (df.groupby("county", as_index=False)
+              .agg(hpsa_score=("score", "mean"),
+                   n_designations=("score", "size")))
+
+
+def compare_composite_to_hpsa(comp: pd.DataFrame, names: pd.DataFrame,
+                              hpsa_path: str) -> dict:
+    """
+    Two tests at county grain, reported together.
+
+    1. DISCRIMINATION. Do counties carrying a geographic-area designation score
+       worse on our index than counties that do not? This is the test the old
+       version could not run, because it asked about designations of any type
+       and every county has one of those.
+
+    2. SEVERITY. Among designated counties, does HRSA's own severity score
+       track our composite? Weaker by construction — 26 points, and the score
+       is capped at 25 so it compresses at the top — but it is a different
+       question from the first and worth reporting separately.
+
+    Returns a dict of results, or {"error": ...} rather than raising: a missing
+    optional input should not take the other five exports down with it.
+    """
+    from lib.counties import rollup_to_county
+
+    try:
+        hpsa = load_area_hpsa(hpsa_path)
+    except Exception as e:                       # noqa: BLE001 - reported, not raised
+        return {"error": f"could not read HPSA dashboard: {e}"}
+
+    scored = comp[~comp["low_reliability"] & comp["score_equal"].notna()]
+    by_county = rollup_to_county(scored, names, ["score_equal"])
+    if len(by_county) < 10:
+        return {"error": f"only {len(by_county)} counties rolled up"}
+
+    j = by_county.merge(hpsa, on="county", how="left")
+    j["designated"] = j["hpsa_score"].notna()
+
+    # A name join that matches nothing is indistinguishable from a source with
+    # no designations in it, and the second reads as a finding. Say which.
+    if not j["designated"].any():
+        return {"error": "no county names matched between HPSA and the names "
+                         "table; check the suffix normalisation"}
+
+    yes = j.loc[j["designated"], "score_equal"]
+    no = j.loc[~j["designated"], "score_equal"]
+
+    out = {
+        "grain": "county",
+        "designation_type": AREA_TYPE,
+        "n_counties": int(len(j)),
+        "n_designated": int(j["designated"].sum()),
+    }
+
+    if len(yes) > 3 and len(no) > 3:
+        u, p = mannwhitneyu(yes, no, alternative="greater")
+        out["discrimination"] = {
+            "designated_median": round(float(yes.median()), 4),
+            "undesignated_median": round(float(no.median()), 4),
+            "p": f"{p:.2e}",
+            "agrees": bool(p < 0.05),
+        }
+
+    sub = j[j["designated"]].dropna(subset=["hpsa_score", "score_equal"])
+    if len(sub) > 10:
+        rho, p = spearmanr(sub["score_equal"], sub["hpsa_score"])
+        out["severity"] = {
+            "spearman": round(float(rho), 3),
+            "p": f"{p:.2e}",
+            "n": int(len(sub)),
+        }
+
+    return out

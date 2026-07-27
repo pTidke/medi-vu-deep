@@ -55,20 +55,57 @@ from scipy import sparse
 
 EARTH_RADIUS_KM = 6371.0088
 
+#: Gaussian sigma for the straight-line model, in kilometres. Historical
+#: default, kept so the haversine path reproduces exactly.
+SIGMA_KM = 15.0
 
-# ---- distance decay ---------------------------------------------------------
+#: Gaussian sigma for the drive-time model, in MINUTES.
+#:
+#: Derived, not converted. Converting 15km into minutes is precisely the move
+#: this whole change exists to stop making: 15km is about 10 minutes on a rural
+#: highway and about 37 in city traffic, so there is no exchange rate.
+#:
+#: Instead the parameter is anchored to the catchment the literature and HRSA's
+#: rational-service-area guidance both use for primary care — 30 minutes — by
+#: requiring the decay to be at one half there:
+#:
+#:     exp(-30^2 / (2 s^2)) = 0.5  ->  s = 30 / sqrt(2 ln 2) = 25.48
+#:
+#: A facility 30 minutes away counts half as much as one next door, which is a
+#: claim someone can argue with, which is the point. The Monte Carlo resamples
+#: around it with the same multiplicative spread as before (see
+#: uncertainty.draw_sigma).
+#:
+#: Held at 25.5 rather than rounded to a friendlier 26: at 26 the weight at
+#: thirty minutes is 0.514, so the constant would no longer satisfy the property
+#: it was derived from and the comment above would be quietly false. A test pins
+#: the half-weight point for that reason.
+SIGMA_MINUTES = 25.5
 
-def gaussian_decay(d_km: np.ndarray, sigma_km: float) -> np.ndarray:
+#: Straight-line radius used to pick routing candidates. Not a model parameter:
+#: nothing beyond it can earn a non-negligible weight under SIGMA_MINUTES, so
+#: routing it would burn a table entry to compute a zero.
+CANDIDATE_KM = 90.0
+
+
+# ---- travel-cost decay ------------------------------------------------------
+#
+# `cost` and `sigma` share whatever unit the travel matrix is in: kilometres for
+# the haversine path, minutes for the OSRM one. These used to be named d_km and
+# sigma_km, which was true of the only matrix that existed at the time and is a
+# unit error waiting to happen now that a second one does.
+
+def gaussian_decay(cost: np.ndarray, sigma: float) -> np.ndarray:
     """
-    exp(-d^2 / (2 sigma^2)). Smooth, no cliff edge, and the usual choice in the
+    exp(-c^2 / (2 sigma^2)). Smooth, no cliff edge, and the usual choice in the
     E2SFCA literature once the classic stepped zones are relaxed.
     """
-    return np.exp(-(d_km ** 2) / (2.0 * sigma_km ** 2))
+    return np.exp(-(cost ** 2) / (2.0 * sigma ** 2))
 
 
-def exponential_decay(d_km: np.ndarray, sigma_km: float) -> np.ndarray:
-    """exp(-d / sigma). Heavier tail than Gaussian: more generous at distance."""
-    return np.exp(-d_km / sigma_km)
+def exponential_decay(cost: np.ndarray, sigma: float) -> np.ndarray:
+    """exp(-c / sigma). Heavier tail than Gaussian: more generous at distance."""
+    return np.exp(-cost / sigma)
 
 
 def stepped_decay(d_km: np.ndarray, zones: list[tuple[float, float]]) -> np.ndarray:
@@ -149,22 +186,43 @@ def distance_matrix(
     )
 
 
+def weights_from_travel(
+    D: sparse.csr_matrix,
+    *,
+    decay: str = "gaussian",
+    sigma: float = 15.0,
+) -> sparse.csr_matrix:
+    """
+    Apply a decay function to a stored travel-cost matrix, preserving sparsity.
+
+    `sigma` CARRIES NO UNIT OF ITS OWN — it is whatever D is in. That is the
+    whole point of this seam: hand it a haversine matrix in kilometres and
+    sigma is kilometres; hand it an OSRM matrix in minutes and sigma is minutes.
+    The parameter was called sigma_km, which stopped being true the moment
+    drive times arrived and would have been a silent unit error rather than a
+    loud one — a 15-minute catchment read as 15 kilometres is a plausible
+    number and a completely different model.
+
+    Operates on D.data directly, so this is a vectorised pass over the nonzeros
+    rather than a rebuild. Cheap enough to call thousands of times, which is
+    what makes the Monte Carlo over the catchment parameter tractable.
+    """
+    W = D.copy()
+    W.data = DECAYS[decay](D.data, sigma)
+    W.eliminate_zeros()
+    return W
+
+
+#: Kept so the name in older call sites still resolves. New code uses
+#: weights_from_travel, whose parameter does not claim a unit it cannot know.
 def weights_from_distances(
     D: sparse.csr_matrix,
     *,
     decay: str = "gaussian",
     sigma_km: float = 15.0,
 ) -> sparse.csr_matrix:
-    """
-    Apply a decay function to a stored distance matrix, preserving sparsity.
-
-    Operates on D.data directly, so this is a vectorised pass over the nonzeros
-    rather than a rebuild. Cheap enough to call thousands of times.
-    """
-    W = D.copy()
-    W.data = DECAYS[decay](D.data, sigma_km)
-    W.eliminate_zeros()
-    return W
+    """Deprecated alias for weights_from_travel, in kilometres."""
+    return weights_from_travel(D, decay=decay, sigma=sigma_km)
 
 
 def weight_matrix(
@@ -243,15 +301,64 @@ def accessibility_frame(
         if missing:
             raise ValueError(f"{name} frame missing columns: {missing}")
 
-    d = demand.dropna(subset=["longitude", "latitude"]).copy()
-    s = supply.dropna(subset=["longitude", "latitude", capacity_col]).copy()
-    s = s[s[capacity_col] > 0]
+    d, s = _clean_frames(demand, supply, demand_id, pop_col, capacity_col)
 
     W = weight_matrix(
         d[["longitude", "latitude"]].to_numpy(float),
         s[["longitude", "latitude"]].to_numpy(float),
         decay=decay, sigma_km=sigma_km, cutoff_km=cutoff_km,
     )
+    access = e2sfca(d[pop_col].to_numpy(float),
+                    s[capacity_col].to_numpy(float), W)
+    return pd.DataFrame({demand_id: d[demand_id].to_numpy(), "access": access})
+
+
+def _clean_frames(demand, supply, demand_id, pop_col, capacity_col):
+    """Shared row filtering, so both entry points drop exactly the same rows."""
+    d = demand.dropna(subset=["longitude", "latitude"]).copy()
+    s = supply.dropna(subset=["longitude", "latitude", capacity_col]).copy()
+    s = s[s[capacity_col] > 0]
+    return d, s
+
+
+def accessibility_from_travel(
+    demand: pd.DataFrame,
+    supply: pd.DataFrame,
+    travel: sparse.csr_matrix,
+    *,
+    demand_id: str = "geoid",
+    pop_col: str = "population",
+    capacity_col: str = "capacity",
+    decay: str = "gaussian",
+    sigma: float = SIGMA_MINUTES,
+) -> pd.DataFrame:
+    """
+    E2SFCA from a PREBUILT travel-cost matrix, whatever produced it.
+
+    This is the drive-time entry point. accessibility_frame builds a haversine
+    matrix and then does exactly this; the split exists because routing a
+    9,000 x 2,000 matrix takes minutes to hours and must not be repeated for
+    every sigma in a sweep or every draw of a Monte Carlo.
+
+    `travel` must be row-aligned to the demand frame AFTER the same null and
+    zero-capacity filtering this module applies, which is why that filtering
+    lives in one function both paths call. A misaligned matrix silently
+    attributes one tract's accessibility to another and nothing downstream can
+    detect it, so the shapes are checked here rather than trusted.
+
+    `sigma` is in the units of `travel`. The default is 25.5 minutes, not 15:
+    see SIGMA_MINUTES for where that number comes from.
+    """
+    d, s = _clean_frames(demand, supply, demand_id, pop_col, capacity_col)
+
+    if travel.shape != (len(d), len(s)):
+        raise ValueError(
+            f"travel matrix is {travel.shape} but the filtered frames are "
+            f"({len(d)}, {len(s)}). Build the matrix from the same frames, or "
+            f"row alignment is silently wrong."
+        )
+
+    W = weights_from_travel(travel, decay=decay, sigma=sigma)
     access = e2sfca(d[pop_col].to_numpy(float),
                     s[capacity_col].to_numpy(float), W)
     return pd.DataFrame({demand_id: d[demand_id].to_numpy(), "access": access})
@@ -273,9 +380,19 @@ def rollup_access_to_zcta(
     """
     df = (tract_access.merge(tract_pop, on="geoid", how="left")
                       .merge(tract_zcta, on="geoid", how="left"))
-    df["wsum"] = df[access_col] * df["population"]
+
+    # A tract with no measurement must leave the denominator as well as the
+    # numerator. pandas' sum skips NaN in `wsum` but would still count that
+    # tract's residents in `pop`, which silently divides the ZCTA's access by a
+    # population it never measured and drags the result toward zero. Islands,
+    # where the routed value is missing precisely because access is unusual,
+    # are exactly the places this would have distorted.
+    present = df[access_col].notna()
+    df["wsum"] = np.where(present, df[access_col] * df["population"], np.nan)
+    df["pop_measured"] = np.where(present, df["population"], np.nan)
+
     g = df.groupby("zcta", as_index=False).agg(
-        wsum=("wsum", "sum"), pop=("population", "sum")
+        wsum=("wsum", "sum"), pop=("pop_measured", "sum")
     )
     g["access"] = np.where(g["pop"] > 0, g["wsum"] / g["pop"], np.nan)
     return g.rename(columns={"zcta": "geo_id"})[["geo_id", "access"]]
