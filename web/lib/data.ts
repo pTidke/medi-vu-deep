@@ -49,7 +49,22 @@ export interface CorrRow { measure?: string; theme?: string; spearman?: number; 
 export interface Validation {
   mortality_vs_prevalence?: { rows: CorrRow[]; note: string };
   composite_vs_svi?: { rows?: CorrRow[]; n?: number; note?: string; error?: string };
-  composite_vs_hpsa?: { result: string; note: string };
+  composite_vs_hpsa?: {
+    grain?: string;
+    designation_type?: string;
+    n_counties?: number;
+    n_designated?: number;
+    discrimination?: {
+      designated_median?: number;
+      undesignated_median?: number;
+      p?: string;
+      agrees?: boolean;
+    };
+    severity?: { spearman?: number; p?: string; n?: number };
+    note?: string;
+    severity_note?: string;
+    error?: string;
+  };
 }
 
 export interface SweepRow { sigma: number; spearman?: number | null; n?: number; reference?: boolean }

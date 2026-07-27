@@ -59,7 +59,22 @@
     "note": "SVI includes uninsured and no-vehicle among its sixteen variables, which are also two of our barrier indicators. Only the themes marked INDEPENDENT are clean tests."
   },
   "composite_vs_hpsa": {
-    "result": "inconclusive",
-    "note": "Every one of California's 58 counties carries a designated primary care HPSA, so at county grain the variable cannot discriminate. HPSA also measures provider supply, which this index only gained late. A sharper test needs the tract-level HRSA shapefile. Reported because a null result you explain is worth more than a validation you quietly omit."
+    "grain": "county",
+    "designation_type": "Geographic Area",
+    "n_counties": 58,
+    "n_designated": 26,
+    "discrimination": {
+      "designated_median": 0.6787,
+      "undesignated_median": 0.5587,
+      "p": "9.61e-05",
+      "agrees": true
+    },
+    "severity": {
+      "spearman": 0.086,
+      "p": "6.75e-01",
+      "n": 26
+    },
+    "note": "This test used to report inconclusive, and the reason was the question rather than the answer. Every one of California's 58 counties carries a designated primary care HPSA, so asking whether a county has one could not discriminate. But HRSA designates three different things and only Geographic Area is a claim about a place: the other two mark a subgroup or a single site, so a wealthy county with a correctional-facility HPSA scored high while saying nothing about whether the county is underserved. Restricted to area designations the variable splits 26 counties from 32 and discriminates cleanly.",
+    "severity_note": "The severity test is a genuine null: among designated counties our composite does not track HRSA's score. We agree with the federal government about WHICH counties are short of care and not about HOW short. That is unsurprising at 26 points with a score capped at 25, and it is reported rather than dropped."
   }
 }

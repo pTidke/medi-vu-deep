@@ -3,7 +3,7 @@ import { WEIGHTS, VALIDATION, UNCERTAINTY, SUMMARY, HOTSPOTS, ruralEnrichment } 
 import { LAYERS } from '@/lib/layers';
 import Bars from '@/components/charts/Bars';
 import Toc from '@/components/ui/Toc';
-import { n0, n1, rho, share, DASH } from '@/lib/format';
+import { n0, n1, n2, rho, share, DASH } from '@/lib/format';
 
 export const metadata = { title: 'Methodology' };
 
@@ -28,6 +28,7 @@ export default function Methodology() {
   const enrich = ruralEnrichment();
   const svi = VALIDATION.composite_vs_svi;
   const sweep = UNCERTAINTY.catchment_sensitivity;
+  const hpsa = VALIDATION.composite_vs_hpsa;
 
   return (
     <main className="page">
@@ -325,12 +326,76 @@ export default function Methodology() {
               </>
             )}
 
-            {VALIDATION.composite_vs_hpsa && (
+            {hpsa && !hpsa.error && (
               <>
                 <h3 data-reveal>The composite against federal shortage designations</h3>
-                <p className="note caveat" data-reveal>
-                  {VALIDATION.composite_vs_hpsa.note}
+                <p data-reveal>
+                  HRSA decides independently where care is short, from
+                  provider-to-population ratios this index never touches. The
+                  comparison runs at county grain, because that is the finest
+                  the published file allows.
                 </p>
+
+                {hpsa.discrimination && (
+                  <>
+                    <div className="card" data-reveal>
+                      <div className="card-head">
+                        <h3>Counties with and without an area shortage designation</h3>
+                        <span className="meta">composite, 0–1</span>
+                      </div>
+                      <Bars
+                        max={1}
+                        rows={[
+                          {
+                            label: 'Designated',
+                            sub: `${n0(hpsa.n_designated)} counties`,
+                            value: hpsa.discrimination.designated_median ?? 0,
+                            display: n2(hpsa.discrimination.designated_median),
+                          },
+                          {
+                            label: 'Not designated',
+                            sub: `${n0((hpsa.n_counties ?? 0) - (hpsa.n_designated ?? 0))} counties`,
+                            value: hpsa.discrimination.undesignated_median ?? 0,
+                            display: n2(hpsa.discrimination.undesignated_median),
+                          },
+                        ]}
+                        caption={`Median county composite. Mann-Whitney p = ${hpsa.discrimination.p}.`}
+                      />
+                    </div>
+                    <p data-reveal>
+                      Counties HRSA designates score{' '}
+                      <span className="num">
+                        {n2(hpsa.discrimination.designated_median)}
+                      </span>{' '}
+                      against{' '}
+                      <span className="num">
+                        {n2(hpsa.discrimination.undesignated_median)}
+                      </span>{' '}
+                      for the rest, at{' '}
+                      <span className="num">p = {hpsa.discrimination.p}</span>.
+                      Two agencies, two methods, the same counties.
+                    </p>
+                  </>
+                )}
+
+                {hpsa.note && <p className="note" data-reveal>{hpsa.note}</p>}
+
+                {hpsa.severity && (
+                  <>
+                    <p data-reveal>
+                      The second question — whether we agree on{' '}
+                      <em>how</em> short — comes back null. Across the{' '}
+                      <span className="num">{n0(hpsa.severity.n)}</span>{' '}
+                      designated counties the correlation with HRSA&rsquo;s own
+                      severity score is{' '}
+                      <span className="num">{rho(hpsa.severity.spearman)}</span>{' '}
+                      at <span className="num">p = {hpsa.severity.p}</span>.
+                    </p>
+                    {hpsa.severity_note && (
+                      <p className="note caveat" data-reveal>{hpsa.severity_note}</p>
+                    )}
+                  </>
+                )}
               </>
             )}
 

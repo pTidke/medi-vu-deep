@@ -161,7 +161,7 @@ def build_weights(comp):
 
 # ------------------------------------------------------------- validation ---
 
-def build_validation(comp, mort, places, data_root):
+def build_validation(comp, mort, places, data_root, names=None):
     """
     The two external validators, plus the mortality/prevalence cross-check.
 
@@ -216,15 +216,34 @@ def build_validation(comp, mort, places, data_root):
         except Exception as e:
             v["composite_vs_svi"] = {"error": str(e)}
 
-    v["composite_vs_hpsa"] = {
-        "result": "inconclusive",
-        "note": ("Every one of California's 58 counties carries a designated "
-                 "primary care HPSA, so at county grain the variable cannot "
-                 "discriminate. HPSA also measures provider supply, which this "
-                 "index only gained late. A sharper test needs the tract-level "
-                 "HRSA shapefile. Reported because a null result you explain is "
-                 "worth more than a validation you quietly omit."),
-    }
+    hpsa_path = data_root / "HPSA_DASHBOARD.csv"
+    if names is not None and comp is not None and hpsa_path.exists():
+        from pipelines.validate_composite_hpsa import compare_composite_to_hpsa
+        r = compare_composite_to_hpsa(comp, names, str(hpsa_path))
+        r["note"] = (
+            "This test used to report inconclusive, and the reason was the "
+            "question rather than the answer. Every one of California's 58 "
+            "counties carries a designated primary care HPSA, so asking "
+            "whether a county has one could not discriminate. But HRSA "
+            "designates three different things and only Geographic Area is a "
+            "claim about a place: the other two mark a subgroup or a single "
+            "site, so a wealthy county with a correctional-facility HPSA "
+            "scored high while saying nothing about whether the county is "
+            "underserved. Restricted to area designations the variable splits "
+            "26 counties from 32 and discriminates cleanly."
+        )
+        r["severity_note"] = (
+            "The severity test is a genuine null: among designated counties "
+            "our composite does not track HRSA's score. We agree with the "
+            "federal government about WHICH counties are short of care and "
+            "not about HOW short. That is unsurprising at 26 points with a "
+            "score capped at 25, and it is reported rather than dropped."
+        )
+        v["composite_vs_hpsa"] = r
+    else:
+        v["composite_vs_hpsa"] = {
+            "error": "HPSA_DASHBOARD.csv or the names table is missing",
+        }
     return v
 
 
@@ -519,7 +538,8 @@ def main() -> int:
     files = {
         "summary.json": build_summary(comp, unc, supply, places, barriers, mort),
         "weights.json": build_weights(comp),
-        "validation.json": build_validation(comp, mort, places, data_root),
+        "validation.json": build_validation(comp, mort, places, data_root,
+                                            names=names),
         "uncertainty.json": build_uncertainty(unc),
         "rankings.json": build_rankings(unc, comp, supply, places, barriers,
                                         mort, names=names),

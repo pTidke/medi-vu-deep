@@ -300,3 +300,55 @@ def test_the_label_is_never_promoted_to_a_key():
     zcta_names.validate(df)                       # duplicate labels are fine
     assert df["label"].nunique() == 1             # and genuinely collide
     assert df["geo_id"].nunique() == 2            # while identity does not
+
+
+# ---- county rollups ---------------------------------------------------------
+
+def _names(n: int):
+    return pd.DataFrame({
+        "geo_id": [f"9000{i}" for i in range(n)],
+        "county": ["Kern"] * n,
+    })
+
+
+def test_county_mean_is_population_weighted_not_a_plain_mean():
+    """
+    A county is not the average of its ZCTAs.
+
+    One ZCTA of 90,000 people scoring 0.9 and one of 400 scoring 0.1 is a
+    county at 0.897, not 0.5. A plain mean would let 400 people count as much
+    as 90,000 and would systematically flatter counties made of many small
+    rural ZCTAs — which is most of the state by area.
+    """
+    from lib.counties import rollup_to_county
+    df = pd.DataFrame({
+        "geo_id": ["90000", "90001"],
+        "score": [0.9, 0.1],
+        "population": [90_000.0, 400.0],
+    })
+    got = rollup_to_county(df, _names(2), ["score"]).iloc[0]
+    assert got["score"] == pytest.approx((0.9 * 90_000 + 0.1 * 400) / 90_400)
+    assert got["score"] > 0.89
+    assert got["score"] != pytest.approx(0.5)
+
+
+def test_an_unmeasured_zcta_leaves_the_denominator_too():
+    # Same correction the accessibility rollup needed: skipping a NaN in the
+    # numerator while keeping its residents in the denominator drags the county
+    # toward zero using a population it never measured.
+    from lib.counties import rollup_to_county
+    df = pd.DataFrame({
+        "geo_id": ["90000", "90001"],
+        "score": [0.8, np.nan],
+        "population": [1_000.0, 9_000.0],
+    })
+    got = rollup_to_county(df, _names(2), ["score"]).iloc[0]
+    assert got["score"] == pytest.approx(0.8)     # not 0.08
+
+
+def test_a_county_with_nothing_measurable_is_nan_not_zero():
+    from lib.counties import rollup_to_county
+    df = pd.DataFrame({
+        "geo_id": ["90000"], "score": [np.nan], "population": [1_000.0],
+    })
+    assert np.isnan(rollup_to_county(df, _names(1), ["score"]).iloc[0]["score"])

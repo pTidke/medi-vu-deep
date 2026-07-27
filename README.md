@@ -122,7 +122,9 @@ gets a rank interval, not just a rank.
 
 **Validate against data the index never saw.** The CDC's Social Vulnerability
 Index and the federal shortage-area designations are held out entirely, so they
-can check the result without circularity.
+can check the result without circularity. Counties HRSA designates as primary
+care shortage areas score 0.68 on the composite against 0.56 for the rest
+(p = 9.6e-05) — two agencies, two methods, the same counties.
 
 Full detail, with every figure generated from the pipeline rather than typed in,
 lives on the site's methodology page.
@@ -179,6 +181,7 @@ lib/                  the load-bearing maths, unit tested
   geography             canonical keys, ZIP→tract allocation, ZCTA rollup
   spatial               tract↔ZCTA crosswalk, population-weighted centroids
   placenames            town and county names, by population-weighted centroid
+  counties              population-weighted county rollups of a ZCTA index
   deaths                suppression-aware reader, age standardisation
   mortality             the full death→rate chain
   accessibility         E2SFCA spatial access over a travel-cost matrix

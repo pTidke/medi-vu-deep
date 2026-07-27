@@ -37,7 +37,7 @@ export MEDIVU_DATA = $(DATA)
 
 help:
 	@echo "make all         run the whole pipeline end to end"
-	@echo "make test        run the test suite (165 tests, no data needed)"
+	@echo "make test        run the test suite (168 tests, no data needed)"
 	@echo "make mortality   age-standardised mortality per ZCTA"
 	@echo "make places      chronic disease prevalence per ZCTA"
 	@echo "make barriers    uninsured and no-vehicle per ZCTA"
