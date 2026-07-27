@@ -75,6 +75,10 @@ export interface Uncertainty {
 
 export interface RankRow {
   geo_id: string;
+  /** Display label, e.g. "near Dorris, Siskiyou County". A LABEL, never a key:
+   *  two ZCTAs in one town share it. geo_id remains the identity. */
+  label?: string | null;
+  county?: string | null;
   rank_median?: number | null;
   rank_p05?: number | null;
   rank_p95?: number | null;
@@ -92,9 +96,12 @@ export interface Rankings {
   widest_intervals?: RankRow[];
 }
 
-export interface RegionCount { prefix: string; n: number }
+/** Clusters counted by county. Was a three-digit ZIP prefix, which named
+ *  nothing a reader could locate. */
+export interface RegionCount { region: string; n: number }
 export interface ClusteredArea {
   geo_id: string;
+  label?: string | null;
   gi_star?: number | null;
   rank_median?: number | null;
   population?: number | null;

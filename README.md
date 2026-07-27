@@ -63,7 +63,9 @@ have.
 - **Hatched areas** have a rank interval too wide to place them confidently.
 - **Grey areas** have too few residents or recorded deaths to estimate anything.
 - **Click any area** to see its rank as a *span* against the whole state, plus
-  the measurements behind it.
+  the measurements behind it. Areas are named — "near Dorris, Siskiyou County",
+  not "96058" — because nobody thinks in ZIP codes. The name is a label and the
+  ZIP remains the identity every table joins on.
 
 There's also a "composite rank (single estimate)" layer. It exists so you can
 switch to it and watch the map become dramatically more confident-looking than
@@ -173,6 +175,7 @@ lib/                  the load-bearing maths, unit tested
   standard_population   2000 US Standard Population, collapsed to CDPH bands
   geography             canonical keys, ZIP→tract allocation, ZCTA rollup
   spatial               tract↔ZCTA crosswalk, population-weighted centroids
+  placenames            town and county names, by population-weighted centroid
   deaths                suppression-aware reader, age standardisation
   mortality             the full death→rate chain
   accessibility         E2SFCA spatial access over a travel-cost matrix
@@ -262,7 +265,8 @@ CDPH death profiles by ZIP (2019–24) · CDC PLACES (2025) · HCAI primary care
 clinic utilization (2024) · American Community
 Survey (2020–24) · NPPES provider registry · HRSA health centres and shortage
 designations · CDC/ATSDR Social Vulnerability Index (2022) · Census TIGER/Line
-(2025) and Centers of Population (2020) · HUD ZIP-to-tract crosswalk.
+(2025) places, counties and ZCTAs, and Centers of Population (2020) · HUD
+ZIP-to-tract crosswalk.
 
 ---
 

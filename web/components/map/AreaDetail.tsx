@@ -45,11 +45,21 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   const p95 = num(p, 'rank_p95');
   const width = num(p, 'rank_width');
 
+  // The name leads and the ZIP follows in the sub-line. The ZIP is the
+  // identity every table joins on, so it stays visible, but "near Dorris,
+  // Siskiyou County" is the thing a reader can actually place.
+  const label = typeof p.label === 'string' && p.label ? p.label : null;
   const head = (
     <>
       <p className="eyebrow">Selected area</p>
-      <p className={s.place}>{String(p.geo_id ?? DASH)}</p>
-      <p className={s.placeSub}>{pop == null ? DASH : n0(pop)} residents</p>
+      <p className={label ? s.placeName : s.place}>
+        {label ?? String(p.geo_id ?? DASH)}
+      </p>
+      <p className={s.placeSub}>
+        {label && <span className="num">{String(p.geo_id ?? DASH)}</span>}
+        {label && ' \u00b7 '}
+        {pop == null ? DASH : n0(pop)} residents
+      </p>
     </>
   );
 

@@ -234,3 +234,69 @@ def test_hcai_contract_rejects_a_duplicated_facility():
     })
     with pytest.raises((SchemaError, SchemaErrors)):
         hcai_clinic.validate(df, lazy=True)
+
+
+# ---- place names ------------------------------------------------------------
+
+def _named(lon, lat, place_poly=None, near_lon=None):
+    """One ZCTA at (lon, lat), against a single square place and one county."""
+    import geopandas as gpd
+    from shapely.geometry import Polygon
+    from lib.placenames import build_zcta_names
+
+    cent = pd.DataFrame({"zcta": ["90001"], "longitude": [lon], "latitude": [lat]})
+    box = place_poly or Polygon([(-118.1, 34.0), (-118.0, 34.0),
+                                 (-118.0, 34.1), (-118.1, 34.1)])
+    places = gpd.GeoDataFrame(
+        {"NAME": ["Testville"], "CLASSFP": ["C1"],
+         "INTPTLON": [str(near_lon if near_lon is not None else -118.05)],
+         "INTPTLAT": ["34.05"]},
+        geometry=[box], crs="EPSG:4326")
+    counties = gpd.GeoDataFrame(
+        {"NAME": ["Testshire"], "STATEFP": ["06"]},
+        geometry=[Polygon([(-119, 33), (-117, 33), (-117, 35), (-119, 35)])],
+        crs="EPSG:4326")
+    return build_zcta_names(cent, places, counties).iloc[0]
+
+
+def test_a_centroid_inside_a_place_takes_that_place_name():
+    r = _named(-118.05, 34.05)
+    assert r["place"] == "Testville"
+    assert r["name_source"] == "inside"
+    assert r["label"] == "Testville, Testshire County"
+
+
+def test_a_centroid_outside_but_close_is_labelled_near():
+    # Unincorporated land with a postal address naming a town it is not part
+    # of. Calling it "Testville" asserts a jurisdiction that does not exist.
+    r = _named(-118.02, 34.11)          # just north of the box
+    assert r["name_source"] == "near"
+    assert r["label"].startswith("near Testville")
+
+
+def test_a_centroid_far_from_any_place_falls_back_to_the_county():
+    r = _named(-118.9, 33.1)            # same county, far from the place
+    assert r["name_source"] == "county"
+    assert r["place"] is None
+    assert r["label"] == "Testshire County"
+
+
+def test_the_label_is_never_promoted_to_a_key():
+    """
+    Two ZCTAs in one town share a label, so nothing may group or join on it.
+
+    This is the property that makes the name safe to print everywhere: it is
+    guaranteed non-unique, and the contract deliberately does not enforce
+    uniqueness on it the way it does on geo_id.
+    """
+    from lib.contracts import zcta_names
+    df = pd.DataFrame({
+        "geo_id": ["90001", "90002"],
+        "place": ["Los Angeles", "Los Angeles"],
+        "county": ["Los Angeles", "Los Angeles"],
+        "label": ["Los Angeles, Los Angeles County"] * 2,
+        "name_source": ["inside", "inside"],
+    })
+    zcta_names.validate(df)                       # duplicate labels are fine
+    assert df["label"].nunique() == 1             # and genuinely collide
+    assert df["geo_id"].nunique() == 2            # while identity does not

@@ -225,6 +225,19 @@
   color: var(--ink);
 }
 
+/* A place name is prose and sets in the sans; a ZIP is a code and stays mono.
+   Using the mono face for "near Dorris, Siskiyou County" would make a name
+   look like an identifier. */
+.placeName {
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
 .placeSub {
   font-size: 12.5px;
   color: var(--ink-3);
@@ -295,6 +308,19 @@
 }
 .pick:hover { background: var(--sunken); color: var(--ink); }
 .pick[aria-current='true'] { background: var(--sunken); color: var(--ink); }
+/* Names are variable-length where a ZIP is always five characters, so the
+   column is capped and truncated rather than allowed to squeeze the bar out
+   of the row. */
+.pickName {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  max-width: 15ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .pickBar { min-width: 0; }
 
 .foot {
@@ -355,11 +381,19 @@
 }
 
 .tipId {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.tipZip {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink);
+  font-size: 10.5px;
+  color: var(--ink-4);
+  margin-top: 1px;
 }
 
 .tipVal {

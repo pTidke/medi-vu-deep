@@ -109,7 +109,9 @@ export default function MapView() {
                   aria-current={selectedId === r.geo_id}
                   onClick={() => pick(r)}
                 >
-                  <span>{r.geo_id}</span>
+                  <span className={s.pickName}>
+                    {r.label ?? r.geo_id}
+                  </span>
                   <span className={s.pickBar}>
                     {r.rank_median != null && r.rank_p05 != null && r.rank_p95 != null && (
                       <RankInterval
@@ -130,9 +132,10 @@ export default function MapView() {
 
         <footer className={s.foot}>
           Deaths CDPH 2019–24 · Prevalence CDC PLACES 2025 · Population and
-          coverage ACS 2020–24 · Providers NPPES · Health centres HRSA ·
-          Boundaries TIGER 2025. Access uses straight-line distance, so travel
-          time is understated in mountainous and coastal areas.
+          coverage ACS 2020–24 · Providers NPPES · Clinic staffing HCAI 2024 ·
+          Boundaries and place names TIGER 2025. Access is driving time over the
+          road network, routed with OSRM at free-flow speeds, so it knows no
+          rush hour and no bus timetable.
         </footer>
       </aside>
 

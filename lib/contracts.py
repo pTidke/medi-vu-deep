@@ -315,6 +315,24 @@ zcta_uncertainty = DataFrameSchema(
 )
 
 
+#: A ZCTA's human-readable label. Deliberately NOT unique: two ZCTAs in the same
+#: town share a name, which is exactly why the name may never be used as a key.
+#: geo_id stays the identity.
+zcta_names = DataFrameSchema(
+    {
+        "geo_id": Column(str, _zcta5, nullable=False),
+        "place": Column(str, nullable=True),
+        "county": Column(str, nullable=True),
+        "label": Column(str, Check.str_length(min_value=1), nullable=False),
+        "name_source": Column(str, Check.isin(["inside", "near", "county"]),
+                              nullable=False),
+    },
+    strict=False,
+    unique=["geo_id"],
+    name="zcta_names",
+)
+
+
 _CLUSTER_CLASSES = ["hot", "cold", "none"]
 
 zcta_hotspots = DataFrameSchema(

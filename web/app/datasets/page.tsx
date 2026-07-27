@@ -43,9 +43,9 @@ const SOURCES = [
   },
   {
     name: 'Census TIGER/Line 2025 and Centers of Population',
-    what: 'ZCTA and tract boundaries, population-weighted centroids.',
-    grain: 'Tract, ZCTA', licence: 'Public domain',
-    caveat: 'ZCTA boundaries are 2020 vintage and are not the same objects as postal ZIP codes.',
+    what: 'ZCTA, tract, place and county boundaries, plus population-weighted centroids. Places and counties are what turn a ZIP code into a town name.',
+    grain: 'Tract, ZCTA, place, county', licence: 'Public domain',
+    caveat: 'ZCTA boundaries are 2020 vintage and are not the same objects as postal ZIP codes. Place boundaries do not nest inside them either, so a name is a label for an area, never a claim that the area is that town.',
   },
   {
     name: 'HUD USPS ZIP-to-tract crosswalk',

@@ -32,12 +32,12 @@ OSRM_MAX_TABLE ?= 2000
 export MEDIVU_DATA = $(DATA)
 
 .PHONY: help all test mortality places barriers supply composite uncertainty \
-        hotspots tiles web validate clean deep-clean \
+        hotspots tiles web validate placenames clean deep-clean \
         osrm-graph osrm-serve osrm-stop drivetime
 
 help:
 	@echo "make all         run the whole pipeline end to end"
-	@echo "make test        run the test suite (161 tests, no data needed)"
+	@echo "make test        run the test suite (165 tests, no data needed)"
 	@echo "make mortality   age-standardised mortality per ZCTA"
 	@echo "make places      chronic disease prevalence per ZCTA"
 	@echo "make barriers    uninsured and no-vehicle per ZCTA"
@@ -48,6 +48,7 @@ help:
 	@echo "make composite   combine every layer into the index"
 	@echo "make uncertainty Monte Carlo rank intervals"
 	@echo "make hotspots    Getis-Ord Gi* spatial clustering test"
+	@echo "make placenames  town and county names for every ZCTA"
 	@echo "make validate    external validation against PLACES, SVI and HPSA"
 	@echo "make tiles       vector tiles for the map"
 	@echo "make web         JSON exports the website reads"
@@ -56,7 +57,7 @@ help:
 	@echo "Targets depend on the code that builds them, so editing a pipeline"
 	@echo "or a lib module rebuilds its output on the next run. Use -B to force."
 
-all: composite uncertainty hotspots validate tiles web
+all: composite uncertainty hotspots placenames validate tiles web
 
 test:
 	pytest -q
@@ -155,6 +156,12 @@ $(SILVER)/drivetime_primary_care.npz: $(SILVER)/supply_primary_care.parquet \
 	$(PY) pipelines/run_drivetime.py
 
 # ---- index -----------------------------------------------------------------
+
+# Names are independent of every indicator: they depend only on geography, so
+# they can be built at any point and nothing downstream blocks on them.
+placenames: $(GOLD)/zcta_names.parquet
+$(GOLD)/zcta_names.parquet: pipelines/run_placenames.py lib/placenames.py
+	$(PY) pipelines/run_placenames.py
 
 composite: $(GOLD)/zcta_composite.parquet
 $(GOLD)/zcta_composite.parquet: $(GOLD)/zcta_mortality.parquet \

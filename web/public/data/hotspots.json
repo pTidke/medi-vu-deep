@@ -18,43 +18,43 @@
   },
   "hot_by_region": [
     {
-      "prefix": "935xx",
-      "n": 14
+      "region": "San Bernardino",
+      "n": 23
     },
     {
-      "prefix": "923xx",
-      "n": 13
+      "region": "Kern",
+      "n": 12
     },
     {
-      "prefix": "922xx",
-      "n": 11
+      "region": "Los Angeles",
+      "n": 10
     },
     {
-      "prefix": "960xx",
-      "n": 9
-    },
-    {
-      "prefix": "900xx",
-      "n": 7
-    },
-    {
-      "prefix": "956xx",
-      "n": 6
-    },
-    {
-      "prefix": "932xx",
+      "region": "Riverside",
       "n": 5
     },
     {
-      "prefix": "961xx",
+      "region": "Amador",
       "n": 5
     },
     {
-      "prefix": "924xx",
-      "n": 4
+      "region": "Siskiyou",
+      "n": 5
     },
     {
-      "prefix": "936xx",
+      "region": "Inyo",
+      "n": 3
+    },
+    {
+      "region": "Humboldt",
+      "n": 3
+    },
+    {
+      "region": "Plumas",
+      "n": 3
+    },
+    {
+      "region": "Modoc",
       "n": 3
     }
   ],
@@ -69,36 +69,42 @@
   "clustered_not_extreme": [
     {
       "geo_id": "93527",
+      "label": "Inyokern, Kern County",
       "gi_star": 4.72,
       "rank_median": 175,
       "population": 1707
     },
     {
       "geo_id": "93555",
+      "label": "Ridgecrest, Kern County",
       "gi_star": 4.64,
       "rank_median": 561,
       "population": 33601
     },
     {
       "geo_id": "92225",
+      "label": "near Mesa Verde, Riverside County",
       "gi_star": 4.22,
       "rank_median": 309,
       "population": 19163
     },
     {
       "geo_id": "95666",
+      "label": "Buckhorn, Amador County",
       "gi_star": 4.21,
       "rank_median": 139,
       "population": 6624
     },
     {
       "geo_id": "92310",
+      "label": "San Bernardino County",
       "gi_star": 4.13,
       "rank_median": 455,
       "population": 8445
     },
     {
       "geo_id": "96032",
+      "label": "near Fort Jones, Siskiyou County",
       "gi_star": 4.05,
       "rank_median": 176,
       "population": 1617

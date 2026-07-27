@@ -126,8 +126,13 @@ export default function Analysis() {
                   communities with heavy health burden do not register.
                 </p>
                 <p className="note" data-reveal>
-                  Straight-line distance <em>understates</em> travel cost in
-                  mountainous terrain, so if anything this finding is conservative.
+                  This number has been pushed in both directions by measuring
+                  better. Replacing straight-line distance with road drive times
+                  raised it, confirming that straight lines understate rural
+                  isolation. Weighting safety-net clinics by their staffing
+                  rather than counting their doors lowered it again, because the
+                  safety net is sited where need is highest and crediting a large
+                  health centre properly narrows the gap it exists to close.
                 </p>
               </>
             )}
@@ -149,8 +154,13 @@ export default function Analysis() {
                         display: 'flex', justifyContent: 'space-between',
                         alignItems: 'baseline', gap: 16, marginBottom: 7,
                       }}>
-                        <span className="num" style={{ fontSize: 15, fontWeight: 500 }}>
-                          {r.geo_id}
+                        <span style={{ fontSize: 14.5, fontWeight: 600, letterSpacing: '-.01em' }}>
+                          {r.label ?? r.geo_id}
+                          {r.label && (
+                            <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontWeight: 400, fontSize: '.86em' }}>
+                              {r.geo_id}
+                            </span>
+                          )}
                         </span>
                         <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>
                           <span className="num">{n0(r.population)}</span> residents ·
@@ -210,13 +220,13 @@ export default function Analysis() {
                   <>
                     <div className="card" data-reveal>
                       <div className="card-head">
-                        <h3>Poor-service clusters by ZIP prefix</h3>
+                        <h3>Poor-service clusters by county</h3>
                         <span className="meta">top 8</span>
                       </div>
                       <Bars
                         color="var(--hot)"
                         rows={HOTSPOTS.hot_by_region!.slice(0, 8).map((r) => ({
-                          label: r.prefix,
+                          label: r.region,
                           value: r.n,
                           display: n0(r.n),
                         }))}
@@ -263,7 +273,14 @@ export default function Analysis() {
                         <tbody>
                           {HOTSPOTS.clustered_not_extreme!.map((r) => (
                             <tr key={r.geo_id}>
-                              <td>{r.geo_id}</td>
+                              <td>
+                                {r.label ?? r.geo_id}
+                                {r.label && (
+                                  <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontSize: '.9em' }}>
+                                    {r.geo_id}
+                                  </span>
+                                )}
+                              </td>
                               <td className="num">{n0(r.rank_median)}</td>
                               <td className="num">{n1(r.gi_star)}</td>
                               <td className="num">{n0(r.population)}</td>
@@ -332,7 +349,14 @@ export default function Analysis() {
                   <tbody>
                     {RANKINGS.widest_intervals!.slice(0, 8).map((r) => (
                       <tr key={r.geo_id}>
-                        <td>{r.geo_id}</td>
+                        <td>
+                          {r.label ?? r.geo_id}
+                          {r.label && (
+                            <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontSize: '.9em' }}>
+                              {r.geo_id}
+                            </span>
+                          )}
+                        </td>
                         <td className="num">{n0(r.rank_median)}</td>
                         <td className="num">{n0(r.rank_p05)}–{n0(r.rank_p95)}</td>
                         <td className="num">{compact(r.population)}</td>

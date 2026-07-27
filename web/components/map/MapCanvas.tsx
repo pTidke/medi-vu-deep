@@ -92,7 +92,7 @@ const union = (a: Box, b: Box): Box =>
 
 const toBounds = (b: Box): LngLatBoundsLike => [[b[0], b[1]], [b[2], b[3]]];
 
-interface Tip { x: number; y: number; id: string; value: string; color: string }
+interface Tip { x: number; y: number; id: string; label: string | null; value: string; color: string }
 
 export default function MapCanvas({
   layer, selectedId, flyTo, onSelect,
@@ -229,7 +229,8 @@ export default function MapCanvas({
         const value = raw == null || raw === ''
           ? 'no data'
           : L.kind === 'categorical' ? L.fmt(String(raw)) : L.fmt(Number(raw));
-        setTip({ x: e.point.x, y: e.point.y, id, value, color: colorAt(L, raw) });
+        const label = typeof p.label === 'string' && p.label ? p.label : null;
+        setTip({ x: e.point.x, y: e.point.y, id, label, value, color: colorAt(L, raw) });
       });
 
       m.on('mouseleave', 'fill', () => {
@@ -393,7 +394,8 @@ export default function MapCanvas({
 
       {tip && (
         <div className={s.tip} style={{ left: tip.x, top: tip.y }}>
-          <div className={s.tipId}>{tip.id}</div>
+          <div className={s.tipId}>{tip.label ?? tip.id}</div>
+          {tip.label && <div className={s.tipZip}>{tip.id}</div>}
           <div className={s.tipVal}>
             <span className={s.tipChip} style={{ background: tip.color }} aria-hidden />
             {layer.short}

@@ -11,7 +11,9 @@
       "asmr_per_100k": 2145.48,
       "access_primary_care": null,
       "uninsured_pct": 8.23,
-      "no_vehicle_pct": 8.11
+      "no_vehicle_pct": 8.11,
+      "label": "San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "92242",
@@ -24,7 +26,9 @@
       "asmr_per_100k": 2928.33,
       "access_primary_care": 0.6,
       "uninsured_pct": 10.82,
-      "no_vehicle_pct": 2.18
+      "no_vehicle_pct": 2.18,
+      "label": "Big River, San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "96058",
@@ -37,7 +41,9 @@
       "asmr_per_100k": 2254.92,
       "access_primary_care": 3.1,
       "uninsured_pct": 19.17,
-      "no_vehicle_pct": 12.03
+      "no_vehicle_pct": 12.03,
+      "label": "near Dorris, Siskiyou County",
+      "county": "Siskiyou"
     },
     {
       "geo_id": "92363",
@@ -50,7 +56,9 @@
       "asmr_per_100k": 1518.34,
       "access_primary_care": 51.9,
       "uninsured_pct": 11.32,
-      "no_vehicle_pct": 9.17
+      "no_vehicle_pct": 9.17,
+      "label": "Needles, San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "92285",
@@ -63,7 +71,9 @@
       "asmr_per_100k": 1650.45,
       "access_primary_care": 44.6,
       "uninsured_pct": 17.38,
-      "no_vehicle_pct": 4.75
+      "no_vehicle_pct": 4.75,
+      "label": "San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "93285",
@@ -76,7 +86,9 @@
       "asmr_per_100k": 1717.48,
       "access_primary_care": 106.9,
       "uninsured_pct": 11.08,
-      "no_vehicle_pct": 5.37
+      "no_vehicle_pct": 5.37,
+      "label": "near Alta Sierra, Kern County",
+      "county": "Kern"
     },
     {
       "geo_id": "92283",
@@ -89,7 +101,9 @@
       "asmr_per_100k": 6556.3,
       "access_primary_care": 192.0,
       "uninsured_pct": 13.58,
-      "no_vehicle_pct": 14.03
+      "no_vehicle_pct": 14.03,
+      "label": "near Winterhaven, Imperial County",
+      "county": "Imperial"
     },
     {
       "geo_id": "93240",
@@ -102,7 +116,9 @@
       "asmr_per_100k": 3466.1,
       "access_primary_care": 76.8,
       "uninsured_pct": 2.15,
-      "no_vehicle_pct": 11.78
+      "no_vehicle_pct": 11.78,
+      "label": "Lake Isabella, Kern County",
+      "county": "Kern"
     },
     {
       "geo_id": "93283",
@@ -115,7 +131,9 @@
       "asmr_per_100k": 2331.71,
       "access_primary_care": 38.9,
       "uninsured_pct": 3.17,
-      "no_vehicle_pct": 6.57
+      "no_vehicle_pct": 6.57,
+      "label": "near Weldon, Kern County",
+      "county": "Kern"
     },
     {
       "geo_id": "95925",
@@ -128,7 +146,9 @@
       "asmr_per_100k": 6236.24,
       "access_primary_care": 17.1,
       "uninsured_pct": 6.46,
-      "no_vehicle_pct": 5.37
+      "no_vehicle_pct": 5.37,
+      "label": "near Challenge-Brownsville, Yuba County",
+      "county": "Yuba"
     },
     {
       "geo_id": "91905",
@@ -141,7 +161,9 @@
       "asmr_per_100k": 1346.65,
       "access_primary_care": 21.0,
       "uninsured_pct": 17.66,
-      "no_vehicle_pct": 5.21
+      "no_vehicle_pct": 5.21,
+      "label": "Boulevard, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92239",
@@ -154,7 +176,9 @@
       "asmr_per_100k": 1946.94,
       "access_primary_care": 31.5,
       "uninsured_pct": 3.41,
-      "no_vehicle_pct": 4.24
+      "no_vehicle_pct": 4.24,
+      "label": "Riverside County",
+      "county": "Riverside"
     },
     {
       "geo_id": "96050",
@@ -167,7 +191,9 @@
       "asmr_per_100k": 2708.32,
       "access_primary_care": 7.6,
       "uninsured_pct": 4.58,
-      "no_vehicle_pct": 4.94
+      "no_vehicle_pct": 4.94,
+      "label": "Siskiyou County",
+      "county": "Siskiyou"
     },
     {
       "geo_id": "96009",
@@ -180,7 +206,9 @@
       "asmr_per_100k": 2740.23,
       "access_primary_care": null,
       "uninsured_pct": 11.51,
-      "no_vehicle_pct": 0.0
+      "no_vehicle_pct": 0.0,
+      "label": "Lassen County",
+      "county": "Lassen"
     },
     {
       "geo_id": "96010",
@@ -193,7 +221,9 @@
       "asmr_per_100k": 1870.64,
       "access_primary_care": 12.5,
       "uninsured_pct": 29.55,
-      "no_vehicle_pct": 2.87
+      "no_vehicle_pct": 2.87,
+      "label": "Trinity County",
+      "county": "Trinity"
     },
     {
       "geo_id": "95202",
@@ -206,7 +236,9 @@
       "asmr_per_100k": 2132.01,
       "access_primary_care": 190.6,
       "uninsured_pct": 11.31,
-      "no_vehicle_pct": 29.33
+      "no_vehicle_pct": 29.33,
+      "label": "Stockton, San Joaquin County",
+      "county": "San Joaquin"
     },
     {
       "geo_id": "92356",
@@ -219,7 +251,9 @@
       "asmr_per_100k": 1511.77,
       "access_primary_care": 52.2,
       "uninsured_pct": 9.25,
-      "no_vehicle_pct": 6.69
+      "no_vehicle_pct": 6.69,
+      "label": "Lucerne Valley, San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "93516",
@@ -232,7 +266,9 @@
       "asmr_per_100k": 1534.56,
       "access_primary_care": 24.6,
       "uninsured_pct": 8.23,
-      "no_vehicle_pct": 9.55
+      "no_vehicle_pct": 9.55,
+      "label": "Boron, Kern County",
+      "county": "Kern"
     },
     {
       "geo_id": "90021",
@@ -245,7 +281,9 @@
       "asmr_per_100k": 2682.67,
       "access_primary_care": 337.9,
       "uninsured_pct": 14.45,
-      "no_vehicle_pct": 30.71
+      "no_vehicle_pct": 30.71,
+      "label": "Los Angeles, Los Angeles County",
+      "county": "Los Angeles"
     },
     {
       "geo_id": "92401",
@@ -258,7 +296,9 @@
       "asmr_per_100k": 1384.74,
       "access_primary_care": 228.9,
       "uninsured_pct": 8.79,
-      "no_vehicle_pct": 37.2
+      "no_vehicle_pct": 37.2,
+      "label": "San Bernardino, San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "93518",
@@ -271,7 +311,9 @@
       "asmr_per_100k": 1856.01,
       "access_primary_care": 44.0,
       "uninsured_pct": 0.97,
-      "no_vehicle_pct": 11.89
+      "no_vehicle_pct": 11.89,
+      "label": "near Bodfish, Kern County",
+      "county": "Kern"
     },
     {
       "geo_id": "96057",
@@ -284,7 +326,9 @@
       "asmr_per_100k": 4047.51,
       "access_primary_care": 158.3,
       "uninsured_pct": 12.77,
-      "no_vehicle_pct": 8.47
+      "no_vehicle_pct": 8.47,
+      "label": "near McCloud, Siskiyou County",
+      "county": "Siskiyou"
     },
     {
       "geo_id": "90704",
@@ -297,7 +341,9 @@
       "asmr_per_100k": 882.05,
       "access_primary_care": null,
       "uninsured_pct": 3.46,
-      "no_vehicle_pct": 24.75
+      "no_vehicle_pct": 24.75,
+      "label": "Avalon, Los Angeles County",
+      "county": "Los Angeles"
     },
     {
       "geo_id": "92386",
@@ -310,7 +356,9 @@
       "asmr_per_100k": 1125.15,
       "access_primary_care": 44.1,
       "uninsured_pct": 18.67,
-      "no_vehicle_pct": 0.0
+      "no_vehicle_pct": 0.0,
+      "label": "Big Bear City, San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "93234",
@@ -323,7 +371,9 @@
       "asmr_per_100k": 1443.81,
       "access_primary_care": 75.0,
       "uninsured_pct": 19.85,
-      "no_vehicle_pct": 15.24
+      "no_vehicle_pct": 15.24,
+      "label": "near Huron, Fresno County",
+      "county": "Fresno"
     }
   ],
   "least_underserved": [
@@ -338,7 +388,9 @@
       "asmr_per_100k": 13.44,
       "access_primary_care": 363.4,
       "uninsured_pct": null,
-      "no_vehicle_pct": null
+      "no_vehicle_pct": null,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92124",
@@ -351,7 +403,9 @@
       "asmr_per_100k": 509.45,
       "access_primary_care": 377.4,
       "uninsured_pct": 1.73,
-      "no_vehicle_pct": 1.45
+      "no_vehicle_pct": 1.45,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92130",
@@ -364,7 +418,9 @@
       "asmr_per_100k": 380.0,
       "access_primary_care": 335.1,
       "uninsured_pct": 2.89,
-      "no_vehicle_pct": 2.78
+      "no_vehicle_pct": 2.78,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92131",
@@ -377,7 +433,9 @@
       "asmr_per_100k": 403.19,
       "access_primary_care": 309.4,
       "uninsured_pct": 1.46,
-      "no_vehicle_pct": 2.57
+      "no_vehicle_pct": 2.57,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92129",
@@ -390,7 +448,9 @@
       "asmr_per_100k": 467.38,
       "access_primary_care": 330.3,
       "uninsured_pct": 3.14,
-      "no_vehicle_pct": 1.78
+      "no_vehicle_pct": 1.78,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92014",
@@ -403,7 +463,9 @@
       "asmr_per_100k": 497.43,
       "access_primary_care": 334.5,
       "uninsured_pct": 1.12,
-      "no_vehicle_pct": 2.8
+      "no_vehicle_pct": 2.8,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "90094",
@@ -416,7 +478,9 @@
       "asmr_per_100k": 430.95,
       "access_primary_care": 264.6,
       "uninsured_pct": 1.08,
-      "no_vehicle_pct": 2.74
+      "no_vehicle_pct": 2.74,
+      "label": "Los Angeles, Los Angeles County",
+      "county": "Los Angeles"
     },
     {
       "geo_id": "92118",
@@ -429,7 +493,9 @@
       "asmr_per_100k": 476.74,
       "access_primary_care": 304.3,
       "uninsured_pct": 3.68,
-      "no_vehicle_pct": 3.46
+      "no_vehicle_pct": 3.46,
+      "label": "Coronado, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92127",
@@ -442,7 +508,9 @@
       "asmr_per_100k": 605.94,
       "access_primary_care": 288.6,
       "uninsured_pct": 1.66,
-      "no_vehicle_pct": 2.6
+      "no_vehicle_pct": 2.6,
+      "label": "near Del Dios, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92120",
@@ -455,7 +523,9 @@
       "asmr_per_100k": 569.89,
       "access_primary_care": 338.1,
       "uninsured_pct": 3.31,
-      "no_vehicle_pct": 3.13
+      "no_vehicle_pct": 3.13,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     }
   ],
   "widest_intervals": [
@@ -470,7 +540,9 @@
       "asmr_per_100k": 759.15,
       "access_primary_care": 180.7,
       "uninsured_pct": 0.0,
-      "no_vehicle_pct": 22.95
+      "no_vehicle_pct": 22.95,
+      "label": "Monterey, Monterey County",
+      "county": "Monterey"
     },
     {
       "geo_id": "92096",
@@ -483,7 +555,9 @@
       "asmr_per_100k": 1483.13,
       "access_primary_care": 230.9,
       "uninsured_pct": 3.78,
-      "no_vehicle_pct": 0.0
+      "no_vehicle_pct": 0.0,
+      "label": "San Marcos, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "91330",
@@ -496,7 +570,9 @@
       "asmr_per_100k": 395.02,
       "access_primary_care": 203.2,
       "uninsured_pct": 4.23,
-      "no_vehicle_pct": 0.0
+      "no_vehicle_pct": 0.0,
+      "label": "Los Angeles, Los Angeles County",
+      "county": "Los Angeles"
     },
     {
       "geo_id": "93740",
@@ -509,7 +585,9 @@
       "asmr_per_100k": 1594.69,
       "access_primary_care": 312.1,
       "uninsured_pct": 6.24,
-      "no_vehicle_pct": 7.6
+      "no_vehicle_pct": 7.6,
+      "label": "Fresno, Fresno County",
+      "county": "Fresno"
     },
     {
       "geo_id": "95064",
@@ -522,7 +600,9 @@
       "asmr_per_100k": 410.26,
       "access_primary_care": 140.7,
       "uninsured_pct": 1.98,
-      "no_vehicle_pct": 14.04
+      "no_vehicle_pct": 14.04,
+      "label": "Santa Cruz, Santa Cruz County",
+      "county": "Santa Cruz"
     },
     {
       "geo_id": "92155",
@@ -535,7 +615,9 @@
       "asmr_per_100k": 779.58,
       "access_primary_care": 274.2,
       "uninsured_pct": 10.26,
-      "no_vehicle_pct": 2.86
+      "no_vehicle_pct": 2.86,
+      "label": "Coronado, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "92093",
@@ -548,7 +630,9 @@
       "asmr_per_100k": 7229.57,
       "access_primary_care": 367.7,
       "uninsured_pct": 2.71,
-      "no_vehicle_pct": 28.45
+      "no_vehicle_pct": 28.45,
+      "label": "San Diego, San Diego County",
+      "county": "San Diego"
     },
     {
       "geo_id": "90089",
@@ -561,7 +645,9 @@
       "asmr_per_100k": 859.33,
       "access_primary_care": 294.8,
       "uninsured_pct": 2.61,
-      "no_vehicle_pct": 41.18
+      "no_vehicle_pct": 41.18,
+      "label": "Los Angeles, Los Angeles County",
+      "county": "Los Angeles"
     },
     {
       "geo_id": "92310",
@@ -574,7 +660,9 @@
       "asmr_per_100k": 143.42,
       "access_primary_care": 261.6,
       "uninsured_pct": 3.45,
-      "no_vehicle_pct": 1.07
+      "no_vehicle_pct": 1.07,
+      "label": "San Bernardino County",
+      "county": "San Bernardino"
     },
     {
       "geo_id": "94535",
@@ -587,7 +675,9 @@
       "asmr_per_100k": 1708.27,
       "access_primary_care": 160.9,
       "uninsured_pct": 1.36,
-      "no_vehicle_pct": 2.92
+      "no_vehicle_pct": 2.92,
+      "label": "Fairfield, Solano County",
+      "county": "Solano"
     }
   ]
 }

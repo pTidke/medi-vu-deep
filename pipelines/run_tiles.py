@@ -87,6 +87,7 @@ def main() -> int:
     barriers = read("zcta_barriers.parquet")
     mort = read("zcta_mortality.parquet")
     hot = read("zcta_hotspots.parquet")
+    names = read("zcta_names.parquet")
 
     # EVERY COLUMN HERE IS READ BY THE SITE. The list is exactly what
     # web/lib/layers.ts paints and what web/components/map/AreaDetail.tsx puts
@@ -110,6 +111,9 @@ def main() -> int:
         # The label that survived every neighbourhood size. The single-k answer
         # (`cluster`) stays out: the map only ever draws the consensus.
         (hot, ["consensus"]),
+        # The label is what the tooltip and the selected-area panel print.
+        # A ZIP code identifies an area; it does not tell anyone where it is.
+        (names, ["label"]),
     ]:
         if src is None:
             continue

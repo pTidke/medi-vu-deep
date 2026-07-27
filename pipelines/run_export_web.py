@@ -284,7 +284,19 @@ def build_uncertainty(unc):
 
 # -------------------------------------------------------------- rankings ---
 
-def build_hotspots(hot, comp, unc=None):
+def attach_names(df, names):
+    """
+    Left-join the human label onto a frame keyed on geo_id.
+
+    Left, never inner: a ZCTA with no name is still a ZCTA, and dropping it
+    here would silently shrink a ranking table because of a geography lookup.
+    """
+    if names is None or df is None or not len(df):
+        return df
+    return df.merge(names[["geo_id", "label", "county"]], on="geo_id", how="left")
+
+
+def build_hotspots(hot, comp, unc=None, names=None):
     """
     Spatial clustering, reported with the caveat that makes it honest.
 
@@ -309,10 +321,24 @@ def build_hotspots(hot, comp, unc=None):
                 if c.startswith("gi_star_"))
 
     def region_counts(frame):
+        """
+        Where the clusters are, by county.
+
+        This used to report three-digit ZIP prefixes — "922xx, 935xx" — which
+        is not a place anybody can locate, act on, or check. The clusters are
+        the most geographic finding in the project and they were the least
+        legible thing on the page.
+        """
         if not len(frame):
             return []
+        if names is not None:
+            j = frame.merge(names[["geo_id", "county"]], on="geo_id", how="left")
+            c = j["county"].dropna().value_counts().head(10)
+            return [{"region": str(k), "n": int(v)} for k, v in c.items()]
+        # No names table: say so rather than quietly emitting ZIP prefixes that
+        # look like an intended answer.
         p = frame["geo_id"].astype(str).str[:3].value_counts().head(10)
-        return [{"prefix": f"{k}xx", "n": int(v)} for k, v in p.items()]
+        return [{"region": f"{k}xx (no names table)", "n": int(v)} for k, v in p.items()]
 
     con_hot = hot[hot["consensus"] == HOT]
     con_cold = hot[hot["consensus"] == COLD]
@@ -359,10 +385,11 @@ def build_hotspots(hot, comp, unc=None):
             "both": both,
             "clustered_only": int(len(con_hot)) - both,
         }
-        only = j[~in_both].nlargest(6, "gi_star")
+        only = attach_names(j[~in_both].nlargest(6, "gi_star"), names)
         pop_col = "population_u" if "population_u" in only else "population"
         out["clustered_not_extreme"] = [
             {"geo_id": str(r["geo_id"]),
+             "label": None if pd.isna(r.get("label")) else str(r["label"]),
              "gi_star": _r(r["gi_star"], 2),
              "rank_median": None if pd.isna(r["rank_median"]) else int(r["rank_median"]),
              "population": None if pd.isna(r[pop_col]) else int(r[pop_col])}
@@ -381,7 +408,7 @@ def build_hotspots(hot, comp, unc=None):
     return out
 
 
-def build_rankings(unc, comp, supply, places, barriers, mort, n=25):
+def build_rankings(unc, comp, supply, places, barriers, mort, names=None, n=25):
     if unc is None:
         return {}
     df = unc.copy()
@@ -398,16 +425,23 @@ def build_rankings(unc, comp, supply, places, barriers, mort, n=25):
             "access_primary_care", "uninsured_pct", "no_vehicle_pct"]
     keep = [c for c in keep if c in df.columns]
 
+    # Before `rel` is sliced, not after: every subset below is taken from `df`,
+    # so a column added afterwards never reaches them.
+    has_label = names is not None
+    if has_label:
+        df = df.merge(names[["geo_id", "label", "county"]], on="geo_id", how="left")
+
     rel = df[~df["low_reliability"] & df["rank_median"].notna()]
 
     def rows(frame):
+        cols = keep + (["label", "county"] if has_label else [])
         out = []
-        for _, r in frame[keep].iterrows():
+        for _, r in frame[cols].iterrows():
             d = {}
-            for c in keep:
+            for c in cols:
                 val = r[c]
-                if c == "geo_id":
-                    d[c] = str(val)
+                if c in ("geo_id", "label", "county"):
+                    d[c] = None if pd.isna(val) else str(val)
                 elif c in ("access_primary_care", "access_safety_net"):
                     d[c] = _r(val * 1e5, 1) if pd.notna(val) else None
                 elif c.startswith("rank") or c == "population":
@@ -443,6 +477,10 @@ def main() -> int:
     barriers = read_gold("zcta_barriers.parquet")
     mort = read_gold("zcta_mortality.parquet")
     hot = read_gold("zcta_hotspots.parquet")
+    names = read_gold("zcta_names.parquet")
+    if names is None:
+        print("note: no zcta_names.parquet; run `make placenames` for town and "
+              "county labels")
 
     missing = [n for n, d in [("composite", comp), ("uncertainty", unc)]
                if d is None]
@@ -456,8 +494,9 @@ def main() -> int:
         "weights.json": build_weights(comp),
         "validation.json": build_validation(comp, mort, places, data_root),
         "uncertainty.json": build_uncertainty(unc),
-        "rankings.json": build_rankings(unc, comp, supply, places, barriers, mort),
-        "hotspots.json": build_hotspots(hot, comp, unc),
+        "rankings.json": build_rankings(unc, comp, supply, places, barriers,
+                                        mort, names=names),
+        "hotspots.json": build_hotspots(hot, comp, unc, names=names),
     }
     for name, payload in files.items():
         p = OUT / name
