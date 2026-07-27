@@ -7,7 +7,7 @@ are by healthcare, and publishes each score with the uncertainty around it. Most
 maps like this show a confident ranking. This one shows how much of that
 confidence the evidence actually supports.
 
-Live map: not deployed yet.
+Live map: not deployed yet — see [web/DEPLOY.md](web/DEPLOY.md).
 
 ---
 
@@ -297,6 +297,12 @@ things were wrong with that, and fixing them is most of what this repository is:
 
 Working end to end: pipeline, index, uncertainty, spatial clustering,
 validation, tiles, site.
+
+Deploying the site: [web/DEPLOY.md](web/DEPLOY.md). It is a static export and
+everything it needs is committed, so no data or Python is required to serve it.
+
+Next piece of work, with the options written up:
+[docs/next-allocation-uncertainty.md](docs/next-allocation-uncertainty.md).
 
 Not yet built: drive-time routing to replace straight-line distance. It is the
 largest single source of uncertainty in the index and the only one resampling
