@@ -264,9 +264,9 @@ def build_uncertainty(unc):
             "Weight-scheme choice (Dirichlet around the base scheme)",
             "PLACES model credible intervals on chronic-disease prevalence",
             "ACS margins of error on the uninsured and no-vehicle shares",
+            "ACS margins of error on the age-standardisation denominators",
         ],
         "not_propagated": [
-            "ACS margins of error on the age-standardisation denominators",
             "ZIP-to-tract allocation uncertainty",
         ],
         "note": ("Intervals are a lower bound on total uncertainty. Straight-line "

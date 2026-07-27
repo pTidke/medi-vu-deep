@@ -40,13 +40,15 @@ Here the answer is empirical: it wouldn't have mattered much if we'd picked
 differently.
 
 **But the uncertainty is wide, and honest accounting made it wider.** A typical
-area's rank could plausibly sit anywhere within a band of about 285 places out
-of 1,389, and only 90 areas are in the worst tenth reliably enough to say so.
+area's rank could plausibly sit anywhere within a band of about 300 places out
+of 1,389, and only 85 areas are in the worst tenth reliably enough to say so.
 That band was 222 before the CDC's credible intervals on modelled prevalence
-and the Census margins of error on the survey indicators were propagated
-instead of ignored — a 28% widening, and five areas that could no longer be
-placed. Both numbers moved in the direction that costs the project its
-confident claims, which is the direction that suggests they are right.
+and the Census margins of error were propagated instead of ignored — including
+the margin on the population *denominator*, which is a survey estimate carrying
+a typical margin of 15% and which every rate here is divided by. The band grew
+35% and ten areas could no longer be placed. Every number moved in the
+direction that costs the project its confident claims, which is the direction
+that suggests they are right. The rural gap did not move: 19.0x to 19.1x.
 
 ---
 
@@ -109,8 +111,9 @@ component, and an argued expert scheme, with their agreement reported.
 people will drive (lognormal around 25.5 minutes), the modelled prevalence
 estimates (within the credible intervals CDC publishes with them), the survey
 shares (within their published margins of error, combined in quadrature across
-tracts and converted with the Census derived-proportion formula), and the
-weights themselves. Each area gets a rank interval, not just a rank.
+tracts and converted with the Census derived-proportion formula), the population
+denominators those rates are divided by, and the weights themselves. Each area
+gets a rank interval, not just a rank.
 
 **Validate against data the index never saw.** The CDC's Social Vulnerability
 Index and the federal shortage-area designations are held out entirely, so they
@@ -147,12 +150,13 @@ project's own headline findings.
   small areas. They're imputed within their published bounds and the resulting
   uncertainty is carried through, but imputed is not measured.
 
-- **The published intervals are still a lower bound.** The CDC's credible
-  intervals on modelled prevalence and the Census margins of error on the
-  uninsured and no-vehicle shares are now propagated, which widened the median
-  band from 222 places to 285. What is left out is the margin on the population
-  denominators used for age standardisation, and ZIP-to-tract allocation
-  uncertainty. Adding those would widen the bands further.
+- **The published intervals are still a lower bound, but only just.** Seven
+  sources of uncertainty are now propagated, including the CDC's credible
+  intervals on modelled prevalence and the Census margins on both the survey
+  indicators and the age-standardisation denominators. Together they widened
+  the median band from 222 places to 300. One source remains outside:
+  ZIP-to-tract allocation uncertainty in the residential ratios used to push
+  ZIP-coded death counts onto tracts.
 
 - **This is a research tool, not a clinical or policy instrument.** It's for
   finding places worth looking at more closely.

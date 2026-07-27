@@ -19,6 +19,10 @@ WHAT IS PROPAGATED NOW
   3. Catchment size, lognormal around the base sigma
   4. Weight-scheme uncertainty, Dirichlet around the base scheme
   5. PLACES model credible intervals on chronic-disease prevalence
+  6. ACS margins of error on the barrier shares, via the Census
+     derived-proportion formula
+  7. ACS margins of error on the age-standardisation DENOMINATOR -- deaths are
+     counted, the people they are divided by are sampled
 
 THE TRAVEL MODEL MUST MATCH run_supply
 --travel drivetime resamples the catchment over the cached OSRM matrix, in
@@ -28,7 +32,7 @@ produce an interval that describes a model the index does not use, which is a
 harder error to notice than an outright crash.
 
 STILL NOT PROPAGATED (so intervals remain a lower bound)
-  ACS margins of error, and ZIP-to-tract allocation uncertainty.
+  ZIP-to-tract allocation uncertainty in the residential ratios.
 
   The systematic error from straight-line distance used to head this list. It
   is gone: routing removed it rather than widening around it, which resampling
@@ -110,9 +114,16 @@ def main() -> int:
     print(f"target ZCTAs: {len(target):,}")
 
     # ---- mortality draws ---------------------------------------------------
-    pop_bands = load_population_by_age("tract")
+    # with_moe: the age-standardisation denominator is a survey estimate, and
+    # until now it was the one input treated as exact.
+    pop_bands = load_population_by_age("tract", with_moe=True)
     pop_bands["band"] = pop_bands["band"].replace(COMBINE_MAP)
-    pop_bands = pop_bands.groupby(["geo_id", "band"], as_index=False)["population"].sum()
+    # Collapsing CDPH bands into the combined partition sums the counts and
+    # combines their margins in quadrature, same rule as everywhere else.
+    pop_bands["_var"] = pop_bands["population_moe"].fillna(0.0) ** 2
+    pop_bands = pop_bands.groupby(["geo_id", "band"], as_index=False).agg(
+        population=("population", "sum"), _var=("_var", "sum"))
+    pop_bands["population_moe"] = np.sqrt(pop_bands.pop("_var"))
 
     zip_tract = pd.read_excel(data_root / "ZIP-TRACT_032026.xlsx")
     zip_tract = zip_tract.rename(columns={c: c.lower() for c in zip_tract.columns})
@@ -125,11 +136,15 @@ def main() -> int:
 
     print("building band table...")
     bt = build_zcta_band_table(str(deaths_path), zip_tract, pop_bands, tract_zcta)
-    ids, D_, S_, P_ = pivot_bands(bt)
+    ids, D_, S_, P_, PM_ = pivot_bands(bt)
     keep = [i for i, g in enumerate(ids) if g in set(target)]
     ids = [ids[i] for i in keep]
     print(f"drawing {args.draws} mortality realisations...")
-    asmr = draw_asmr(D_[keep], S_[keep], P_[keep], n_draws=args.draws, rng=rng)
+    asmr = draw_asmr(D_[keep], S_[keep], P_[keep], n_draws=args.draws, rng=rng,
+                     population_moe=PM_[keep])
+    rel = PM_[keep].sum(axis=1) / np.maximum(P_[keep].sum(axis=1), 1)
+    print(f"  denominator margin: median {np.median(rel):.1%} of the "
+          f"ZCTA population estimate")
     asmr_df = pd.DataFrame(asmr, columns=ids).reindex(columns=target)
 
     # ---- supply draws ------------------------------------------------------

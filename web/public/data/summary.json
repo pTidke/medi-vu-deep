@@ -14,6 +14,6 @@
   "diabetes_pct_median": 11.8,
   "chd_pct_median": 6.0,
   "copd_pct_median": 5.6,
-  "n_reliably_worst_decile": 90,
-  "rank_width_median": 285.0
+  "n_reliably_worst_decile": 85,
+  "rank_width_median": 300.0
 }

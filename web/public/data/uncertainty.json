@@ -2,39 +2,39 @@
   "width_by_population_quartile": [
     {
       "quartile": "smallest",
-      "mean_width": 275.0,
-      "median_width": 282.0,
+      "mean_width": 320.0,
+      "median_width": 308.0,
       "n": 341
     },
     {
       "quartile": "small",
-      "mean_width": 304.0,
-      "median_width": 307.0,
+      "mean_width": 327.0,
+      "median_width": 331.0,
       "n": 341
     },
     {
       "quartile": "large",
-      "mean_width": 286.0,
-      "median_width": 292.0,
+      "mean_width": 299.0,
+      "median_width": 303.0,
       "n": 340
     },
     {
       "quartile": "largest",
-      "mean_width": 267.0,
-      "median_width": 264.0,
+      "mean_width": 276.0,
+      "median_width": 276.0,
       "n": 341
     }
   ],
   "rural_finding": {
     "small_under_6k": {
       "n": 251,
-      "n_reliably_worst": 73,
-      "share": 0.2908
+      "n_reliably_worst": 69,
+      "share": 0.2749
     },
     "large_6k_plus": {
       "n": 1112,
-      "n_reliably_worst": 17,
-      "share": 0.0153
+      "n_reliably_worst": 16,
+      "share": 0.0144
     }
   },
   "propagated": [
@@ -43,10 +43,10 @@
     "Catchment size for the accessibility layer (lognormal around a 25.5-minute drive)",
     "Weight-scheme choice (Dirichlet around the base scheme)",
     "PLACES model credible intervals on chronic-disease prevalence",
-    "ACS margins of error on the uninsured and no-vehicle shares"
+    "ACS margins of error on the uninsured and no-vehicle shares",
+    "ACS margins of error on the age-standardisation denominators"
   ],
   "not_propagated": [
-    "ACS margins of error on the age-standardisation denominators",
     "ZIP-to-tract allocation uncertainty"
   ],
   "note": "Intervals are a lower bound on total uncertainty. Straight-line distance used to head the second list and no longer appears on it: accessibility is now measured over road drive times, which removes that error rather than widening around it. A bias is not a variance, and resampling could never have fixed it.",

@@ -56,6 +56,7 @@ import pandas as pd
 
 from lib.deaths import read_deaths, reconstruct_complementary, SUPPRESSED_MIDPOINT
 from lib.mortality import COMBINE_MAP, COMBINED_BANDS, STANDARD_WEIGHTS_COMBINED
+from lib.acs_moe import Z90
 from lib.composite import complement_geometric_score, percentile_rank, winsorize
 
 # DiscreteUniform{1..10}: mean 5.5, variance (10^2 - 1)/12 = 8.25
@@ -112,29 +113,52 @@ def build_zcta_band_table(
     pop = acs_pop_tract.rename(columns={"geo_id": "geoid"}).copy()
     pop["geoid"] = pop["geoid"].astype(str).str.zfill(11)
     pop = pop.merge(tz, on="geoid", how="left")
-    zpop = pop.groupby(["zcta", "band"], as_index=False)["population"].sum()
+
+    # The denominator's margin travels with it, in quadrature. Without it the
+    # rate is treated as though its denominator were counted rather than
+    # surveyed, and at ZCTA-band grain that denominator is often a few hundred
+    # people estimated from a sample.
+    agg = {"population": ("population", "sum")}
+    if "population_moe" in pop.columns:
+        pop["_pop_var"] = pop["population_moe"].fillna(0.0) ** 2
+        agg["_pop_var"] = ("_pop_var", "sum")
+    zpop = pop.groupby(["zcta", "band"], as_index=False).agg(**agg)
+    if "_pop_var" in zpop:
+        zpop["population_moe"] = np.sqrt(zpop.pop("_pop_var"))
 
     out = zdeaths.merge(zpop, on=["zcta", "band"], how="outer")
     return out.rename(columns={"zcta": "geo_id"}).fillna(
-        {"deaths": 0.0, "n_suppressed": 0.0, "population": 0.0}
+        {"deaths": 0.0, "n_suppressed": 0.0, "population": 0.0,
+         "population_moe": 0.0}
     )
 
 
-def pivot_bands(band_table: pd.DataFrame) -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+def pivot_bands(band_table: pd.DataFrame):
     """
     Pivot to aligned (n_zcta, n_band) matrices in canonical band order.
-    Returns (geo_ids, deaths, n_suppressed, population).
+
+    Returns (geo_ids, deaths, n_suppressed, population, population_moe). The
+    last is all zeros when the band table was built without margins, which the
+    draw reads as "no denominator uncertainty" rather than inventing one.
     """
     def m(col):
-        w = band_table.pivot_table(index="geo_id", columns="band", values=col,
-                                   aggfunc="sum", fill_value=0.0)
+        if col not in band_table.columns:
+            col_zero = band_table.assign(**{col: 0.0})
+            return m_from(col_zero, col)
+        return m_from(band_table, col)
+
+    def m_from(frame, col):
+        w = frame.pivot_table(index="geo_id", columns="band", values=col,
+                              aggfunc="sum", fill_value=0.0)
         for b in COMBINED_BANDS:
             if b not in w.columns:
                 w[b] = 0.0
         return w[COMBINED_BANDS].sort_index()
 
     d, s, p = m("deaths"), m("n_suppressed"), m("population")
-    return list(d.index), d.to_numpy(float), s.to_numpy(float), p.to_numpy(float)
+    pm = m("population_moe")
+    return (list(d.index), d.to_numpy(float), s.to_numpy(float),
+            p.to_numpy(float), pm.to_numpy(float))
 
 
 # ---- the draws --------------------------------------------------------------
@@ -147,6 +171,7 @@ def draw_asmr(
     n_draws: int,
     n_years: int = 6,
     rng: np.random.Generator | None = None,
+    population_moe: np.ndarray | None = None,
 ) -> np.ndarray:
     """
     Return an (n_draws, n_zcta) array of age-standardized rates per 100k.
@@ -155,6 +180,17 @@ def draw_asmr(
     portion is resampled from the suppression interval. Splitting them matters:
     applying Poisson to an imputed value would treat a guess as if it were a
     measurement.
+
+    THE DENOMINATOR IS A SURVEY ESTIMATE TOO. Deaths are counted; the people
+    they are divided by are sampled. Passing population_moe resamples the
+    denominator alongside the numerator, which matters most in exactly the
+    small ZCTAs the headline finding rests on — a band of a few hundred people
+    carries a margin worth a third of itself. Omit it and the denominator is
+    treated as exact, which is what this pipeline did until now.
+
+    Population is drawn per band and floored at zero. A band that draws to zero
+    contributes nothing to the standardised rate rather than dividing by zero,
+    which is the same rule the deterministic path uses.
     """
     rng = rng or np.random.default_rng()
     weights = np.array([STANDARD_WEIGHTS_COMBINED[b] for b in COMBINED_BANDS])
@@ -168,14 +204,22 @@ def draw_asmr(
     sup_lo = SUPPRESSION_MIN * n_suppressed      # a cell cannot be below 1
     sup_hi = SUPPRESSION_MAX * n_suppressed      # nor above 10
 
+    pop_sd = (None if population_moe is None
+              else np.asarray(population_moe, dtype=float) / Z90)
+
     out = np.empty((n_draws, deaths.shape[0]), dtype=float)
     for i in range(n_draws):
         drawn = rng.poisson(observed).astype(float)
         if n_suppressed.any():
             sup = rng.normal(sup_mu, np.where(sup_sd > 0, sup_sd, 1e-12))
             drawn = drawn + np.clip(sup, sup_lo, sup_hi)
-        rate = np.divide(drawn, person_years,
-                         out=np.zeros_like(drawn), where=person_years > 0)
+
+        if pop_sd is None:
+            py = person_years
+        else:
+            py = np.maximum(rng.normal(population, pop_sd), 0.0) * n_years
+
+        rate = np.divide(drawn, py, out=np.zeros_like(drawn), where=py > 0)
         out[i] = (rate * weights).sum(axis=1) * 100_000
     return out
 
