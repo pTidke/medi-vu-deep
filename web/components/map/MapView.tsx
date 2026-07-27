@@ -3,13 +3,14 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LAYERS, type LayerDef } from '@/lib/layers';
-import { RANKINGS, SUMMARY, type RankRow } from '@/lib/data';
+import { RANKINGS, SUMMARY } from '@/lib/data';
 import { compact, n0 } from '@/lib/format';
 import { Tiles, Stat } from '@/components/ui/Stat';
 import RankInterval from '@/components/charts/RankInterval';
 import LayerSwitch from './LayerSwitch';
 import Legend from './Legend';
 import AreaDetail, { type Props } from './AreaDetail';
+import AreaSearch from './AreaSearch';
 import s from './map.module.css';
 
 /* MapLibre touches window and document on import, so it cannot be server
@@ -30,17 +31,21 @@ export default function MapView() {
 
   const selectedId = selected ? String(selected.geo_id ?? '') : null;
 
-  // A ranking row and a tile feature describe the same area under the same
-  // field names — the row is the subset the exporter kept. The cast goes
-  // through unknown because RankRow is a closed shape and Props an open one;
-  // this is the only place the two meet.
-  const pick = (row: RankRow) => {
-    setSelected(row as unknown as Props);
-    // The token increments from the previous value rather than from the one
-    // captured in this render, so picking the same area twice still counts as
-    // a new request and moves the camera back to it.
-    setFlyTo((prev) => ({ id: row.geo_id, k: (prev?.k ?? 0) + 1 }));
-  };
+  /**
+   * Ask the map to go to an area. It selects it too.
+   *
+   * This used to also set `selected` from the ranking row, casting a RankRow
+   * into the tile's open Props shape. Two shapes describing the same area, one
+   * of them a subset — so a shortlist pick showed fewer measurements than the
+   * same area clicked on the map. MapCanvas now sources the properties from
+   * the tile in both cases and the cast is gone.
+   *
+   * The token increments from the previous value rather than the one captured
+   * in this render, so asking for the same area twice still counts as a new
+   * request.
+   */
+  const goTo = (id: string) =>
+    setFlyTo((prev) => ({ id, k: (prev?.k ?? 0) + 1 }));
 
   return (
     <div className={s.shell}>
@@ -107,7 +112,7 @@ export default function MapView() {
                   type="button"
                   className={s.pick}
                   aria-current={selectedId === r.geo_id}
-                  onClick={() => pick(r)}
+                  onClick={() => goTo(r.geo_id)}
                 >
                   <span className={s.pickName}>
                     {r.label ?? r.geo_id}
@@ -139,12 +144,17 @@ export default function MapView() {
         </footer>
       </aside>
 
-      <MapCanvas
-        layer={layer}
+      {/* The pane owns the search overlay; MapCanvas owns the canvas and
+          everything anchored to the map itself. */}
+      <div className={s.mapPane}>
+        <AreaSearch onPick={goTo} />
+        <MapCanvas
+          layer={layer}
         selectedId={selectedId}
-        flyTo={flyTo}
-        onSelect={setSelected}
-      />
+          flyTo={flyTo}
+          onSelect={setSelected}
+        />
+      </div>
     </div>
   );
 }

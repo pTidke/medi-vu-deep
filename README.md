@@ -66,6 +66,9 @@ have.
   the measurements behind it. Areas are named — "near Dorris, Siskiyou County",
   not "96058" — because nobody thinks in ZIP codes. The name is a label and the
   ZIP remains the identity every table joins on.
+- **Search by town, county or ZIP** to jump anywhere in the state. Results lead
+  with the worst-served match, so "Kern" offers the places the map exists to
+  talk about rather than the lowest ZIP code.
 
 There's also a "composite rank (single estimate)" layer. It exists so you can
 switch to it and watch the map become dramatically more confident-looking than

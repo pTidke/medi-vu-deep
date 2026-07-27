@@ -334,6 +334,16 @@
 
 /* ---------- canvas ---------- */
 
+/* The grid cell the map lives in. Holds the canvas and the search overlay,
+   which is anchored to the pane rather than to the map so it does not move
+   when the camera does. */
+.mapPane {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+  background: var(--paper);
+}
+
 .canvasWrap {
   position: relative;
   height: 100%;
@@ -418,12 +428,108 @@
   box-shadow: inset 0 0 0 1px rgba(21, 25, 27, .12);
 }
 
+/* ---------- search ---------- */
+
+.search {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 7;
+  width: min(300px, calc(100% - 28px));
+}
+
+.searchInput {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  padding: 9px 30px 9px 12px;
+  transition: border-color var(--t-fast) var(--ease);
+}
+.searchInput::placeholder { color: var(--ink-4); }
+.searchInput:focus { outline: none; border-color: var(--ink); }
+.searchInput:focus-visible { outline: none; }
+
+.searchClear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 36px;
+  width: 30px;
+  border: 0;
+  background: none;
+  color: var(--ink-4);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.searchClear:hover { color: var(--ink); }
+
+.searchList {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px;
+  max-height: 46vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+  animation: fade-up 140ms var(--ease-out) both;
+}
+
+.searchItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+/* data-active, not :hover — the keyboard and the mouse drive the same
+   highlight, so arrowing down looks exactly like pointing at a row. */
+.searchItem[data-active='true'] { background: var(--sunken); }
+
+.searchName {
+  font-size: 13px;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchZip {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-4);
+  flex: none;
+}
+
+.searchEmpty {
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--lift);
+}
+
+/* The reset button sits beside the search field rather than under it. */
 /* A reset-view button appears only once the view has moved, so it never
    occupies the frame explaining an action there is no reason to take. */
 .reset {
   position: absolute;
   top: 14px;
-  left: 14px;
+  left: calc(min(300px, 100% - 28px) + 24px);
   z-index: 6;
   display: inline-flex;
   align-items: center;

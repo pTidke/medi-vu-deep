@@ -125,6 +125,15 @@ export default function MapCanvas({
    * is exactly the direction a camera target can afford to be wrong in.
    */
   const boxes = useRef(new Map<string, Box>());
+  /**
+   * geo_id -> tile properties, harvested alongside the boxes.
+   *
+   * Search knows a geo_id and nothing else; the selected-area panel needs
+   * every measurement. Rather than duplicate those numbers into the search
+   * index — two copies that could disagree after a partial rebuild — the
+   * properties are taken from the tile that already carries them.
+   */
+  const propsById = useRef(new Map<string, Props>());
   const [tip, setTip] = useState<Tip | null>(null);
   const [moved, setMoved] = useState(false);
   const [boot, setBoot] = useState<
@@ -264,6 +273,9 @@ export default function MapCanvas({
           if (!b) continue;
           const prev = boxes.current.get(id);
           boxes.current.set(id, prev ? union(prev, b) : b);
+          if (!propsById.current.has(id) && f.properties) {
+            propsById.current.set(id, f.properties as Props);
+          }
         }
       } catch {
         // The source can report idle mid-teardown. A cache miss just means the
@@ -368,6 +380,13 @@ export default function MapCanvas({
       // Missing entirely is not an error — the camera simply stays put.
       if (!box) return false;
       m.fitBounds(toBounds(box), { padding: 120, maxZoom: 9.5, duration: 900 });
+
+      // Select as well as move. Every caller that asks for a camera move wants
+      // the area's numbers on screen too, and sourcing them here means one
+      // path — search, shortlist and map click all end up with the same tile
+      // properties rather than three near-identical shapes.
+      const found = propsById.current.get(flyTo.id);
+      if (found) onSelect(found);
       return true;
     };
 

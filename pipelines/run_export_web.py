@@ -408,6 +408,33 @@ def build_hotspots(hot, comp, unc=None, names=None):
     return out
 
 
+def build_search_index(names, unc):
+    """
+    Every named area, for the map's search box.
+
+    Compact on purpose: pairs rather than objects, because this file is loaded
+    by the map page itself and 1,389 objects with four keys each is several
+    times the size of 1,389 two-element arrays for exactly the same content.
+
+    Only the label ships. Everything the selected-area panel shows already
+    lives in the vector tiles, so duplicating it here would mean two copies of
+    the same numbers that could disagree after a partial rebuild. Search finds
+    the geo_id; the tile supplies the facts.
+    """
+    if names is None:
+        return {}
+    df = names[["geo_id", "label"]].copy()
+    if unc is not None and "rank_median" in unc:
+        # Rank orders the results, so a search for "Los Angeles" leads with the
+        # worst-served match rather than the lowest ZIP code.
+        df = df.merge(unc[["geo_id", "rank_median"]], on="geo_id", how="left")
+        df = df.sort_values("rank_median", na_position="last")
+    return {
+        "generated": date.today().isoformat(),
+        "areas": [[str(r.geo_id), str(r.label)] for r in df.itertuples()],
+    }
+
+
 def build_rankings(unc, comp, supply, places, barriers, mort, names=None, n=25):
     if unc is None:
         return {}
@@ -497,10 +524,16 @@ def main() -> int:
         "rankings.json": build_rankings(unc, comp, supply, places, barriers,
                                         mort, names=names),
         "hotspots.json": build_hotspots(hot, comp, unc, names=names),
+        "places.json": build_search_index(names, unc),
     }
+    # Indented for the files a person reads while checking a figure against the
+    # site. places.json is a 1,395-row index nobody reads by eye, and the
+    # indentation was 40% of its bytes on a file the map page downloads.
     for name, payload in files.items():
         p = OUT / name
-        p.write_text(json.dumps(payload, indent=2))
+        compact = name == "places.json"
+        p.write_text(json.dumps(payload, indent=None if compact else 2,
+                                separators=(",", ":") if compact else None))
         print(f"wrote {p.relative_to(ROOT)}  ({p.stat().st_size / 1024:.1f} KB)")
 
     print("\nspot checks:")
