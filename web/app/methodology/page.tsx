@@ -151,25 +151,17 @@ export default function Methodology() {
               resamples the inputs.
             </p>
 
-            <div className="grid" data-reveal style={{ margin: '24px 0 28px' }}>
+            <div className="grid" data-reveal>
               <div className="card">
                 <div className="card-head"><h3>Propagated</h3></div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>
-                  {(UNCERTAINTY.propagated ?? []).map((x) => (
-                    <li key={x} style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-2)', marginBottom: 8 }}>
-                      {x}
-                    </li>
-                  ))}
+                <ul className="card-list">
+                  {(UNCERTAINTY.propagated ?? []).map((x) => <li key={x}>{x}</li>)}
                 </ul>
               </div>
               <div className="card">
                 <div className="card-head"><h3>Not propagated</h3></div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>
-                  {(UNCERTAINTY.not_propagated ?? []).map((x) => (
-                    <li key={x} style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-2)', marginBottom: 8 }}>
-                      {x}
-                    </li>
-                  ))}
+                <ul className="card-list">
+                  {(UNCERTAINTY.not_propagated ?? []).map((x) => <li key={x}>{x}</li>)}
                 </ul>
               </div>
             </div>

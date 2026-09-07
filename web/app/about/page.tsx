@@ -58,25 +58,15 @@ export default function About() {
             </p>
 
             <h2 data-reveal>What is different here</h2>
-            <div className="grid" data-reveal style={{ margin: '24px 0 30px' }}>
+            <div className="grid" data-reveal>
               {CHANGES.map((c, i) => (
                 <div className="card" key={c.now}>
                   <div className="card-head">
                     <h3>{c.now}</h3>
                     <span className="meta">{String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <p style={{
-                    fontSize: 12,
-                    color: 'var(--ink-4)',
-                    margin: '0 0 10px',
-                    textDecoration: 'line-through',
-                    textDecorationColor: 'var(--line-strong)',
-                  }}>
-                    {c.was}
-                  </p>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--ink-2)', margin: 0 }}>
-                    {c.why}
-                  </p>
+                  <p className="card-was">{c.was}</p>
+                  <p className="card-body">{c.why}</p>
                 </div>
               ))}
             </div>

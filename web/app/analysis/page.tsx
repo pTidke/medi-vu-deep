@@ -1,6 +1,6 @@
 import { RANKINGS, SUMMARY, UNCERTAINTY, HOTSPOTS, ruralEnrichment } from '@/lib/data';
 import { CLUSTER } from '@/lib/layers';
-import RankInterval from '@/components/charts/RankInterval';
+import RankRow from '@/components/charts/RankRow';
 import Bars from '@/components/charts/Bars';
 import StackedBar from '@/components/charts/StackedBar';
 import Toc from '@/components/ui/Toc';
@@ -45,7 +45,7 @@ export default function Analysis() {
             </p>
           </header>
 
-          <div data-reveal style={{ marginBottom: 44 }}>
+          <div data-reveal className="tiles-block">
             <Tiles>
               <Stat
                 label="Rural enrichment"
@@ -148,33 +148,18 @@ export default function Analysis() {
                 </p>
 
                 <div className="card" data-reveal>
-                  {top.slice(0, 12).map((r, i) => (
-                    <div key={r.geo_id} style={{ margin: i ? '15px 0 0' : 0 }}>
-                      <div style={{
-                        display: 'flex', justifyContent: 'space-between',
-                        alignItems: 'baseline', gap: 16, marginBottom: 7,
-                      }}>
-                        <span style={{ fontSize: 14.5, fontWeight: 600, letterSpacing: '-.01em' }}>
-                          {r.label ?? r.geo_id}
-                          {r.label && (
-                            <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontWeight: 400, fontSize: '.86em' }}>
-                              {r.geo_id}
-                            </span>
-                          )}
-                        </span>
-                        <span style={{ fontSize: 12, color: 'var(--ink-3)' }}>
-                          <span className="num">{n0(r.population)}</span> residents ·
-                          worst decile in{' '}
-                          <span className="num">{share(r.prob_worst_decile, 0)}</span> of runs
-                        </span>
-                      </div>
-                      {r.rank_median != null && r.rank_p05 != null && r.rank_p95 != null && (
-                        <RankInterval
-                          median={r.rank_median} p05={r.rank_p05} p95={r.rank_p95}
-                          height={18} scale={i === top.slice(0, 12).length - 1}
-                        />
-                      )}
-                    </div>
+                  {top.slice(0, 12).map((r, i, list) => (
+                    <RankRow
+                      key={r.geo_id}
+                      geoId={r.geo_id}
+                      label={r.label}
+                      population={r.population}
+                      prob={r.prob_worst_decile}
+                      median={r.rank_median}
+                      p05={r.rank_p05}
+                      p95={r.rank_p95}
+                      showScale={i === list.length - 1}
+                    />
                   ))}
                 </div>
               </>
@@ -275,11 +260,7 @@ export default function Analysis() {
                             <tr key={r.geo_id}>
                               <td>
                                 {r.label ?? r.geo_id}
-                                {r.label && (
-                                  <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontSize: '.9em' }}>
-                                    {r.geo_id}
-                                  </span>
-                                )}
+                                {r.label && <span className="code-sub">{r.geo_id}</span>}
                               </td>
                               <td className="num">{n0(r.rank_median)}</td>
                               <td className="num">{n1(r.gi_star)}</td>
@@ -351,11 +332,7 @@ export default function Analysis() {
                       <tr key={r.geo_id}>
                         <td>
                           {r.label ?? r.geo_id}
-                          {r.label && (
-                            <span className="num" style={{ color: 'var(--ink-4)', marginLeft: 8, fontSize: '.9em' }}>
-                              {r.geo_id}
-                            </span>
-                          )}
+                          {r.label && <span className="code-sub">{r.geo_id}</span>}
                         </td>
                         <td className="num">{n0(r.rank_median)}</td>
                         <td className="num">{n0(r.rank_p05)}–{n0(r.rank_p95)}</td>

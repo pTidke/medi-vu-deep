@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Archivo, Spline_Sans_Mono } from 'next/font/google';
 import Nav from '@/components/Nav';
 import Reveal from '@/components/ui/Reveal';
 import './globals.css';
@@ -7,22 +7,34 @@ import './globals.css';
 /* Self-hosted via next/font: no render-blocking request to Google, no layout
    shift, and the site keeps working offline.
 
-   Three faces, each with one job. Fraunces sets the page title and the wordmark
-   and appears nowhere else — one editorial note per page, so the site does not
-   read as a template. Plex Sans carries every heading below h1, all interface
-   text and the stat-tile figures. Plex Mono carries every number that sits in a
-   column. */
-const fraunces = Fraunces({
-  subsets: ['latin'], weight: ['600'], style: ['normal', 'italic'],
-  variable: '--font-fraunces', display: 'swap',
+   TWO FAMILIES, SPLIT ON WHAT A GLYPH IS RATHER THAN ON WHERE IT SITS.
+
+   Words are Archivo. Measured quantities are Spline Sans Mono. That is the
+   whole rule, and it is the type system's argument: this is a project about
+   numbers and how much they can be trusted, so a reader should be able to tell
+   a measurement from a sentence without reading either. A rank, a ZIP, a
+   percentage and a correlation are set in the mono at tabular width; a heading,
+   a label and a paragraph are not. Nothing is mono because it "looks
+   technical".
+
+   Archivo (Omnibus-Type) is a grotesque drawn from Roman No.1 and the American
+   newspaper and signage grotesques, built for small-size setting under load. Its
+   squared shoulders and tight apertures read as engineered rather than
+   editorial, and the variable weight axis spans 100-900 — enough contrast for a
+   display heading and a 11px label out of one family, which is why there is no
+   separate display face. The previous build used a high-contrast display serif
+   for h1 and the wordmark; that is a magazine's move, and this is not a
+   magazine.
+
+   Both are variable fonts, so `weight` is omitted deliberately: that ships the
+   full axis rather than pinning discrete cuts. */
+const archivo = Archivo({
+  subsets: ['latin'], style: ['normal', 'italic'],
+  variable: '--font-sans', display: 'swap',
 });
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'], weight: ['400', '500', '600'],
-  variable: '--font-plex-sans', display: 'swap',
-});
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'], weight: ['400', '500'],
-  variable: '--font-plex-mono', display: 'swap',
+const mono = Spline_Sans_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono', display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -36,13 +48,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F6F6F3',
+  themeColor: '#F3F3F3',
   colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${mono.variable}`}>
       <body>
         {/* The entrance animation hides its elements until observed, so without
             scripting they must be shown unconditionally. */}

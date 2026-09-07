@@ -22,32 +22,57 @@
 export const SOURCE_LAYER = 'zcta';
 
 /**
- * Sequential, single hue (32° of ochre→rust), ordered by luminance. On a paper
- * background the light end recedes and the dark end advances, so a scan of the
- * map reads severity directly. These five values are the source of truth: the
- * legend gradient, the chart series colour and the CSS custom properties in
- * globals.css all mirror them, and changing one without the others breaks the
- * only rule the design has.
+ * Sequential, single hue (44° of ochre→rust), ordered by luminance. The light
+ * end recedes into the map plane and the dark end advances, so a scan of the
+ * map reads severity directly.
+ *
+ * MapLibre resolves paint values inside the GPU pipeline and cannot read a CSS
+ * custom property, so these five hexes are literals here AND tokens `--r0`..
+ * `--r4` in globals.css. That duplication is forced by the renderer, not
+ * chosen; the two lists must be edited together, and the comment block at the
+ * top of globals.css records the constraints both have to satisfy.
+ *
+ * Every value is solved rather than picked: adjacent steps clear 1.35:1, the
+ * palest clears 1.56:1 against the map plane (it was 1.07:1 — invisible), and
+ * greyscale luminance runs 159 > 112 > 74 > 41 > 17 so the order survives a
+ * monochrome rendering.
  */
-export const RAMP = ['#FBEDD6', '#EFCE96', '#DDA353', '#C0762A', '#8E4715'] as const;
+export const RAMP = ['#E2CCAB', '#DFA667', '#D77C3A', '#B95021', '#832C18'] as const;
 
 /**
  * Neutral, and deliberately not a step of the ramp: absence is not a value.
- * A step darker than the cluster layer's "no clustering" grey, because "we did
- * not measure this" and "we measured this and found nothing" are different
- * claims that must not land on the same colour.
+ * Two full steps off the cluster layer's "no clustering" grey (2.0:1, ΔE 23
+ * under simulated deuteranopia), because "we did not measure this" and "we
+ * measured this and found nothing" are different claims that must not land on
+ * the same colour. The previous pair sat at 1.16:1 / ΔE 5.7 — which is to say
+ * they were the same grey, while the comment beside them insisted otherwise.
  */
-export const NO_DATA = '#DCDEDA';
+export const NO_DATA = '#989898';
 
-/** The paper the map is drawn on, and the colour of the gaps between polygons. */
-export const BASE = '#F6F6F3';
+/**
+ * The plane the map is drawn on, and the colour of the gaps between polygons.
+ *
+ * Lighter than the page (`--bg`) on purpose: the map is a lit instrument face
+ * sitting on a slightly darker surround, and that one step of separation is
+ * what gives the ramp's palest step something to be seen against.
+ */
+export const BASE = '#FFFFFF';
 
 /** Chrome that sits on top of data: hover and selection outlines. Achromatic. */
-export const INK = '#15191B';
+export const INK = '#181818';
 
 export const N_ZCTA = 1389;
 /** Rank-interval width above which a ZCTA is hatched as "cannot be placed". */
 export const WIDE = 260;
+
+/**
+ * The worst-decile threshold every claim on this site is stated against, and
+ * the same fraction the Monte Carlo uses (`worst_decile_frac` in
+ * lib/uncertainty.py). Exported because RankInterval draws the boundary and its
+ * stylesheet shades the zone behind it: two marks, one number. It was written
+ * as a literal `90%` in both places.
+ */
+export const WORST_DECILE_FRAC = 0.1;
 
 export type LayerId =
   | 'prob_worst_decile'
@@ -179,9 +204,14 @@ export const LAYERS: LayerDef[] = [
     short: 'Tested clusters',
     note: 'Areas whose neighbourhood scores are more extreme than chance allows, at every neighbourhood size tested. Rust marks clusters of poor service, blue clusters of good service.',
     categories: [
+      // hot/cold are unchanged from the previous build and stay that way: under
+      // simulated deuteranopia they render #767600 and #6161a7 (ΔE 96.2), under
+      // protanopia ΔE 74.0. The pair works.
       { value: 'hot', label: 'Cluster of poor service', color: '#B44A17' },
       { value: 'cold', label: 'Cluster of good service', color: '#2C6FA6' },
-      { value: 'none', label: 'No reliable clustering', color: '#EDEEE9' },
+      // Tested and unremarkable — distinct from NO_DATA above, which is the
+      // never-tested case. See the note there.
+      { value: 'none', label: 'No reliable clustering', color: '#D7D7D7' },
     ],
     fmt: (v) => ({ hot: 'poorly served cluster',
                    cold: 'well served cluster',
@@ -230,6 +260,27 @@ const mix = (a: string, b: string, t: number) => {
   const c = x.map((v, i) => Math.round(v + (y[i] - v) * t));
   return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 };
+
+/** Relative luminance, sRGB. */
+const luminance = (c: string) => {
+  const [r, g, b] = hex(c)
+    .map((v) => v / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/**
+ * Which ink to set on top of a filled mark, so a label inside a segment picks
+ * the side of the fill that actually clears contrast rather than assuming white
+ * always works.
+ *
+ * Lives here, beside the fills it is asked about, because StackedBar had its
+ * own copy of this luminance calculation. Two implementations of one rule is
+ * the failure this repository has a story about; there is now one.
+ */
+export function inkOn(fill: string): string {
+  return luminance(fill) > 0.42 ? INK : '#FFFFFF';
+}
 
 /**
  * The colour the map would paint for a value, computed on the client.

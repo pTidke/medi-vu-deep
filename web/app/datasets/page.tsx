@@ -75,7 +75,7 @@ export default function Datasets() {
             </p>
           </header>
 
-          <div data-reveal style={{ marginBottom: 40 }}>
+          <div data-reveal className="tiles-block">
             <Tiles>
               <Stat
                 label="Areas"
@@ -111,21 +111,17 @@ export default function Datasets() {
             {/* One card per source rather than a heading-and-note stack. The
                 caveat is the point of the page, so it is given equal weight to
                 the description instead of being demoted to a footnote. */}
-            <div className="grid" data-reveal style={{ margin: '26px 0 34px' }}>
+            <div className="grid" data-reveal>
               {SOURCES.map((x) => (
                 <div className="card" key={x.name}>
                   <div className="card-head">
                     <h3>{x.name}</h3>
                   </div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.55, color: 'var(--ink-2)', margin: 0 }}>
-                    {x.what}
-                  </p>
-                  <p className="note caveat" style={{ margin: '14px 0 0', fontSize: 12.5 }}>
-                    {x.caveat}
-                  </p>
+                  <p className="card-body">{x.what}</p>
+                  <p className="note caveat">{x.caveat}</p>
                   <div className="legend-row card-foot">
-                    <span className="k">Grain <b style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{x.grain}</b></span>
-                    <span className="k">Licence <b style={{ color: 'var(--ink-2)', fontWeight: 500 }}>{x.licence}</b></span>
+                    <span className="k">Grain <b>{x.grain}</b></span>
+                    <span className="k">Licence <b>{x.licence}</b></span>
                   </div>
                 </div>
               ))}

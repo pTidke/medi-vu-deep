@@ -1,5 +1,9 @@
-import { N_ZCTA } from '@/lib/layers';
+import { N_ZCTA, WORST_DECILE_FRAC } from '@/lib/layers';
 import s from './charts.module.css';
+
+/** Where the worst decile starts, as a percentage across the track. Derived
+ *  once here and handed to CSS, which shades the zone and rules its edge. */
+const DECILE_EDGE = `${(1 - WORST_DECILE_FRAC) * 100}%`;
 
 /**
  * The project's signature figure: a rank shown as the span it could plausibly
@@ -38,12 +42,12 @@ export default function RankInterval({
     <div>
       <div
         className={s.interval}
-        style={{ height }}
+        style={{ height, '--decile-edge': DECILE_EDGE } as React.CSSProperties}
         role="img"
         aria-label={`Ranked ${median} of ${total}, plausibly between ${p05} and ${p95}`}
       >
         <div className={s.decile} aria-hidden />
-        <div className={s.threshold} style={{ left: '90%' }} aria-hidden />
+        <div className={s.threshold} aria-hidden />
         <div
           className={s.band}
           style={{ left: `${left}%`, width: `${width}%`, transformOrigin: `${origin}% center` }}

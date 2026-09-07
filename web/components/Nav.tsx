@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { SUMMARY } from '@/lib/data';
 
 const LINKS = [
   { href: '/', label: 'Map' },
@@ -69,12 +68,6 @@ export default function Nav() {
           }}
         />
       </nav>
-
-      {/* {SUMMARY.generated && (
-        <span className="stamp" title="Date of the pipeline run these figures come from">
-          Built {SUMMARY.generated}
-        </span>
-      )} */}
     </header>
   );
 }

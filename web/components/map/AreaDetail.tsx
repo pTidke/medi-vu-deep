@@ -67,7 +67,7 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   // say which fact it is.
   if (prob == null || med == null || p05 == null || p95 == null) {
     return (
-      <div className={s.detail} key={String(p.geo_id)}>
+      <div className={s.enter} key={String(p.geo_id)}>
         {head}
         <p className={s.verdict}>
           No composite score. Either too few residents or too few recorded
@@ -88,9 +88,9 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   return (
     // Keyed on the area, so picking a new one replays the entrance rather than
     // silently swapping numbers under the reader's eyes.
-    <div className={s.detail} key={String(p.geo_id)}>
+    <div className={s.enter} key={String(p.geo_id)}>
       {head}
-      <div style={{ margin: '18px 0 4px' }}>
+      <div className={s.bandWrap}>
         <RankInterval median={med} p05={p05} p95={p95} />
       </div>
       <p className={s.verdict}>
@@ -99,7 +99,7 @@ export default function AreaDetail({ p }: { p: Props | null }) {
         {width != null && <> — a span of {n0(width)} places</>}. {verdict}
       </p>
       {String(p.low_reliability) === 'true' && (
-        <p style={{ margin: '14px 0 0' }}>
+        <p className={s.flagRow}>
           <span className="flag">Small population — treat with care</span>
         </p>
       )}

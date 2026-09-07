@@ -1,20 +1,10 @@
+import { inkOn } from '@/lib/layers';
 import s from './charts.module.css';
 
 export interface Segment {
   label: string;
   value: number;
   color: string;
-}
-
-/** Relative luminance, so a label inside a segment picks the side of the fill
- *  that actually clears contrast rather than assuming light text always works. */
-function inkOn(hex: string): string {
-  const h = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map((i) => {
-    const c = parseInt(h.slice(i, i + 2), 16) / 255;
-    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.42 ? 'var(--ink)' : '#FFFFFF';
 }
 
 /**
@@ -63,11 +53,9 @@ export default function StackedBar({
       <div className="legend-row">
         {segments.map((x) => (
           <span className="k" key={x.label}>
-            <i style={{ background: x.color, boxShadow: 'inset 0 0 0 1px var(--line)' }} />
+            <i style={{ background: x.color }} />
             {x.label}
-            <span className="num" style={{ color: 'var(--ink-2)' }}>
-              {x.value.toLocaleString()}
-            </span>
+            <b className="num">{x.value.toLocaleString()}</b>
           </span>
         ))}
       </div>

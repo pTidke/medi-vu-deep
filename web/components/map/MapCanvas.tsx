@@ -58,7 +58,10 @@ function hatch(): ImageData {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const x = c.getContext('2d')!;
-  x.strokeStyle = 'rgba(21,25,27,.32)';
+  // Neutral ink at low alpha, matching --ink. Mirrors the swatch in
+  // map.module.css (.swatchHatch); the two are drawn by different engines and
+  // have to be kept in step by hand.
+  x.strokeStyle = 'rgba(24,24,24,.32)';
   x.lineWidth = 1.3;
   x.beginPath();
   x.moveTo(-size, size); x.lineTo(size, -size);
@@ -190,12 +193,13 @@ export default function MapCanvas({
         paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0.5 },
       });
 
-      // Boundaries are drawn in the page colour, so the gap between areas is
-      // the same white that separates every other pair of marks on the site.
+      // Boundaries are drawn in the map plane's own colour, so the gap between
+      // two areas is the same white that separates every other pair of marks on
+      // the site — a surface gap, never a stroke.
       m.addLayer({
         id: 'edge', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,
         paint: {
-          'line-color': '#FFFFFF',
+          'line-color': BASE,
           'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.25, 12, 1.2],
           'line-opacity': 0.7,
         },
@@ -214,7 +218,7 @@ export default function MapCanvas({
       m.addLayer({
         id: 'sel-halo', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,
         filter: ['==', ['get', 'geo_id'], ''],
-        paint: { 'line-color': '#FFFFFF', 'line-width': 4, 'line-opacity': 0.9 },
+        paint: { 'line-color': BASE, 'line-width': 4, 'line-opacity': 0.9 },
       });
       m.addLayer({
         id: 'sel', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,

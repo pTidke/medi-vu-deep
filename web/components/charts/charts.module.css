@@ -19,9 +19,9 @@
 
 .bars {
   display: grid;
-  grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(5rem, max-content) minmax(0, 1fr) max-content;
   align-items: center;
-  gap: 3px 14px;
+  gap: 4px 14px;
   margin: 0;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .label {
-  font-size: 12.5px;
+  font-size: var(--t-2);
   line-height: 1.35;
   color: var(--ink-2);
   padding: 5px 0;
@@ -39,9 +39,11 @@
 
 .sub {
   display: block;
-  font-size: 11px;
-  color: var(--ink-4);
-  margin-top: 1px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--t-1);
+  color: var(--ink-3);
+  margin-top: 2px;
 }
 
 /* The track is interface, not data: it shows the extent of the scale, so it is
@@ -50,7 +52,7 @@
   position: relative;
   height: 10px;
   border-radius: 2px;
-  background: var(--sunken);
+  background: var(--well);
   overflow: hidden;
 }
 
@@ -68,7 +70,7 @@
 .value {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 12.5px;
+  font-size: var(--t-2);
   color: var(--ink);
   text-align: right;
   white-space: nowrap;
@@ -86,7 +88,7 @@
   height: 28px;
   border-radius: 3px;
   overflow: hidden;
-  background: var(--surface);
+  background: var(--panel);
   gap: 2px;              /* the surface gap — never a stroke */
 }
 
@@ -110,7 +112,7 @@
   place-items: center;
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: var(--t-1);
   letter-spacing: .02em;
   pointer-events: none;
 }
@@ -120,7 +122,7 @@
 .interval {
   position: relative;
   border-radius: 3px;
-  background: var(--sunken);
+  background: var(--well);
   overflow: hidden;
 }
 
@@ -162,17 +164,18 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 90%;
+  left: var(--decile-edge);
   right: 0;
-  background: var(--line);
+  background: var(--rule);
 }
 
 .threshold {
   position: absolute;
   top: 0;
   bottom: 0;
+  left: var(--decile-edge);
   width: 1px;
-  background: var(--line-strong);
+  background: var(--rule-control);
 }
 
 .ends {
@@ -180,18 +183,54 @@
   justify-content: space-between;
   gap: 12px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--ink-4);
-  margin-top: 5px;
+  font-size: var(--t-1);
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+/* ---------- named rank row ---------- */
+
+.rankRow + .rankRow { margin-top: 18px; }
+
+.rankHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.rankName {
+  font-size: var(--t-2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.rankMeta {
+  font-size: var(--t-1);
+  color: var(--ink-3);
+  white-space: nowrap;
+  flex: none;
+}
+
+.rankDot { margin: 0 0.4em; }
+
+@media (max-width: 560px) {
+  /* The meta line wraps under the name rather than compressing it to nothing. */
+  .rankHead { flex-wrap: wrap; gap: 2px 16px; }
+  .rankMeta { white-space: normal; }
 }
 
 /* ---------- shared ---------- */
 
 .caption {
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: var(--ink-4);
+  font-size: var(--t-1);
+  line-height: 1.5;
+  color: var(--ink-3);
   margin: 12px 0 0;
+  text-wrap: pretty;
 }
 
 @media (max-width: 520px) {

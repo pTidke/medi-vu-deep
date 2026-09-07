@@ -128,7 +128,7 @@ export default function MapView() {
                 </button>
               ))}
             </div>
-            <p className={s.sub} style={{ marginTop: 12 }}>
+            <p className={`${s.sub} ${s.shortlistNote}`}>
               Ranked by the median across simulations. The bar behind each is the
               span that rank could plausibly take.
             </p>
@@ -150,7 +150,7 @@ export default function MapView() {
         <AreaSearch onPick={goTo} />
         <MapCanvas
           layer={layer}
-        selectedId={selectedId}
+          selectedId={selectedId}
           flyTo={flyTo}
           onSelect={setSelected}
         />
