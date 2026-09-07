@@ -410,10 +410,13 @@ export default function Methodology() {
             <h2 id="limits" data-reveal>Known limitations</h2>
             <ul data-reveal>
               <li>
-                Accessibility uses straight-line distance, not drive time. Thirty
-                minutes of travel is roughly 12km in city traffic and 45km on a
-                rural highway, so no single distance catchment is correct statewide,
-                and the error runs in opposite directions for urban and rural areas.
+                Travel is free-flow driving time, not lived travel time. Routing
+                over the road network removed the largest systematic error in the
+                index, but OSRM routes at speed limits: it knows no rush hour, no
+                mountain weather and no bus timetable. For the roughly 5% of
+                households with no vehicle it is the wrong measure entirely, which
+                is why no-vehicle share is carried as a separate barrier indicator
+                rather than folded into supply.
               </li>
               <li>
                 Provider counts come from a registry of enumerated providers, not of
