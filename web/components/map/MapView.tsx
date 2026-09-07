@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LAYERS, type LayerDef } from '@/lib/layers';
-import { RANKINGS, SUMMARY } from '@/lib/data';
+import { RANKINGS, SUMMARY, SOURCE_VINTAGES, ISSUES_URL, REPO_URL } from '@/lib/data';
 import { compact, n0 } from '@/lib/format';
+import { readMapState, writeMapState } from '@/lib/urlState';
 import { Tiles, Stat } from '@/components/ui/Stat';
 import RankInterval from '@/components/charts/RankInterval';
 import LayerSwitch from './LayerSwitch';
@@ -22,12 +23,19 @@ const MapCanvas = dynamic(() => import('./MapCanvas'), {
 
 const SHORTLIST = (RANKINGS.most_underserved ?? []).slice(0, 8);
 
+/** localStorage key: the how-to note has been shown once already. */
+const HOWTO_SEEN = 'medivu.howto.seen';
+
 export default function MapView() {
   const [layer, setLayer] = useState<LayerDef>(LAYERS[0]);
   const [selected, setSelected] = useState<Props | null>(null);
   // A token rather than a plain id, so picking the same area twice still moves
   // the camera back to it.
   const [flyTo, setFlyTo] = useState<{ id: string; k: number } | null>(null);
+  // Open on a first visit, collapsed on every visit after. Server-rendered
+  // open, so the note is there with scripting off and the collapse is a
+  // deliberate act of the returning reader's browser, not a default.
+  const [howto, setHowto] = useState(true);
 
   const selectedId = selected ? String(selected.geo_id ?? '') : null;
 
@@ -47,6 +55,45 @@ export default function MapView() {
   const goTo = (id: string) =>
     setFlyTo((prev) => ({ id, k: (prev?.k ?? 0) + 1 }));
 
+  /* ---- URL state ---------------------------------------------------------
+     Two effects, and their order matters. The writer is declared first so
+     that on the mounting commit it runs before the reader has flagged the
+     page as hydrated, and skips; otherwise the initial (empty) state would
+     overwrite the very URL the reader is about to parse. */
+  const hydrated = useRef(false);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    writeMapState({ area: selectedId, layer });
+  }, [selectedId, layer]);
+
+  useEffect(() => {
+    const initial = readMapState();
+    setLayer(initial.layer);
+    if (initial.area) goTo(initial.area);
+    hydrated.current = true;
+
+    try {
+      if (window.localStorage.getItem(HOWTO_SEEN)) setHowto(false);
+      else window.localStorage.setItem(HOWTO_SEEN, '1');
+    } catch {
+      // Storage blocked: the note simply stays open, which is the safe side.
+    }
+  }, []);
+
+  /* Escape clears the selection — unless the search combobox has focus, in
+     which case Escape belongs to it and closes the list instead. */
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if ((e.target as HTMLElement | null)?.closest?.('[role="combobox"]')) return;
+      setSelected(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selected]);
+
   return (
     <div className={s.shell}>
       <aside className={s.rail}>
@@ -59,6 +106,22 @@ export default function MapView() {
             supply, health burden and access barriers. Shown with its
             uncertainty, not without it.
           </p>
+
+          <details
+            className={s.howto}
+            open={howto}
+            onToggle={(e) => setHowto((e.currentTarget as HTMLDetailsElement).open)}
+          >
+            <summary>How to read this map</summary>
+            <p>
+              Each area is shaded by the chance it belongs to the worst-served
+              10% of California, estimated by rebuilding the index many times
+              from resampled data. Hatching marks areas with too few residents
+              or recorded deaths for a score that would mean anything. When an
+              area is selected, the bar under its name is the span its rank
+              could plausibly take, not just where it lands on average.
+            </p>
+          </details>
         </div>
 
         {/* The four numbers that frame everything below them. Anything that
@@ -99,7 +162,7 @@ export default function MapView() {
         </div>
 
         <div className={`${s.pad} ${s.section}`}>
-          <AreaDetail p={selected} />
+          <AreaDetail p={selected} onClear={() => setSelected(null)} />
         </div>
 
         {SHORTLIST.length > 0 && (
@@ -136,11 +199,23 @@ export default function MapView() {
         )}
 
         <footer className={s.foot}>
-          Deaths CDPH 2019–24 · Prevalence CDC PLACES 2025 · Population and
-          coverage ACS 2020–24 · Providers NPPES · Clinic staffing HCAI 2024 ·
-          Boundaries and place names TIGER 2025. Access is driving time over the
-          road network, routed with OSRM at free-flow speeds, so it knows no
-          rush hour and no bus timetable.
+          <p>
+            {SUMMARY.generated && <>Data build {SUMMARY.generated}. </>}
+            {SOURCE_VINTAGES}
+          </p>
+          <p className={s.footLinks}>
+            <a href={`${REPO_URL}/blob/main/LICENSE`}>Code MIT</a>
+            {' · '}
+            <a href={`${REPO_URL}/blob/main/DATA_LICENSE`}>Data CC BY 4.0</a>
+            {' · '}
+            <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+            {' · '}
+            <a href={ISSUES_URL}>Report a correction</a>
+          </p>
+          <p>
+            A research tool, not a clinical or policy instrument. No cookies, no
+            tracking.
+          </p>
         </footer>
       </aside>
 

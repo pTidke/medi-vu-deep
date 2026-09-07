@@ -166,7 +166,11 @@ export default function MapCanvas({
       center: CENTER, zoom: ZOOM, minZoom: 3, maxZoom: 12,
       attributionControl: {
         compact: true,
-        customAttribution: 'Medi-Vu · CDPH, CDC, Census, HRSA, NPPES',
+        // OSM is credited because every drive-time figure in the tiles is
+        // derived from its road network, and the ODbL asks for exactly this.
+        customAttribution:
+          'Medi-Vu · CDPH, CDC, Census, HRSA, NPPES · '
+          + '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
       },
     });
     map.current = m;
@@ -253,9 +257,12 @@ export default function MapCanvas({
         setTip(null);
       });
 
-      m.on('click', 'fill', (e) => {
-        const p = e.features?.[0]?.properties as Props | undefined;
-        if (p) onSelect(p);
+      // Bound to the map, not the fill layer, so a click on empty map is a
+      // deselect rather than a no-op. Clicking away is the most common way
+      // people try to close a panel, and for a long time it did nothing here.
+      m.on('click', (e) => {
+        const hit = m.queryRenderedFeatures(e.point, { layers: ['fill'] })[0];
+        onSelect((hit?.properties as Props | undefined) ?? null);
       });
     });
 

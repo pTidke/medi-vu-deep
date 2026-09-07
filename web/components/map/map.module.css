@@ -261,6 +261,75 @@
   margin: 0;
 }
 
+/* Eyebrow on the left, the two actions on the right, on one baseline. The
+   actions are text buttons in the eyebrow's own size so they read as part of
+   the label row, not as a toolbar. */
+.detailHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.detailHead > :global(.eyebrow) { margin: 0; }
+
+.actions { display: inline-flex; gap: 14px; flex-shrink: 0; }
+
+.action {
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease);
+}
+.action:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+/* First-visit orientation. A native disclosure: keyboard, screen reader and
+   no-script behaviour all come for free, and the collapsed state is a one-line
+   summary rather than a dismissed banner nobody can find again. */
+.howto {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: var(--t-2);
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.howto summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  user-select: none;
+}
+.howto summary::-webkit-details-marker { display: none; }
+.howto summary::before {
+  content: '';
+  width: 0; height: 0;
+  border-left: 5px solid currentColor;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  transition: transform var(--t-fast) var(--ease);
+}
+.howto[open] summary::before { transform: rotate(90deg); }
+.howto summary:hover { color: var(--ink); }
+.howto summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+.howto p { margin: 10px 0 0; }
+
 .verdict {
   font-size: var(--t-2);
   color: var(--ink-2);
@@ -350,6 +419,16 @@
   line-height: 1.65;
   border-top: 1px solid var(--rule);
 }
+.foot p { margin: 0; }
+.foot p + p { margin-top: 8px; }
+.foot a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 2px;
+}
+.foot a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.footLinks { word-spacing: 0.02em; }
 
 /* ---------- canvas ---------- */
 

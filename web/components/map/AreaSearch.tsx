@@ -64,6 +64,15 @@ export default function AreaSearch({ onPick }: { onPick: (id: string) => void })
   };
 
   const showing = open && results.length > 0;
+  const searched = query.trim().length >= 2;
+
+  // What a sighted reader infers from the list's length, a screen reader is
+  // told. Polite, so it never talks over the keystroke that caused it.
+  const status = !open || !searched
+    ? ''
+    : results.length === 0
+      ? 'No matches'
+      : `${results.length} ${results.length === 1 ? 'match' : 'matches'}, use the arrow keys to choose`;
 
   return (
     <div className={s.search} ref={box}>
@@ -84,6 +93,8 @@ export default function AreaSearch({ onPick }: { onPick: (id: string) => void })
         spellCheck={false}
         autoComplete="off"
       />
+
+      <div className="sr-only" role="status" aria-live="polite">{status}</div>
 
       {query && (
         <button
@@ -118,7 +129,7 @@ export default function AreaSearch({ onPick }: { onPick: (id: string) => void })
         </ul>
       )}
 
-      {open && query.trim().length >= 2 && results.length === 0 && (
+      {open && searched && results.length === 0 && (
         <div className={s.searchEmpty}>
           Nothing matches &ldquo;{query.trim()}&rdquo;
         </div>

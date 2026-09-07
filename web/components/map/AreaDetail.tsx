@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import RankInterval from '@/components/charts/RankInterval';
 import { n0, n1, DASH } from '@/lib/format';
 import s from './map.module.css';
@@ -24,7 +25,44 @@ const ROWS: [string, string, (v: number) => string][] = [
   ['Diabetes', 'diabetes_pct', (v) => n1(v) + '%'],
 ];
 
-export default function AreaDetail({ p }: { p: Props | null }) {
+/**
+ * Put the current URL on the clipboard. The URL already carries the selected
+ * area and layer (see lib/urlState.ts), so "copy link" is exactly that and
+ * needs no serialising of its own. Where the clipboard API is unavailable —
+ * plain http, an old browser — a prompt shows the URL selected, which is the
+ * one fallback that works everywhere and stays keyboard-reachable.
+ */
+function CopyLink() {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), 1600);
+    return () => clearTimeout(t);
+  }, [done]);
+
+  const copy = async () => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setDone(true);
+    } catch {
+      window.prompt('Copy this link', url);
+    }
+  };
+
+  return (
+    <button type="button" className={s.action} onClick={copy} aria-live="polite">
+      {done ? 'Copied' : 'Copy link'}
+    </button>
+  );
+}
+
+export default function AreaDetail({
+  p, onClear,
+}: {
+  p: Props | null;
+  onClear: () => void;
+}) {
   if (!p) {
     return (
       <>
@@ -51,13 +89,21 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   const label = typeof p.label === 'string' && p.label ? p.label : null;
   const head = (
     <>
-      <p className="eyebrow">Selected area</p>
+      <div className={s.detailHead}>
+        <p className="eyebrow">Selected area</p>
+        <div className={s.actions}>
+          <CopyLink />
+          <button type="button" className={s.action} onClick={onClear}>
+            Clear
+          </button>
+        </div>
+      </div>
       <p className={label ? s.placeName : s.place}>
         {label ?? String(p.geo_id ?? DASH)}
       </p>
       <p className={s.placeSub}>
         {label && <span className="num">{String(p.geo_id ?? DASH)}</span>}
-        {label && ' \u00b7 '}
+        {label && ' · '}
         {pop == null ? DASH : n0(pop)} residents
       </p>
     </>
