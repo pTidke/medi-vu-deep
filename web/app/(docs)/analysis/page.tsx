@@ -7,7 +7,14 @@ import Toc from '@/components/ui/Toc';
 import { Tiles, Stat } from '@/components/ui/Stat';
 import { n0, n1, share, compact, DASH } from '@/lib/format';
 
-export const metadata = { title: 'Analysis' };
+export const metadata = {
+  title: 'Analysis',
+  description:
+    'What the index found: the areas reliably in the worst decile, the rural '
+    + 'finding, the spatial clusters that survive testing, and how wide the '
+    + 'rank intervals are.',
+  alternates: { canonical: '/analysis/' },
+};
 
 const SECTIONS = [
   { id: 'shapes', label: 'Two shapes' },

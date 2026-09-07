@@ -1,4 +1,10 @@
-export const metadata = { title: 'About' };
+export const metadata = {
+  title: 'About',
+  description:
+    'Why Medi-Vu exists, what it changes about the usual composite index, what '
+    + 'it cannot see, and how to reproduce it.',
+  alternates: { canonical: '/about/' },
+};
 
 /* Four numbered claims, each with the thing it replaces. Written as data rather
    than as markup so the pairing stays parallel — the point is the contrast

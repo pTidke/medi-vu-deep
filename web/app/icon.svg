@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Medi-Vu">
+  <!-- The site's signature figure: a rank drawn as the span it could plausibly
+       occupy, with its median as a tick. Ink on the page ground, no hue. -->
+  <rect width="64" height="64" rx="14" fill="#F3F3F3"/>
+  <rect x="10" y="29" width="44" height="6" rx="3" fill="#D6D6D6"/>
+  <rect x="18" y="26" width="26" height="12" rx="6" fill="#8C8C8C"/>
+  <rect x="30" y="18" width="4" height="28" rx="2" fill="#181818"/>
+</svg>

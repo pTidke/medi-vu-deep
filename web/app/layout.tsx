@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo, Spline_Sans_Mono } from 'next/font/google';
 import Nav from '@/components/Nav';
 import Reveal from '@/components/ui/Reveal';
+import { SITE_URL } from '@/lib/data';
 import './globals.css';
 
 /* Self-hosted via next/font: no render-blocking request to Google, no layout
@@ -37,14 +38,28 @@ const mono = Spline_Sans_Mono({
   variable: '--font-mono', display: 'swap',
 });
 
+const DESCRIPTION =
+  'A composite healthcare access index across 1,389 California ZIP code areas, '
+  + 'combining supply, health burden and access barriers, shown with its uncertainty.';
+
 export const metadata: Metadata = {
+  // Absolute URLs for the social card and canonical link come from here. One
+  // env var away from a custom domain; see lib/data.ts.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Medi-Vu — where California runs short of care',
     template: '%s — Medi-Vu',
   },
-  description:
-    'A composite healthcare access index across 1,389 California ZIP code areas, '
-    + 'combining supply, health burden and access barriers, shown with its uncertainty.',
+  description: DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    siteName: 'Medi-Vu',
+    locale: 'en_US',
+    title: 'Medi-Vu — where California runs short of care',
+    description: DESCRIPTION,
+  },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

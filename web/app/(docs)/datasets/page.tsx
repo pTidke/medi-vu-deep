@@ -2,7 +2,13 @@ import { SUMMARY } from '@/lib/data';
 import { Tiles, Stat } from '@/components/ui/Stat';
 import { n0, n1, compact } from '@/lib/format';
 
-export const metadata = { title: 'Data' };
+export const metadata = {
+  title: 'Data',
+  description:
+    'Download the full table of 1,389 California ZIP code areas as CSV, with a '
+    + 'data dictionary, the licence, and every source with its vintage and grain.',
+  alternates: { canonical: '/datasets/' },
+};
 
 const SOURCES = [
   {

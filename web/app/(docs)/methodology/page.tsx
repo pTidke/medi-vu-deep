@@ -5,7 +5,14 @@ import Bars from '@/components/charts/Bars';
 import Toc from '@/components/ui/Toc';
 import { n0, n1, n2, rho, share, DASH } from '@/lib/format';
 
-export const metadata = { title: 'Methodology' };
+export const metadata = {
+  title: 'Methodology',
+  description:
+    'How the index is built: the indicators, the geometric-mean composite, '
+    + 'the three weighting schemes, the seven propagated sources of uncertainty, '
+    + 'the cluster test, and validation against held-out data.',
+  alternates: { canonical: '/methodology/' },
+};
 
 const SECTIONS = [
   { id: 'measures', label: 'What it measures' },
