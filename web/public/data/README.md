@@ -5,3 +5,20 @@ number typed into a component is a number that will be wrong after the next
 pipeline run. Rerun the exporter and the site is true again.
 
 Also expected in ../: medivu.pmtiles (built by run_tiles.py + tippecanoe).
+
+## Files
+
+- `summary.json` — statewide headline figures and the `generated` build date.
+- `rankings.json` — most / least underserved shortlists and widest intervals.
+- `places.json` — `[geo_id, label]` pairs for search, sorted worst-served first.
+- `uncertainty.json`, `validation.json`, `weights.json`, `hotspots.json` —
+  everything the Methodology and Analysis pages quote.
+- `medivu_zcta.csv` — the full table: one row per ZIP code area, every
+  indicator, the rank interval, the worst-decile probability and the cluster
+  classification. The data dictionary is on the site's Data page.
+
+## Licence
+
+CC BY 4.0. See `../../../DATA_LICENSE` for the attribution string and the
+upstream terms that carry through (including OpenStreetMap's ODbL for anything
+derived from drive times).

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, drivetime-contracts-ui]
+  pull_request:
+
+jobs:
+  python:
+    name: Pipeline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -e ".[dev]"
+      # No source data is needed: the suite runs on fixtures and synthetic
+      # frames, which is why it can run here at all.
+      - name: Test
+        run: pytest -q
+
+  web:
+    name: Site build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type-check
+        run: npx tsc --noEmit
+      - name: Build static export
+        run: npm run build
+      # The export must contain the pages Vercel serves and the artefacts a
+      # public site is judged on. A missing 404 page or sitemap is a silent
+      # regression otherwise.
+      - name: Check export
+        run: |
+          for f in index.html 404.html robots.txt sitemap.xml data/medivu_zcta.csv medivu.pmtiles; do
+            test -f "out/$f" || { echo "missing out/$f"; exit 1; }
+          done

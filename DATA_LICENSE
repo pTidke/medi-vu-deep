@@ -1,0 +1,38 @@
+# Data licence
+
+The derived data published by Medi-Vu — everything under `web/public/data/`
+and the tile archive `web/public/medivu.pmtiles` — is released under the
+**Creative Commons Attribution 4.0 International licence (CC BY 4.0)**.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You may copy, redistribute, adapt and build on it for any purpose, including
+commercially, provided you give appropriate credit and indicate whether changes
+were made.
+
+## Attribution
+
+Please cite as:
+
+> Medi-Vu, California healthcare access index (data build as dated in
+> `summary.json`). https://github.com/pTidke/medi-vu-deep — CC BY 4.0.
+
+## Upstream sources
+
+The index is derived from public data whose own terms carry through:
+
+- **US Census Bureau** (ACS 2020–24, TIGER/Line 2025, Centers of Population
+  2020) — public domain.
+- **CDC** (PLACES 2025; CDC/ATSDR Social Vulnerability Index 2022) — public
+  domain.
+- **CDPH** death profiles by ZIP code (2019–24) — public, California open data.
+- **HCAI** primary care clinic utilisation (2024) — public, California open data.
+- **NPPES** provider registry (CMS) — public domain.
+- **HRSA** health centre and shortage designation data — public.
+- **HUD** ZIP-to-tract crosswalk — public.
+- **OpenStreetMap** — the road network behind every drive-time figure. ©
+  OpenStreetMap contributors, Open Database Licence (ODbL). Attribution is
+  required when reusing anything derived from the drive-time matrices, which
+  includes the accessibility scores, the composite and the rank intervals.
+
+The code that produces the data is under the MIT licence; see `LICENSE`.
