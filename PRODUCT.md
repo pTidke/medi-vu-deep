@@ -2,29 +2,34 @@
 
 ## Register
 
-brand
+product
 
-The site is a career-portfolio piece: the design *is* part of what is being
-evaluated. The map is the star exhibit and is held to product-register
-discipline (fast to read, no decoration between the reader and the data), but
-the four document pages carry the argument and are designed to be read, not
-merely used.
+A public research tool. The map is held to product-register discipline —
+fast to read, no decoration between the reader and the data, every state
+linkable — and the four document pages carry the argument and are designed to
+be read, not merely used. It began as a portfolio piece and the standard that
+set still applies: the design is part of the evidence that the work is
+careful.
 
 ## Users
 
-**Primary: hiring managers and technical reviewers.** Data-science, analytics
-and engineering leads, opening the site cold from a CV or a link, on a laptop,
-giving it two to five minutes before deciding whether the author is careful.
-Their job is to answer one question fast: *does this person actually know what
-they are doing, or does it just look like it?*
+**Primary: public-health researchers, policy staff and journalists.** Domain
+experts who arrive with a place in mind, or looking for one. They need to
+find an area by town, county or ZIP, read the evidence behind its score, judge
+how much to trust it, and take the numbers away — as a link they can send, or
+as the full table. They are sceptical of composite indices, with good reason,
+and will look for the weights, the validation and whether the limitations are
+honest or performative.
 
-They arrive sceptical of composite indices — with good reason, since most are
-weights-by-vibes with a colourful map on top. They will look for the weights,
-the validation, and whether the limitations section is honest or performative.
+**Secondary: technical reviewers.** Data-science and engineering leads
+evaluating the method and the code, opening the site cold from a link. They
+want to see one definition per quantity, tests on the maths, and a
+limitations section that cuts against the project's own headline.
 
-**Secondary: public-health researchers and policy staff.** Domain experts
-looking for California areas worth investigating more closely. They need to
-find a specific place and read the evidence behind its score.
+**Not a target: residents looking up their own ZIP for personal decisions.**
+The site does not refuse them, and the how-to note and place names help, but
+nothing is simplified for them; the verdict copy stays in the register of a
+measuring instrument.
 
 ## Product Purpose
 
@@ -33,11 +38,15 @@ publishes every score with the uncertainty around it. Most maps like this show
 a confident ranking; this one shows how much of that confidence the evidence
 actually supports.
 
-Success is a reviewer coming away with two things: the rural-access finding,
-and the memory that the site refused to overclaim. The default map layer is
-*probability of being in the worst decile*, not the rank — the single most
-important design decision in the project, and the one every other decision
-has to stay consistent with.
+Success is a reader coming away with three things: a specific area worth a
+closer look, the rural-access finding, and the memory that the site refused to
+overclaim. The default map layer is *probability of being in the worst
+decile*, not the rank — the single most important design decision in the
+project, and the one every other decision has to stay consistent with.
+
+Because it is public, three more things are non-negotiable: every figure is
+downloadable under a stated licence, every source is credited with its
+vintage, and the site collects nothing about the people who read it.
 
 ## Brand Personality
 
@@ -62,8 +71,9 @@ honest units and unambiguous colour — not from darkness or neon.
   three, icon-heading-paragraph triplets, purple-to-blue everything. Any move
   that would look at home on a Series-A homepage is wrong here.
 - **Dark-mode developer tool.** Near-black surfaces, neon accents, terminal
-  chrome. This project shipped exactly that once (`web/legacy/index.html`) and
-  moved off it deliberately; do not drift back. "Technical" is not "dark".
+  chrome. This project shipped exactly that once (the pre-Next.js prototype,
+  since removed) and moved off it deliberately; do not drift back.
+  "Technical" is not "dark".
 - Also avoid, by extension: civic-portal Bootstrap blue, and data-viz
   showmanship (scroll-jacking, animated counters, chart junk).
 

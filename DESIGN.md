@@ -197,15 +197,33 @@ step separation, the two-greys rule and the "no sub-AA grey exists" rule are all
 verified by parsing the shipped `globals.css` rather than by eye. Change a token
 and re-run that check before shipping it.
 
+## Public-product surface
+
+Added for the public release, all built from the tokens above:
+
+- **URL state** (`lib/urlState.ts`): `?area=` and `?layer=`, read once on
+  mount, rewritten with `replaceState`. Defaults are omitted so the plain URL
+  stays plain. Copy link is exactly `location.href`.
+- **Deselect**: click on empty map, Escape (unless the search combobox has
+  focus), or the Clear action. The actions are text buttons in the eyebrow
+  row — `--t-1` mono, uppercase — so they read as part of the label, not a
+  toolbar.
+- **How-to note**: a native `<details>` under the masthead, open on first
+  visit, collapsed afterwards via `localStorage`. Native so keyboard, screen
+  reader and no-script behaviour cost nothing.
+- **`SiteFooter`**: document pages only, via the `app/(docs)` route group. The
+  map page carries the same provenance in its rail. `--t-1`, `--ink-3`,
+  links in `--ink-2` with a rule-coloured underline: findable, not competing.
+- **Social card** (`app/opengraph-image.tsx`) and favicon (`app/icon.svg`)
+  are both the signature figure — a rank drawn as the span it could occupy —
+  in ink on the page ground. No hue, same as everything that is not data.
+
 ## Open
 
-Not addressed in the pass that produced this file, and known:
+Known and not yet addressed:
 
-- No URL state — an area or layer cannot be linked or shared, and a refresh
-  drops back to the statewide default.
-- The map is mouse-only; there is no keyboard path to select an area.
-- No way to deselect an area (the click handler binds to the `fill` layer only).
+- The keyboard path to select an area is the search combobox and the
+  shortlist; the map canvas itself is not keyboard-navigable feature by
+  feature.
 - Four page-head eyebrows still restate the nav label directly above them.
-- The Data page is nine structurally identical cards; About is four.
-- `methodology/page.tsx` hardcodes a "straight-line distance" limitation that
-  the pipeline no longer has — the site's own Principle 2 violated in prose.
+- The Data page's source cards are structurally identical; About's are too.
