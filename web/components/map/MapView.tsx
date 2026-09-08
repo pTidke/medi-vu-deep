@@ -72,6 +72,12 @@ export default function MapView() {
     setLayer(initial.layer);
     if (initial.area) goTo(initial.area);
     hydrated.current = true;
+    // One normalising write for what the map actually adopted. Adopting the
+    // default layer is not a state change, so a URL naming an unknown layer
+    // would otherwise never reach the writer and the junk parameter would sit
+    // there being shared. The requested area is kept: the map has not resolved
+    // it yet, and rewriting someone's link before trying is the worse failure.
+    writeMapState({ area: initial.area, layer: initial.layer });
 
     try {
       if (window.localStorage.getItem(HOWTO_SEEN)) setHowto(false);

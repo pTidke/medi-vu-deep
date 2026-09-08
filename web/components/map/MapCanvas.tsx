@@ -371,12 +371,19 @@ export default function MapCanvas({
     m.setFilter('sel-halo', f);
   }, [selectedId]);
 
-  // Move the camera to an area picked from the rail.
+  // Move the camera to an area picked from the rail, or named in the URL.
   useEffect(() => {
     const m = map.current;
-    if (!m || !flyTo || !m.getLayer('fill')) return;
+    if (!m || !flyTo) return;
 
     const go = () => {
+      // The style's layers arrive with the load event. Bailing out of the
+      // whole effect here would drop the request permanently, which is what a
+      // deep-linked ?area= hits: it is asked for before the map has a style,
+      // and flyTo never changes again to trigger a second attempt. So this is
+      // a "not yet", handled by the retry below, not a "no".
+      if (!m.getLayer('fill')) return false;
+
       // The cache first, because it survives the camera having moved away.
       // A live query only helps for an area that happens to be on screen.
       let box = boxes.current.get(flyTo.id);
