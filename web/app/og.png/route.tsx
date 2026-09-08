@@ -1,15 +1,20 @@
 import { ImageResponse } from 'next/og';
 import { SUMMARY } from '@/lib/data';
 
-/* The social card. Generated at build time, so it is a static PNG in the
-   export like everything else. Same argument as the site: the wordmark, the
-   one-line claim, and the signature figure — a rank drawn as the span it could
-   plausibly occupy. Satori supports a subset of CSS, hence the inline flex. */
+/* The social card, at /og.png.
+   Generated at build time, so it is a static PNG in the export like everything
+   else. A route handler rather than the opengraph-image file convention: that
+   convention writes an extensionless file, which a static host may serve with
+   no image content type, and the crawlers that build link previews check the
+   type. The layout's metadata points at this path explicitly.
+
+   Same argument as the site: the wordmark, the one-line claim, and the
+   signature figure — a rank drawn as the span it could plausibly occupy.
+   Satori supports a subset of CSS, hence the inline flex. */
 
 export const dynamic = 'force-static';
-export const alt = 'Medi-Vu — where California runs short of care, and how sure we can be';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+
+export const SIZE = { width: 1200, height: 630 };
 
 const INK = '#181818';
 const INK_2 = '#4A4A4A';
@@ -18,7 +23,7 @@ const GROUND = '#F3F3F3';
 const RULE = '#D6D6D6';
 const SPAN = '#8C8C8C';
 
-export default function Image() {
+export function GET() {
   const areas = (SUMMARY.n_zcta ?? 1389).toLocaleString('en-US');
   const built = SUMMARY.generated ? `Data build ${SUMMARY.generated}` : '';
 
@@ -59,6 +64,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size },
+    { ...SIZE },
   );
 }

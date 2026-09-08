@@ -38,6 +38,9 @@ const mono = Spline_Sans_Mono({
   variable: '--font-mono', display: 'swap',
 });
 
+const OG_ALT =
+  'Medi-Vu — where California runs short of care, and how sure we can be';
+
 const DESCRIPTION =
   'A composite healthcare access index across 1,389 California ZIP code areas, '
   + 'combining supply, health burden and access barriers, shown with its uncertainty.';
@@ -57,8 +60,13 @@ export const metadata: Metadata = {
     locale: 'en_US',
     title: 'Medi-Vu — where California runs short of care',
     description: DESCRIPTION,
+    // Named explicitly rather than through the opengraph-image file
+    // convention: that writes an extensionless file, and a static host can
+    // serve it with no image content type, which the crawlers that build
+    // link previews check. See app/og.png/route.tsx.
+    images: [{ url: '/og.png', width: 1200, height: 630, alt: OG_ALT }],
   },
-  twitter: { card: 'summary_large_image' },
+  twitter: { card: 'summary_large_image', images: ['/og.png'] },
   robots: { index: true, follow: true },
 };
 

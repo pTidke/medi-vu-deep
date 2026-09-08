@@ -46,6 +46,6 @@ jobs:
       # regression otherwise.
       - name: Check export
         run: |
-          for f in index.html 404.html robots.txt sitemap.xml data/medivu_zcta.csv medivu.pmtiles; do
+          for f in index.html 404.html robots.txt sitemap.xml og.png icon.svg data/medivu_zcta.csv medivu.pmtiles; do
             test -f "out/$f" || { echo "missing out/$f"; exit 1; }
           done
