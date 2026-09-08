@@ -37,10 +37,13 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Install
         run: npm ci
-      - name: Type-check
-        run: npx tsc --noEmit
       - name: Build static export
         run: npm run build
+      # After the build, not before: Next generates the route types during it,
+      # and type-checking against a stale or missing set of them checks less
+      # than it appears to.
+      - name: Type-check
+        run: npx tsc --noEmit
       # The export must contain the pages Vercel serves and the artefacts a
       # public site is judged on. A missing 404 page or sitemap is a silent
       # regression otherwise.
