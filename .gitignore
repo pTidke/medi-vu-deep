@@ -27,6 +27,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
+# Design-tooling cache (impeccable). Critiques are working notes, not source.
+.impeccable/
+
 # Pipeline output. LEADING SLASH MATTERS: an unanchored `data/` also matches
 # web/public/data/, which holds the JSON every page reads, and the Vercel build
 # fails on the missing imports rather than degrading visibly.

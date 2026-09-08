@@ -8,6 +8,14 @@ dependencies = [
     "dbt-duckdb>=1.9",
     "pandas>=2.2",
     "numpy>=1.26",
+    # scipy: sparse accessibility matrices, and the rank and correlation
+    # statistics the composite and the validators are built on.
+    # scikit-learn: BallTree for every spatial nearest-neighbour lookup, and
+    # PCA for one of the three weighting schemes. Its imports are function-local,
+    # so a missing install surfaces as a runtime failure deep in a pipeline run
+    # rather than at import — which is how both of these stayed undeclared.
+    "scipy>=1.11",
+    "scikit-learn>=1.3",
     "geopandas>=1.0",
     "shapely>=2.0",
     "pandera>=0.20",

@@ -58,7 +58,10 @@ function hatch(): ImageData {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const x = c.getContext('2d')!;
-  x.strokeStyle = 'rgba(21,25,27,.32)';
+  // Neutral ink at low alpha, matching --ink. Mirrors the swatch in
+  // map.module.css (.swatchHatch); the two are drawn by different engines and
+  // have to be kept in step by hand.
+  x.strokeStyle = 'rgba(24,24,24,.32)';
   x.lineWidth = 1.3;
   x.beginPath();
   x.moveTo(-size, size); x.lineTo(size, -size);
@@ -163,7 +166,11 @@ export default function MapCanvas({
       center: CENTER, zoom: ZOOM, minZoom: 3, maxZoom: 12,
       attributionControl: {
         compact: true,
-        customAttribution: 'Medi-Vu · CDPH, CDC, Census, HRSA, NPPES',
+        // OSM is credited because every drive-time figure in the tiles is
+        // derived from its road network, and the ODbL asks for exactly this.
+        customAttribution:
+          'Medi-Vu · CDPH, CDC, Census, HRSA, NPPES · '
+          + '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>',
       },
     });
     map.current = m;
@@ -190,12 +197,13 @@ export default function MapCanvas({
         paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0.5 },
       });
 
-      // Boundaries are drawn in the page colour, so the gap between areas is
-      // the same white that separates every other pair of marks on the site.
+      // Boundaries are drawn in the map plane's own colour, so the gap between
+      // two areas is the same white that separates every other pair of marks on
+      // the site — a surface gap, never a stroke.
       m.addLayer({
         id: 'edge', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,
         paint: {
-          'line-color': '#FFFFFF',
+          'line-color': BASE,
           'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.25, 12, 1.2],
           'line-opacity': 0.7,
         },
@@ -214,7 +222,7 @@ export default function MapCanvas({
       m.addLayer({
         id: 'sel-halo', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,
         filter: ['==', ['get', 'geo_id'], ''],
-        paint: { 'line-color': '#FFFFFF', 'line-width': 4, 'line-opacity': 0.9 },
+        paint: { 'line-color': BASE, 'line-width': 4, 'line-opacity': 0.9 },
       });
       m.addLayer({
         id: 'sel', type: 'line', source: 'zcta', 'source-layer': SOURCE_LAYER,
@@ -249,9 +257,12 @@ export default function MapCanvas({
         setTip(null);
       });
 
-      m.on('click', 'fill', (e) => {
-        const p = e.features?.[0]?.properties as Props | undefined;
-        if (p) onSelect(p);
+      // Bound to the map, not the fill layer, so a click on empty map is a
+      // deselect rather than a no-op. Clicking away is the most common way
+      // people try to close a panel, and for a long time it did nothing here.
+      m.on('click', (e) => {
+        const hit = m.queryRenderedFeatures(e.point, { layers: ['fill'] })[0];
+        onSelect((hit?.properties as Props | undefined) ?? null);
       });
     });
 
@@ -360,12 +371,19 @@ export default function MapCanvas({
     m.setFilter('sel-halo', f);
   }, [selectedId]);
 
-  // Move the camera to an area picked from the rail.
+  // Move the camera to an area picked from the rail, or named in the URL.
   useEffect(() => {
     const m = map.current;
-    if (!m || !flyTo || !m.getLayer('fill')) return;
+    if (!m || !flyTo) return;
 
     const go = () => {
+      // The style's layers arrive with the load event. Bailing out of the
+      // whole effect here would drop the request permanently, which is what a
+      // deep-linked ?area= hits: it is asked for before the map has a style,
+      // and flyTo never changes again to trigger a second attempt. So this is
+      // a "not yet", handled by the retry below, not a "no".
+      if (!m.getLayer('fill')) return false;
+
       // The cache first, because it survives the camera having moved away.
       // A live query only helps for an area that happens to be on screen.
       let box = boxes.current.get(flyTo.id);

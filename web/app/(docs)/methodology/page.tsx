@@ -5,7 +5,14 @@ import Bars from '@/components/charts/Bars';
 import Toc from '@/components/ui/Toc';
 import { n0, n1, n2, rho, share, DASH } from '@/lib/format';
 
-export const metadata = { title: 'Methodology' };
+export const metadata = {
+  title: 'Methodology',
+  description:
+    'How the index is built: the indicators, the geometric-mean composite, '
+    + 'the three weighting schemes, the seven propagated sources of uncertainty, '
+    + 'the cluster test, and validation against held-out data.',
+  alternates: { canonical: '/methodology/' },
+};
 
 const SECTIONS = [
   { id: 'measures', label: 'What it measures' },
@@ -151,25 +158,17 @@ export default function Methodology() {
               resamples the inputs.
             </p>
 
-            <div className="grid" data-reveal style={{ margin: '24px 0 28px' }}>
+            <div className="grid" data-reveal>
               <div className="card">
                 <div className="card-head"><h3>Propagated</h3></div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>
-                  {(UNCERTAINTY.propagated ?? []).map((x) => (
-                    <li key={x} style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-2)', marginBottom: 8 }}>
-                      {x}
-                    </li>
-                  ))}
+                <ul className="card-list">
+                  {(UNCERTAINTY.propagated ?? []).map((x) => <li key={x}>{x}</li>)}
                 </ul>
               </div>
               <div className="card">
                 <div className="card-head"><h3>Not propagated</h3></div>
-                <ul style={{ margin: 0, paddingLeft: 18 }}>
-                  {(UNCERTAINTY.not_propagated ?? []).map((x) => (
-                    <li key={x} style={{ fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-2)', marginBottom: 8 }}>
-                      {x}
-                    </li>
-                  ))}
+                <ul className="card-list">
+                  {(UNCERTAINTY.not_propagated ?? []).map((x) => <li key={x}>{x}</li>)}
                 </ul>
               </div>
             </div>
@@ -418,10 +417,13 @@ export default function Methodology() {
             <h2 id="limits" data-reveal>Known limitations</h2>
             <ul data-reveal>
               <li>
-                Accessibility uses straight-line distance, not drive time. Thirty
-                minutes of travel is roughly 12km in city traffic and 45km on a
-                rural highway, so no single distance catchment is correct statewide,
-                and the error runs in opposite directions for urban and rural areas.
+                Travel is free-flow driving time, not lived travel time. Routing
+                over the road network removed the largest systematic error in the
+                index, but OSRM routes at speed limits: it knows no rush hour, no
+                mountain weather and no bus timetable. For the roughly 5% of
+                households with no vehicle it is the wrong measure entirely, which
+                is why no-vehicle share is carried as a separate barrier indicator
+                rather than folded into supply.
               </li>
               <li>
                 Provider counts come from a registry of enumerated providers, not of

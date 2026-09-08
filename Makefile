@@ -205,9 +205,13 @@ web/public/medivu.pmtiles: $(GOLD)/zcta_composite_uncertainty_full.parquet \
 		--drop-densest-as-needed $(TILES)/zcta.geojson
 	cp $(TILES)/medivu.pmtiles web/public/medivu.pmtiles
 
+# One run writes every JSON the pages read AND the public CSV
+# (web/public/data/medivu_zcta.csv). summary.json stands in for the set as
+# the make target; listing both would run the exporter twice on make 3.81.
 web: web/public/data/summary.json
 web/public/data/summary.json: $(GOLD)/zcta_composite_uncertainty_full.parquet \
                               $(GOLD)/zcta_hotspots.parquet \
+                              $(GOLD)/zcta_names.parquet \
                               pipelines/run_export_web.py
 	$(PY) pipelines/run_export_web.py
 

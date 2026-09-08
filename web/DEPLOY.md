@@ -33,14 +33,20 @@ only setting that matters is the root directory.
    sets `output: 'export'`, so Next writes a static site to `web/out/` and
    Vercel serves it. If the deploy succeeds but every route 404s, set **Output
    Directory** to `out` explicitly and redeploy.
-5. **Environment Variables:** none. In particular do **not** set
+5. **Environment Variables:** none required. In particular do **not** set
    `NEXT_PUBLIC_BASE_PATH` — that exists for GitHub Pages, where the site lives
    under a repository path. On Vercel the site is at the domain root, and a
    base path there breaks every asset URL including the map.
-6. **Deploy.**
 
-Then put the URL in the README, replacing the `Live map: not deployed yet.`
-line.
+   The one optional variable is `NEXT_PUBLIC_SITE_URL`. It is the canonical
+   origin printed into the sitemap, the canonical links, the social-card URL
+   and the citation string, and it defaults to `https://medi-vu-deep.vercel.app`
+   (see `lib/data.ts`). When the site moves to a custom domain, set it to that
+   origin, with no trailing slash, and redeploy. Nothing else changes.
+6. **Production branch: `main`.** Vercel deploys the production branch on
+   every push; feature branches get preview URLs. Work is merged to `main`,
+   never deployed from a branch.
+7. **Deploy.**
 
 ## Checking it actually worked
 
@@ -55,17 +61,24 @@ specifically:
   tiles by byte offset, using HTTP range requests. A host that ignores `Range`
   answers every one of those with the entire 9.9 MB file. Vercel supports
   ranges, so this should just work — but it is the first thing to check on any
-  other host, and it is why `web/legacy/serve.py` exists for local testing
-  (Python's built-in `http.server` does **not** support ranges).
+  other host. For local testing of the export use `npx serve out` (Python's
+  built-in `http.server` does **not** support ranges and shows a blank map).
 - **Search returns results.** Type `kern` into the box on the map. If the box
   is there but nothing matches, `public/data/places.json` did not ship.
+- **A link restores its state.** Open `/?area=96058&layer=rank_equal`: the map
+  should frame the area near Dorris with the composite-rank layer active.
+- **The public surface is there.** `/robots.txt`, `/sitemap.xml`,
+  `/opengraph-image` (a 1200×630 PNG) and `/data/medivu_zcta.csv` (served as
+  `text/csv`, 1,389 data rows) all return 200. A missing one means the export
+  was built from the wrong directory.
+- **A bad path gets the 404 page**, not Vercel's default.
 
 ## Redeploying after a pipeline run
 
 Rerunning the pipeline changes files that are committed to the repository:
 
 ```bash
-make all                     # regenerates the JSON and the tiles
+make all                     # regenerates the JSON, the CSV and the tiles
 git add web/public
 git commit -m "chore: refresh site data"
 git push
@@ -73,7 +86,13 @@ git push
 
 Vercel rebuilds on push. The site's prose reads its numbers from those JSON
 files, so the pages update themselves — that is the point of exporting every
-figure rather than typing any of them into a component.
+figure rather than typing any of them into a component. The "Data build" date
+in the footer and sitemap is the gold layer's modification date, not the
+export date, so it moves only when the pipeline actually reran.
+
+Add a dated entry to `CHANGELOG.md` at the repository root for every data
+refresh: the public CSV is cited by build date, and the changelog is where a
+reader finds out what changed between two of them.
 
 ## A note on the tile archive
 

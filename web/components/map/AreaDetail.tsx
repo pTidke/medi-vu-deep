@@ -1,7 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import RankInterval from '@/components/charts/RankInterval';
 import { n0, n1, DASH } from '@/lib/format';
+import { CSV_PATH } from '@/lib/data';
 import s from './map.module.css';
 
 /** Feature properties arrive from vector tiles as loosely typed values. */
@@ -24,7 +26,44 @@ const ROWS: [string, string, (v: number) => string][] = [
   ['Diabetes', 'diabetes_pct', (v) => n1(v) + '%'],
 ];
 
-export default function AreaDetail({ p }: { p: Props | null }) {
+/**
+ * Put the current URL on the clipboard. The URL already carries the selected
+ * area and layer (see lib/urlState.ts), so "copy link" is exactly that and
+ * needs no serialising of its own. Where the clipboard API is unavailable —
+ * plain http, an old browser — a prompt shows the URL selected, which is the
+ * one fallback that works everywhere and stays keyboard-reachable.
+ */
+function CopyLink() {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), 1600);
+    return () => clearTimeout(t);
+  }, [done]);
+
+  const copy = async () => {
+    const url = window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      setDone(true);
+    } catch {
+      window.prompt('Copy this link', url);
+    }
+  };
+
+  return (
+    <button type="button" className={s.action} onClick={copy} aria-live="polite">
+      {done ? 'Copied' : 'Copy link'}
+    </button>
+  );
+}
+
+export default function AreaDetail({
+  p, onClear,
+}: {
+  p: Props | null;
+  onClear: () => void;
+}) {
   if (!p) {
     return (
       <>
@@ -51,13 +90,21 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   const label = typeof p.label === 'string' && p.label ? p.label : null;
   const head = (
     <>
-      <p className="eyebrow">Selected area</p>
+      <div className={s.detailHead}>
+        <p className="eyebrow">Selected area</p>
+        <div className={s.actions}>
+          <CopyLink />
+          <button type="button" className={s.action} onClick={onClear}>
+            Clear
+          </button>
+        </div>
+      </div>
       <p className={label ? s.placeName : s.place}>
         {label ?? String(p.geo_id ?? DASH)}
       </p>
       <p className={s.placeSub}>
         {label && <span className="num">{String(p.geo_id ?? DASH)}</span>}
-        {label && ' \u00b7 '}
+        {label && ' · '}
         {pop == null ? DASH : n0(pop)} residents
       </p>
     </>
@@ -67,7 +114,7 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   // say which fact it is.
   if (prob == null || med == null || p05 == null || p95 == null) {
     return (
-      <div className={s.detail} key={String(p.geo_id)}>
+      <div className={s.enter} key={String(p.geo_id)}>
         {head}
         <p className={s.verdict}>
           No composite score. Either too few residents or too few recorded
@@ -88,9 +135,9 @@ export default function AreaDetail({ p }: { p: Props | null }) {
   return (
     // Keyed on the area, so picking a new one replays the entrance rather than
     // silently swapping numbers under the reader's eyes.
-    <div className={s.detail} key={String(p.geo_id)}>
+    <div className={s.enter} key={String(p.geo_id)}>
       {head}
-      <div style={{ margin: '18px 0 4px' }}>
+      <div className={s.bandWrap}>
         <RankInterval median={med} p05={p05} p95={p95} />
       </div>
       <p className={s.verdict}>
@@ -99,7 +146,7 @@ export default function AreaDetail({ p }: { p: Props | null }) {
         {width != null && <> — a span of {n0(width)} places</>}. {verdict}
       </p>
       {String(p.low_reliability) === 'true' && (
-        <p style={{ margin: '14px 0 0' }}>
+        <p className={s.flagRow}>
           <span className="flag">Small population — treat with care</span>
         </p>
       )}
@@ -117,6 +164,9 @@ export default function AreaDetail({ p }: { p: Props | null }) {
           })}
         </tbody>
       </table>
+      <p className={s.csvLink}>
+        <a href={CSV_PATH}>Every area, every column, as CSV</a>
+      </p>
     </div>
   );
 }

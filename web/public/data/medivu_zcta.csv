@@ -1,0 +1,1390 @@
+geo_id,label,county,population,low_reliability,rank_median,rank_p05,rank_p95,rank_width,prob_worst_decile,rank_equal,asmr_per_100k,access_primary_care,access_safety_net,uninsured_pct,no_vehicle_pct,copd_pct,diabetes_pct,chd_pct,cluster
+92266,Imperial County,Imperial,835,True,1,1,2,1,1.0,1,23055.2,,,14.8,9.3,20.7,25.9,17.7,hot
+92365,San Bernardino County,San Bernardino,2854,False,2,1,8,7,1.0,8,2145.5,,,8.2,8.1,11.9,18.0,11.0,hot
+92242,"Big River, San Bernardino County",San Bernardino,1359,False,5,2,13,11,1.0,2,2928.3,0.6,0.15,10.8,2.2,12.4,17.6,12.4,hot
+96058,"near Dorris, Siskiyou County",Siskiyou,1770,False,5,2,17,15,1.0,3,2254.9,3.1,517.37,19.2,12.0,11.6,17.6,10.8,hot
+92363,"Needles, San Bernardino County",San Bernardino,5531,False,6,3,16,13,1.0,4,1518.3,51.9,0.0,11.3,9.2,12.2,17.3,10.6,hot
+92285,San Bernardino County,San Bernardino,2635,False,10,3,23,20,1.0,16,1650.5,44.6,2.26,17.4,4.7,11.0,15.5,10.2,hot
+93285,"near Alta Sierra, Kern County",Kern,3132,False,10,3,27,24,1.0,5,1717.5,106.9,0.1,11.1,5.4,13.3,18.5,12.8,hot
+92283,"near Winterhaven, Imperial County",Imperial,1701,False,11,3,36,33,1.0,6,6556.3,192.0,13.38,13.6,14.0,11.5,19.4,10.4,none
+93240,"Lake Isabella, Kern County",Kern,4038,False,11,4,28,24,1.0,7,3466.1,76.8,2.09,2.2,11.8,16.6,20.8,13.3,hot
+93283,"near Weldon, Kern County",Kern,5792,False,13,5,28,23,1.0,9,2331.7,38.9,0.37,3.2,6.6,12.9,17.9,11.9,hot
+95925,"near Challenge-Brownsville, Yuba County",Yuba,2343,False,15,6,34,28,1.0,11,6236.2,17.1,12.2,6.5,5.4,13.1,16.3,10.7,hot
+91905,"Boulevard, San Diego County",San Diego,3095,False,16,5,43,38,1.0,12,1346.7,21.0,5.5,17.7,5.2,10.1,15.8,9.5,none
+92239,Riverside County,Riverside,1804,False,16,6,34,28,1.0,15,1946.9,31.5,4.9,3.4,4.2,13.8,20.1,12.7,hot
+96050,Siskiyou County,Siskiyou,2276,False,16,7,35,28,1.0,14,2708.3,7.6,0.0,4.6,4.9,10.0,14.7,9.4,hot
+92369,"San Bernardino, San Bernardino County",San Bernardino,2575,True,17,3,98,95,0.988,10,21.1,177.7,10.49,20.5,,18.9,27.6,14.3,none
+96009,Lassen County,Lassen,1289,False,17,6,40,34,1.0,110,2740.2,,,11.5,0.0,8.4,12.7,8.4,hot
+96010,Trinity County,Trinity,2708,False,17,6,36,30,1.0,13,1870.6,12.5,4.44,29.6,2.9,9.7,13.1,8.1,none
+95202,"Stockton, San Joaquin County",San Joaquin,7397,False,18,7,45,38,1.0,17,2132.0,190.6,27.45,11.3,29.3,11.1,20.0,9.5,none
+92356,"Lucerne Valley, San Bernardino County",San Bernardino,5991,False,20,9,38,29,1.0,21,1511.8,52.2,1.94,9.2,6.7,11.4,17.4,10.6,hot
+93516,"Boron, Kern County",Kern,2698,False,20,9,37,28,1.0,18,1534.6,24.6,1.81,8.2,9.6,10.7,16.5,9.2,hot
+90021,"Los Angeles, Los Angeles County",Los Angeles,3888,False,22,5,74,69,1.0,19,2682.7,337.9,45.87,14.5,30.7,10.1,19.8,8.6,hot
+92401,"San Bernardino, San Bernardino County",San Bernardino,2229,False,28,11,73,62,1.0,23,1384.7,228.9,14.21,8.8,37.2,9.7,18.5,8.6,hot
+93518,"near Bodfish, Kern County",Kern,2273,False,28,13,76,63,0.998,22,1856.0,44.0,0.72,1.0,11.9,10.3,16.3,10.2,hot
+96057,"near McCloud, Siskiyou County",Siskiyou,1096,False,28,8,83,75,0.994,20,4047.5,158.3,47.38,12.8,8.5,12.0,16.9,11.9,none
+90704,"Avalon, Los Angeles County",Los Angeles,3628,False,30,10,90,80,0.992,258,882.1,,,3.5,24.7,6.2,12.4,6.0,none
+92386,"Big Bear City, San Bernardino County",San Bernardino,1569,False,31,10,109,99,0.982,27,1125.2,44.1,0.17,18.7,0.0,8.4,13.3,8.4,hot
+93234,"near Huron, Fresno County",Fresno,7224,False,31,11,89,78,0.992,25,1443.8,75.0,27.54,19.9,15.2,6.9,16.8,7.0,none
+95454,Mendocino County,Mendocino,2891,False,32,11,92,81,0.988,26,3278.8,141.0,49.84,17.6,9.1,11.1,15.2,9.7,hot
+96051,"near Lakehead, Shasta County",Shasta,1302,False,33,14,92,78,0.994,28,1685.1,9.5,2.66,2.4,3.3,10.7,16.0,10.5,none
+93252,"Maricopa, Kern County",Kern,1172,False,38,19,78,59,0.996,24,2750.6,31.4,5.79,5.6,4.9,11.0,16.2,9.6,none
+95257,"Wilseyville, Calaveras County",Calaveras,4376,False,40,19,78,59,0.992,36,1950.9,35.5,3.53,4.3,3.2,11.5,15.3,10.2,hot
+96109,"near Patton Village, Lassen County",Lassen,3640,False,40,19,109,90,0.99,35,1795.1,38.9,14.79,5.9,5.0,12.6,15.7,10.3,none
+96104,"near Cedarville, Modoc County",Modoc,1096,False,41,20,91,71,0.996,29,3271.4,21.0,0.0,2.2,0.7,8.6,14.0,9.6,hot
+93603,"near Woodlake, Tulare County",Tulare,2297,False,42,15,104,89,0.974,40,1787.2,7.0,3.45,11.7,3.3,7.5,12.2,8.8,hot
+95589,"near Shelter Cove, Humboldt County",Humboldt,976,True,42,18,103,85,0.992,43,2543.6,18.4,19.17,4.5,0.0,11.7,15.4,10.1,hot
+92321,"Lake Arrowhead, San Bernardino County",San Bernardino,821,True,44,19,102,83,0.986,41,13648.2,42.1,2.0,4.9,5.8,7.6,13.0,8.3,hot
+92536,"near Lake Riverside, Riverside County",Riverside,2682,False,44,17,95,78,0.992,34,1759.1,24.0,1.47,11.3,0.0,8.6,14.5,9.1,none
+96134,Modoc County,Modoc,2818,False,44,17,99,82,0.982,32,2071.9,35.5,70.88,16.3,3.8,9.4,16.0,8.7,hot
+93453,San Luis Obispo County,San Luis Obispo,1036,False,45,12,150,138,0.93,33,2933.3,2.4,0.43,12.5,0.0,5.8,9.9,6.2,none
+96041,"near Post Mountain, Trinity County",Trinity,4452,False,46,17,115,98,0.978,30,2315.8,14.6,35.5,3.3,9.6,9.4,16.3,9.0,hot
+95957,Sutter County,Sutter,1070,False,47,23,105,82,0.988,31,5915.7,27.7,7.23,6.8,1.2,9.4,13.5,8.5,none
+92070,San Diego County,San Diego,2895,False,49,23,104,81,0.988,42,1847.6,5.5,0.19,7.2,2.6,7.0,12.7,7.6,none
+96052,"Lewiston, Trinity County",Trinity,3629,False,50,24,109,85,0.994,45,1395.6,93.7,5.01,6.4,7.0,11.4,15.8,10.7,none
+96129,"near Portola, Plumas County",Plumas,5439,False,52,23,111,88,0.984,47,1014.9,44.3,8.97,6.9,5.6,10.8,16.5,11.5,hot
+95548,"Klamath, Del Norte County",Del Norte,1024,False,54,21,138,117,0.954,37,3453.5,94.8,60.51,5.9,4.0,12.1,17.1,10.6,none
+95934,"Crescent Mills, Plumas County",Plumas,1904,False,56,22,126,104,0.964,49,2075.9,127.8,1.05,9.8,5.2,9.2,14.0,9.5,none
+93562,"Searles Valley, San Bernardino County",San Bernardino,2093,False,57,31,114,83,0.992,48,2871.3,92.2,4.31,5.7,8.0,9.6,13.9,8.7,none
+96124,"near Sattley, Sierra County",Sierra,2746,False,57,20,143,123,0.946,64,2006.7,112.1,56.25,13.7,6.5,10.6,14.9,9.8,none
+92539,"Anza, Riverside County",Riverside,6939,False,59,32,115,83,0.992,46,1194.2,14.8,0.54,5.3,2.9,8.6,15.1,8.5,hot
+91916,"Descanso, San Diego County",San Diego,3238,False,61,20,186,166,0.888,39,2144.7,38.9,7.07,15.3,7.9,7.1,11.3,7.1,none
+95428,"Covelo, Mendocino County",Mendocino,2347,False,62,25,150,125,0.934,58,1664.8,185.1,213.27,13.9,11.0,10.6,15.8,8.9,none
+93721,"Fresno, Fresno County",Fresno,6086,False,65,21,165,144,0.888,55,1941.8,329.0,67.88,11.6,40.7,9.0,15.3,7.7,none
+95685,"near Amador City, Amador County",Amador,2815,False,65,26,147,121,0.94,50,2036.6,43.1,0.08,7.2,2.8,7.8,12.2,8.4,hot
+93241,"Lamont, Kern County",Kern,15364,False,66,27,146,119,0.936,54,807.6,177.6,32.82,15.3,9.1,8.2,18.9,7.6,none
+93225,"near Frazier Park, Kern County",Kern,5050,False,67,33,139,106,0.95,53,1253.3,24.0,8.7,3.5,7.4,10.1,15.3,9.0,hot
+92368,"near Silver Lakes, San Bernardino County",San Bernardino,1583,False,68,35,130,95,0.966,80,1927.1,57.6,6.32,9.6,2.6,7.9,15.0,8.0,none
+92543,"Hemet, Riverside County",Riverside,32942,False,68,37,115,78,0.988,56,1085.5,124.9,10.57,8.8,10.2,9.5,16.9,9.0,none
+93501,"Mojave, Kern County",Kern,4492,False,68,32,125,93,0.982,62,1622.3,71.3,4.7,8.2,1.8,9.4,15.8,8.2,none
+90013,"Los Angeles, Los Angeles County",Los Angeles,14947,False,69,24,162,138,0.892,61,1167.2,345.5,46.74,7.4,45.9,8.8,17.7,7.8,hot
+93660,"near San Joaquin, Fresno County",Fresno,5802,False,69,30,143,113,0.936,38,3253.9,38.3,16.01,11.1,4.0,6.9,16.8,7.0,none
+92372,"Piñon Hills, San Bernardino County",San Bernardino,7065,False,70,40,125,85,0.974,68,1322.2,62.4,6.1,8.7,1.4,10.0,15.5,9.1,hot
+93222,"Pine Mountain Club, Kern County",Kern,2960,False,70,29,182,153,0.87,44,2449.6,9.4,4.04,3.2,1.0,8.3,14.3,8.9,hot
+93254,"near New Cuyama, Santa Barbara County",Santa Barbara,964,True,70,30,158,128,0.908,52,3777.1,27.8,1.48,4.0,3.6,6.8,13.9,7.4,none
+92314,"Big Bear City, San Bernardino County",San Bernardino,10283,False,71,31,139,108,0.95,60,1572.4,48.2,0.22,10.1,4.0,7.9,12.3,7.7,hot
+93266,"near Stratford, Kings County",Kings,4061,False,71,28,146,118,0.938,57,1965.4,77.5,24.66,14.9,2.3,8.3,16.3,7.8,none
+95542,"near Redway, Humboldt County",Humboldt,1719,False,72,25,193,168,0.848,74,2382.1,106.5,172.4,9.5,7.3,11.1,14.8,9.4,hot
+95466,"near Philo, Mendocino County",Mendocino,2670,False,75,26,190,164,0.85,63,1447.1,41.0,3.68,15.3,2.3,6.8,12.7,7.4,none
+92256,"Morongo Valley, San Bernardino County",San Bernardino,4038,False,76,35,147,112,0.924,78,1214.1,149.5,6.66,10.6,4.6,10.3,15.3,9.4,hot
+92004,"Borrego Springs, San Diego County",San Diego,3445,False,77,32,165,133,0.904,70,2045.9,55.2,0.29,7.0,2.9,7.6,13.5,9.1,hot
+93640,"Mendota, Fresno County",Fresno,14891,False,77,33,172,139,0.87,69,679.4,55.6,19.86,17.3,8.7,6.8,16.0,6.7,none
+95374,"near Stevinson, Merced County",Merced,1823,False,77,29,167,138,0.874,79,1605.4,109.0,23.72,9.6,8.7,10.0,15.4,8.2,none
+93201,"near Allensworth, Tulare County",Tulare,2141,False,80,35,157,122,0.922,51,3997.5,71.2,16.99,11.7,0.7,7.1,15.5,6.8,none
+93505,"California City, Kern County",Kern,16578,False,80,48,139,91,0.952,66,1095.6,39.0,1.81,7.6,6.2,8.0,14.7,6.9,hot
+93545,Inyo County,Inyo,2758,False,82,35,179,144,0.878,85,1550.2,239.9,0.0,6.4,6.9,7.6,14.7,8.5,hot
+96143,"Kings Beach, Placer County",Placer,2544,False,82,29,200,171,0.814,82,1985.4,283.2,0.68,26.9,0.0,6.7,11.6,6.2,none
+92315,"Big Bear Lake, San Bernardino County",San Bernardino,4934,False,83,38,158,120,0.888,75,1181.8,52.3,0.22,9.2,5.1,7.7,12.9,8.4,hot
+90057,"Los Angeles, Los Angeles County",Los Angeles,49054,False,84,30,206,176,0.804,86,679.9,330.7,45.34,21.0,33.8,6.5,16.0,6.3,none
+92059,"near Pala, San Diego County",San Diego,2334,False,85,32,194,162,0.834,59,5071.8,114.6,11.25,19.9,1.5,5.2,11.4,5.4,none
+92252,"Joshua Tree, San Bernardino County",San Bernardino,7217,False,85,42,146,104,0.934,72,1268.0,80.3,3.67,9.4,8.6,8.6,13.2,8.3,hot
+92339,"near Oak Glen, San Bernardino County",San Bernardino,2177,False,87,36,188,152,0.852,83,3191.2,51.9,2.3,8.0,5.2,6.8,11.1,6.8,none
+92378,"Lake Arrowhead, San Bernardino County",San Bernardino,976,True,88,30,235,205,0.78,92,2136.1,68.6,3.69,13.4,0.0,6.8,12.2,6.6,hot
+93268,"Taft, Kern County",Kern,17935,False,89,52,151,99,0.92,71,1472.8,46.5,7.75,9.8,10.3,7.7,12.6,6.5,none
+95641,"near Isleton, Sacramento County",Sacramento,2062,False,89,40,167,127,0.878,88,2076.8,126.2,12.14,12.9,0.0,8.9,14.9,9.0,none
+96101,"near Alturas, Modoc County",Modoc,5887,False,90,40,173,133,0.844,89,1306.3,237.0,3.71,11.1,6.7,9.9,14.3,9.2,hot
+93622,"near Firebaugh, Fresno County",Fresno,9363,False,92,37,178,141,0.846,76,1121.2,60.3,18.79,6.6,8.3,7.9,17.9,7.9,none
+96027,"near Etna, Siskiyou County",Siskiyou,3189,False,93,49,162,113,0.874,65,1742.1,123.7,0.04,6.3,3.1,9.0,13.2,9.2,hot
+93513,"near Big Pine, Inyo County",Inyo,2471,False,95,45,184,139,0.822,90,2201.6,141.2,0.0,6.0,4.6,7.3,12.2,7.3,hot
+93653,"near Yosemite Lakes, Madera County",Madera,2327,False,96,54,180,126,0.842,87,1576.7,25.0,3.93,3.3,3.1,9.1,13.7,8.9,none
+92586,"Menifee, Riverside County",Riverside,19781,False,97,46,163,117,0.862,84,982.6,155.8,10.18,5.7,8.7,9.7,17.3,10.8,none
+95313,"near Crows Landing, Stanislaus County",Stanislaus,1749,False,98,35,225,190,0.726,73,2240.1,94.1,14.57,21.2,1.0,6.9,12.3,7.1,none
+92241,"Sky Valley, Riverside County",Riverside,13111,False,102,47,199,152,0.786,108,731.7,182.1,7.66,8.6,3.9,10.1,17.5,10.9,none
+92281,"Westmorland, Imperial County",Imperial,2286,False,102,43,189,146,0.76,107,1330.9,151.1,27.27,3.8,5.2,9.3,20.5,9.5,none
+92358,"near Lytle Creek, San Bernardino County",San Bernardino,1617,False,104,41,208,167,0.75,98,2083.1,52.3,3.16,12.3,1.3,6.5,11.8,7.0,none
+93646,"Orange Cove, Fresno County",Fresno,10438,False,104,41,202,161,0.77,99,751.6,108.0,37.36,13.3,12.6,7.4,17.0,7.4,none
+95559,"near Phillipsville, Humboldt County",Humboldt,3547,False,104,44,220,176,0.718,93,2289.9,107.0,173.88,6.0,11.8,10.2,14.6,9.6,hot
+92284,"Yucca Valley, San Bernardino County",San Bernardino,26204,False,105,60,172,112,0.84,96,1199.0,92.9,4.4,6.5,7.3,9.3,14.0,8.9,hot
+92311,"Barstow, San Bernardino County",San Bernardino,37487,False,105,69,159,90,0.874,100,1418.8,82.4,2.34,6.6,8.0,7.5,14.0,7.1,hot
+95665,"Pine Grove, Amador County",Amador,4474,False,105,39,217,178,0.742,102,1268.5,82.4,4.93,8.0,7.8,8.6,13.2,9.0,hot
+95422,"Clearlake, Lake County",Lake,16811,False,106,45,192,147,0.764,101,1420.8,157.2,82.2,8.4,8.7,11.4,16.0,9.3,none
+95423,"near Clearlake Oaks, Lake County",Lake,4102,False,106,43,228,185,0.71,91,1529.9,139.8,67.85,6.0,3.1,11.9,17.2,11.2,none
+93206,"near Stebbins, Kern County",Kern,4637,False,107,45,180,135,0.756,97,2161.0,96.4,13.98,7.1,7.3,7.5,15.8,7.2,none
+93620,"Dos Palos, Merced County",Merced,9314,False,107,51,193,142,0.746,105,987.7,92.7,24.07,10.1,14.5,7.8,15.4,7.4,hot
+96103,"Graeagle, Plumas County",Plumas,1258,False,107,41,249,208,0.674,113,2246.4,100.1,32.25,1.1,9.0,9.7,15.4,10.8,hot
+95629,"near Fiddletown, Amador County",Amador,1870,False,108,62,206,144,0.754,114,986.8,27.6,1.56,5.7,3.1,8.1,13.1,8.8,hot
+93553,"near Littlerock, Los Angeles County",Los Angeles,3205,False,109,62,189,127,0.758,117,2000.1,50.7,4.45,4.1,5.6,7.5,13.4,7.2,hot
+92282,"Whitewater, Riverside County",Riverside,1370,False,110,51,225,174,0.698,104,3220.2,195.5,9.0,6.0,1.9,8.4,16.0,8.2,hot
+94074,"near Loma Mar, San Mateo County",San Mateo,4356,False,110,39,240,201,0.71,95,1263.9,9.0,0.36,5.4,2.3,6.7,10.6,6.6,none
+96055,"near Gerber, Tehama County",Tehama,8748,False,112,59,200,141,0.736,199,1120.3,205.3,38.16,6.5,7.0,10.6,15.0,9.5,none
+95684,El Dorado County,El Dorado,5982,False,114,65,208,143,0.738,109,1397.7,17.5,2.07,3.2,2.1,8.1,12.7,8.1,hot
+90006,"Los Angeles, Los Angeles County",Los Angeles,55753,False,115,40,235,195,0.66,120,605.8,324.3,44.5,21.7,25.4,5.9,16.0,6.1,none
+92371,"Phelan, San Bernardino County",San Bernardino,16814,False,116,66,189,123,0.724,118,1477.2,71.9,7.12,11.4,1.6,7.7,13.6,7.5,none
+93602,"near Shaver Lake, Fresno County",Fresno,1175,False,117,63,235,172,0.672,77,1983.2,14.2,1.47,4.4,0.4,7.4,11.6,7.7,none
+93667,"near Shaver Lake, Fresno County",Fresno,937,True,118,55,229,174,0.656,81,1755.2,13.6,1.33,5.8,1.5,6.9,11.2,7.1,none
+95546,"near Hoopa, Humboldt County",Humboldt,4440,False,118,63,217,154,0.678,116,2024.0,109.4,15.13,4.6,3.9,9.4,16.0,8.0,none
+93426,Monterey County,Monterey,4951,False,119,60,215,155,0.694,106,1504.4,21.2,3.45,6.1,2.2,7.8,12.7,7.9,none
+96146,Placer County,Placer,1691,False,120,48,247,199,0.614,103,1100.9,16.3,0.0,9.3,1.5,5.2,9.4,6.1,none
+93675,"Squaw Valley, Fresno County",Fresno,5727,False,121,66,203,137,0.696,122,1649.4,51.7,13.38,11.0,4.0,8.0,13.0,8.3,hot
+92254,"near Mecca, Riverside County",Riverside,11881,False,122,50,230,180,0.636,125,768.6,92.4,7.13,12.2,9.4,5.4,15.0,5.8,none
+95720,El Dorado County,El Dorado,38,True,124,18,464,446,0.532,173,7703.0,96.4,9.92,0.0,0.0,7.0,11.4,7.6,none
+93204,"Avenal, Kings County",Kings,13657,False,125,45,247,202,0.584,131,799.9,61.6,19.93,13.7,6.3,6.8,15.4,6.6,none
+95634,"near Georgetown, El Dorado County",El Dorado,836,True,126,57,261,204,0.606,112,1934.4,37.5,1.17,0.7,1.2,8.0,12.7,8.4,none
+95311,"near Coulterville, Mariposa County",Mariposa,3020,False,127,57,263,206,0.59,124,2304.0,55.0,63.19,2.8,3.8,10.5,15.5,10.4,none
+93591,"Lake Los Angeles, Los Angeles County",Los Angeles,6551,False,128,81,216,135,0.622,135,1053.9,52.6,4.6,6.1,1.8,7.5,15.4,6.7,hot
+93543,"Sun Village, Los Angeles County",Los Angeles,14434,False,130,79,198,119,0.612,128,1373.2,82.6,6.61,8.7,2.6,7.1,15.4,6.8,hot
+93706,"near West Park, Fresno County",Fresno,38706,False,130,57,242,185,0.572,121,1273.2,284.8,62.17,7.6,12.7,9.0,18.0,8.3,none
+95389,"near Yosemite West, Mariposa County",Mariposa,2655,False,131,28,364,336,0.536,127,605.7,171.1,0.34,16.5,8.3,6.4,9.7,5.6,none
+95203,"Stockton, San Joaquin County",San Joaquin,14599,False,132,67,202,135,0.566,123,1097.8,184.6,26.08,13.3,10.9,7.9,15.3,7.1,none
+95943,Glenn County,Glenn,1212,False,137,50,272,222,0.52,94,6783.1,106.9,35.97,8.4,10.2,8.4,11.3,7.3,none
+90014,"Los Angeles, Los Angeles County",Los Angeles,6284,False,138,41,280,239,0.504,137,1352.9,340.8,46.31,10.8,51.1,6.6,13.7,6.3,hot
+96008,"near Oak Run, Shasta County",Shasta,3323,False,138,57,258,201,0.51,126,2977.5,59.0,51.33,10.1,6.9,8.0,12.3,7.7,none
+91906,"near Campo, San Diego County",San Diego,4714,False,139,73,293,220,0.502,111,1657.4,26.0,7.37,7.6,1.2,7.8,12.9,7.3,none
+95666,"Buckhorn, Amador County",Amador,6624,False,139,68,255,187,0.504,132,1058.1,42.8,1.19,2.7,2.5,8.4,13.3,9.2,hot
+92036,"Julian, San Diego County",San Diego,2750,False,141,60,291,231,0.494,115,1501.4,15.5,1.02,6.4,0.1,6.4,11.0,7.1,none
+94599,"near Yountville, Napa County",Napa,3348,False,142,25,407,382,0.496,136,788.3,143.9,15.34,3.1,10.4,10.1,16.1,14.8,none
+92637,"Laguna Woods, Orange County",Orange,24359,False,146,55,285,230,0.45,119,588.5,186.6,12.21,3.6,10.4,8.8,18.4,13.2,none
+93643,"North Fork, Madera County",Madera,4837,False,146,84,271,187,0.43,129,1592.8,30.0,5.82,3.3,3.7,8.0,12.8,8.6,none
+90073,"near Beverly Hills, Los Angeles County",Los Angeles,1412,True,148,33,409,376,0.464,204,69.2,282.1,36.2,0.7,0.0,24.6,36.9,29.1,none
+93265,"near Springville, Tulare County",Tulare,4363,False,148,84,250,166,0.42,145,1087.7,75.5,23.25,9.0,6.4,9.1,14.1,9.0,none
+95365,"Planada, Merced County",Merced,5213,False,148,60,285,225,0.444,143,954.5,131.8,97.74,15.8,9.1,5.9,15.7,6.6,none
+90037,"Los Angeles, Los Angeles County",Los Angeles,65844,False,149,67,254,187,0.448,133,839.4,306.8,42.38,15.5,18.7,6.5,16.0,6.0,none
+95726,"near Pollock Pines, El Dorado County",El Dorado,12095,False,150,90,270,180,0.394,134,996.2,32.7,3.91,5.2,6.1,8.0,12.0,7.7,none
+96120,"near Markleeville, Alpine County",Alpine,1616,False,151,66,274,208,0.424,67,3928.5,44.4,2.37,3.7,5.7,6.6,11.8,7.2,none
+95249,"near San Andreas, Calaveras County",Calaveras,6858,False,154,74,299,225,0.406,154,1474.0,124.4,18.75,8.0,0.7,10.2,14.5,9.6,none
+96064,"near Montague, Siskiyou County",Siskiyou,4274,False,155,90,258,168,0.386,142,1361.4,150.6,1.68,6.5,3.1,8.9,13.4,8.9,hot
+92410,"San Bernardino, San Bernardino County",San Bernardino,55976,False,156,91,232,141,0.322,144,1006.7,218.7,13.49,12.2,11.2,6.6,15.1,6.4,hot
+90011,"Los Angeles, Los Angeles County",Los Angeles,102885,False,160,77,272,195,0.38,140,801.1,309.2,42.76,15.8,15.8,6.4,16.1,5.8,none
+95458,"Lucerne, Lake County",Lake,3373,False,160,74,294,220,0.36,148,1755.1,204.4,94.8,6.8,12.8,9.7,14.3,8.9,none
+95633,"near Georgetown, El Dorado County",El Dorado,9023,False,160,95,266,171,0.338,146,962.8,38.6,3.31,5.9,5.3,7.8,11.7,7.5,none
+93261,"near Rodriguez Camp, Tulare County",Tulare,2722,False,161,53,331,278,0.4,130,259.2,92.9,21.72,10.9,4.7,7.0,18.3,7.3,none
+93305,"La Cresta, Kern County",Kern,37785,False,162,86,251,165,0.316,139,1156.6,247.0,38.99,9.2,12.8,8.1,16.5,7.1,none
+92382,"Running Springs, San Bernardino County",San Bernardino,5977,False,163,96,273,177,0.296,169,1070.9,55.4,1.8,5.1,6.1,7.1,11.7,7.1,none
+95223,"Arnold, Calaveras County",Calaveras,2004,False,164,79,318,239,0.33,171,1148.8,68.3,6.04,6.6,7.1,6.9,11.9,8.3,none
+95333,"Le Grand, Merced County",Merced,2148,False,164,86,296,210,0.318,153,1345.7,114.1,57.47,7.3,7.3,8.2,16.3,8.0,none
+95638,"Clay, Sacramento County",Sacramento,2452,False,164,60,334,274,0.372,141,2057.6,74.7,10.05,11.7,2.4,7.1,11.6,6.9,none
+95918,"near Loma Rica, Yuba County",Yuba,3208,False,164,59,315,256,0.366,160,1292.2,102.0,29.69,14.8,2.7,8.2,12.8,8.3,none
+90813,"Long Beach, Los Angeles County",Los Angeles,50007,False,166,88,255,167,0.328,149,866.6,239.0,27.64,15.0,18.4,6.1,14.3,5.5,none
+93304,"Bakersfield, Kern County",Kern,51015,False,166,87,257,170,0.286,150,1022.8,250.5,39.68,11.5,13.2,7.7,16.1,7.0,none
+95421,"near Timber Cove, Sonoma County",Sonoma,2401,False,168,85,303,218,0.314,147,1173.3,11.9,21.88,5.1,6.2,7.4,12.1,8.1,none
+95485,"near Upper Lake, Lake County",Lake,3708,False,168,64,296,232,0.35,155,1607.1,188.4,80.31,15.3,2.5,9.2,13.8,8.5,none
+92549,"Idyllwild-Pine Cove, Riverside County",Riverside,4171,False,169,102,290,188,0.286,162,1179.2,31.7,3.3,4.4,4.6,6.8,11.9,7.5,none
+93701,"Fresno, Fresno County",Fresno,13130,False,170,76,283,207,0.318,156,1105.0,329.7,67.32,11.6,20.4,7.5,15.6,6.6,none
+92545,"Hemet, Riverside County",Riverside,54023,False,171,108,258,150,0.21,161,875.1,130.2,10.37,5.9,6.8,8.5,15.7,9.2,none
+90071,"Los Angeles, Los Angeles County",Los Angeles,4518,False,173,52,367,315,0.348,151,610.7,348.2,47.08,5.5,37.9,7.1,17.7,6.8,none
+90003,"Los Angeles, Los Angeles County",Los Angeles,51795,False,175,91,280,189,0.252,165,969.3,299.6,41.27,15.2,12.5,6.5,15.7,5.6,none
+93286,"Woodlake, Tulare County",Tulare,8552,False,175,85,312,227,0.29,175,910.6,139.9,44.97,12.8,6.1,7.5,16.2,7.6,none
+90044,"Los Angeles, Los Angeles County",Los Angeles,114550,False,176,97,286,189,0.252,158,915.2,298.0,40.48,12.1,17.0,6.7,16.3,6.0,none
+93527,"Inyokern, Kern County",Kern,1707,False,176,87,326,239,0.276,179,2300.3,177.3,9.19,5.6,3.9,7.9,13.4,8.4,hot
+96032,"near Fort Jones, Siskiyou County",Siskiyou,1617,False,176,91,333,242,0.264,167,1660.9,246.9,0.7,3.9,6.0,8.3,12.8,8.2,hot
+93534,"Lancaster, Los Angeles County",Los Angeles,39670,False,177,115,273,158,0.182,163,1226.8,114.8,8.05,4.6,10.3,6.8,13.9,6.2,none
+92230,"Cabazon, Riverside County",Riverside,3511,False,178,88,307,219,0.256,174,2118.7,204.6,10.47,13.7,4.2,6.1,12.3,5.9,none
+95968,"Palermo, Butte County",Butte,3904,False,178,77,333,256,0.292,170,1790.2,210.8,46.13,4.2,6.0,10.7,16.0,9.0,none
+96093,"Weaverville, Trinity County",Trinity,5071,False,178,94,319,225,0.228,152,2781.5,159.4,4.78,5.7,2.1,8.2,12.2,8.0,hot
+92544,"East Hemet, Riverside County",Riverside,49661,False,179,128,250,122,0.104,168,1135.9,101.1,9.57,9.7,5.0,7.5,13.7,7.2,none
+93523,Kern County,Kern,2633,False,179,74,428,354,0.316,380,683.3,40.1,2.02,2.2,0.0,6.1,8.6,4.8,hot
+95955,"near Maxwell, Colusa County",Colusa,2411,False,179,109,305,196,0.204,183,807.9,40.0,15.59,5.8,2.8,8.6,14.9,8.1,none
+92308,"Apple Valley, San Bernardino County",San Bernardino,43007,False,180,115,273,158,0.164,164,1040.0,98.5,6.93,4.6,6.8,8.0,14.0,8.0,none
+93212,"Corcoran, Kings County",Kings,23115,False,180,101,282,181,0.198,176,890.2,68.4,17.0,8.5,6.8,7.1,15.3,6.9,none
+95962,"near Dobbins, Yuba County",Yuba,1071,False,180,84,358,274,0.262,166,3361.7,44.5,40.41,0.0,1.1,8.7,13.5,9.0,hot
+95437,"near Fort Bragg, Mendocino County",Mendocino,15226,False,181,106,312,206,0.228,159,1121.1,317.6,1.38,5.5,6.4,9.2,14.1,8.9,none
+92277,"Twentynine Palms, San Bernardino County",San Bernardino,30874,False,182,94,312,218,0.238,178,1222.5,52.6,1.57,8.3,3.7,6.3,10.0,5.6,hot
+92548,"Homeland, Riverside County",Riverside,13945,False,184,108,280,172,0.148,180,1068.7,132.4,10.08,8.5,2.7,7.9,15.4,8.0,none
+93517,Mono County,Mono,2402,False,185,66,402,336,0.292,186,2204.7,310.6,0.0,7.0,1.9,6.1,10.5,6.4,none
+93615,"Cutler, Tulare County",Tulare,6027,False,186,64,378,314,0.302,138,2254.0,161.7,51.69,10.6,2.0,7.0,17.6,7.3,none
+93203,"Arvin, Kern County",Kern,20652,False,187,103,281,178,0.162,177,851.1,129.7,25.42,12.9,5.3,6.6,16.2,6.4,none
+90005,"Los Angeles, Los Angeles County",Los Angeles,41259,False,188,81,362,281,0.274,172,701.0,314.5,43.45,19.2,24.2,5.0,13.5,5.0,none
+92583,"San Jacinto, Riverside County",Riverside,42025,False,188,132,259,127,0.072,181,1183.7,127.5,10.69,9.8,4.6,7.0,14.6,6.9,none
+93235,"Ivanhoe, Tulare County",Tulare,4641,False,188,69,362,293,0.262,187,970.5,184.2,56.25,13.6,5.0,7.0,16.5,7.1,none
+90059,"Willowbrook, Los Angeles County",Los Angeles,39341,False,192,111,291,180,0.158,184,1080.0,292.7,39.02,11.5,18.0,6.4,15.5,5.6,none
+92240,"Desert Hot Springs, Riverside County",Riverside,43644,False,192,132,264,132,0.066,188,1097.0,195.8,8.13,10.5,6.8,6.7,14.0,6.7,hot
+92345,"Hesperia, San Bernardino County",San Bernardino,87082,False,192,139,270,131,0.054,182,1020.3,111.6,8.52,9.9,4.9,7.2,13.6,6.9,none
+92274,"Oasis, Riverside County",Riverside,19761,False,194,126,305,179,0.102,192,604.1,109.9,7.62,9.8,2.5,6.8,16.2,6.9,none
+95631,"near Foresthill, Placer County",Placer,6964,False,198,100,362,262,0.178,191,1088.8,40.4,4.23,1.5,5.0,7.6,11.5,7.5,none
+92276,"Thousand Palms, Riverside County",Riverside,8062,False,200,102,347,245,0.162,198,1084.6,263.4,10.64,7.1,2.9,8.4,16.3,9.1,none
+92395,"Victorville, San Bernardino County",San Bernardino,47175,False,202,134,299,165,0.066,189,1257.2,122.5,10.01,6.5,5.4,7.4,14.3,7.1,none
+93301,"Bakersfield, Kern County",Kern,13824,False,203,116,335,219,0.136,190,1453.3,258.6,40.47,5.1,12.3,8.9,15.5,7.5,none
+94571,"Rio Vista, Solano County",Solano,11476,False,206,120,354,234,0.12,201,979.2,105.3,8.77,3.9,0.7,8.4,15.4,9.9,none
+96088,"Shingletown, Shasta County",Shasta,3838,False,209,115,363,248,0.122,208,1499.9,78.6,24.34,4.1,3.1,9.1,14.0,9.3,none
+96137,"near Westwood, Lassen County",Lassen,4515,False,210,126,334,208,0.098,205,1328.4,107.1,33.92,7.8,4.3,9.2,14.0,9.5,none
+95310,"Columbia, Tuolumne County",Tuolumne,2690,False,211,98,388,291,0.192,227,1453.9,209.7,75.54,5.8,5.5,10.3,15.1,10.6,none
+92220,"Banning, Riverside County",Riverside,33876,False,212,127,301,174,0.082,200,795.2,184.8,10.45,6.5,7.2,8.1,15.6,8.9,none
+93647,"Orosi, Tulare County",Tulare,12015,False,213,102,381,279,0.142,215,691.0,158.3,50.84,9.6,5.3,7.4,18.1,7.6,none
+95954,"Magalia, Butte County",Butte,8271,False,213,137,335,198,0.058,203,1151.2,83.9,14.34,6.1,1.9,9.2,13.2,8.7,none
+90033,"Los Angeles, Los Angeles County",Los Angeles,46035,False,214,111,360,249,0.132,195,725.9,338.3,45.71,15.6,15.7,5.7,15.6,6.0,hot
+93428,"Cambria, San Luis Obispo County",San Luis Obispo,5978,False,214,117,348,231,0.108,226,820.6,81.9,14.2,10.8,1.9,7.9,13.4,9.5,none
+93703,"Mayfair, Fresno County",Fresno,30110,False,214,114,353,239,0.108,185,993.7,317.6,61.08,9.4,12.9,7.9,16.4,7.4,none
+94130,"San Francisco, San Francisco County",San Francisco,2429,False,217,82,408,326,0.182,193,1938.4,323.7,34.85,7.2,23.2,6.8,14.1,6.2,none
+95410,"near Albion, Mendocino County",Mendocino,2006,False,217,108,405,297,0.152,214,1800.6,136.0,7.42,4.8,1.5,7.8,13.1,9.0,none
+92655,"Westminster, Orange County",Orange,10697,False,218,101,385,284,0.162,197,676.5,266.2,24.2,9.1,14.1,6.5,16.9,7.2,none
+93272,"Tipton, Tulare County",Tulare,3940,False,218,101,345,244,0.15,209,2061.7,185.9,50.19,12.0,2.7,7.5,14.7,6.6,none
+95717,"near Dutch Flat, Placer County",Placer,2801,False,218,138,358,220,0.054,230,1462.8,129.1,12.43,3.7,4.8,8.2,13.5,9.2,none
+93307,"Bakersfield, Kern County",Kern,88374,False,220,134,310,176,0.058,196,1165.3,236.7,38.58,12.2,7.8,6.9,15.8,6.4,none
+93702,"Fresno, Fresno County",Fresno,45592,False,220,111,342,231,0.116,194,994.5,312.4,62.85,10.3,11.3,7.4,16.8,7.3,none
+90017,"Los Angeles, Los Angeles County",Los Angeles,30270,False,221,100,394,294,0.166,213,655.5,332.8,45.58,14.5,34.4,6.0,13.5,5.3,none
+95619,"Diamond Springs, El Dorado County",El Dorado,2520,False,221,109,410,301,0.116,202,739.3,109.9,10.18,2.4,13.3,8.3,12.9,8.3,none
+95824,"Lemon Hill, Sacramento County",Sacramento,32812,False,224,126,337,211,0.076,210,899.0,326.1,31.37,11.4,10.3,7.6,15.9,6.9,none
+96069,"near Millville, Shasta County",Shasta,2077,False,225,119,373,254,0.094,218,1526.9,118.0,45.45,11.5,0.8,8.7,13.2,8.9,none
+95698,"near Yolo, Yolo County",Yolo,4428,False,226,104,442,338,0.142,241,583.1,107.6,17.82,5.1,8.3,9.1,14.1,9.5,none
+94102,"San Francisco, San Francisco County",San Francisco,33609,False,227,90,389,299,0.18,212,922.4,382.3,40.31,7.2,72.1,6.8,13.7,6.8,none
+95321,"Pine Mountain Lake, Tuolumne County",Tuolumne,3834,False,227,137,365,228,0.06,252,958.9,58.1,15.95,4.9,3.5,8.2,13.2,9.4,none
+92570,"Good Hope, Riverside County",Riverside,48131,False,228,153,324,171,0.036,211,788.8,144.3,9.08,12.9,6.3,5.6,13.6,6.0,none
+96097,"Yreka, Siskiyou County",Siskiyou,11341,False,228,114,401,287,0.106,207,1252.4,381.0,9.42,3.6,7.8,10.0,14.0,9.2,none
+92307,"Apple Valley, San Bernardino County",San Bernardino,42412,False,230,152,337,185,0.02,223,997.7,103.4,8.14,7.9,4.7,7.3,12.9,7.2,none
+90002,"Florence-Graham, Los Angeles County",Los Angeles,57752,False,231,141,331,190,0.05,216,1040.6,285.3,39.12,12.6,12.5,6.1,15.3,5.5,none
+92301,"Adelanto, San Bernardino County",San Bernardino,40064,False,231,150,338,188,0.016,221,1098.8,96.4,10.77,8.7,7.4,5.8,13.0,5.5,none
+92342,"Silver Lakes, San Bernardino County",San Bernardino,6977,False,231,129,383,254,0.07,238,1373.2,44.2,5.46,2.6,1.6,6.4,11.8,7.2,none
+92411,"San Bernardino, San Bernardino County",San Bernardino,26317,False,232,141,343,202,0.048,219,943.4,226.3,14.09,13.4,4.7,6.0,15.4,6.4,none
+90061,"Los Angeles, Los Angeles County",Los Angeles,27064,False,234,137,369,232,0.056,222,870.2,298.0,39.87,13.5,14.6,6.0,15.1,5.5,none
+90255,"Huntington Park, Los Angeles County",Los Angeles,68066,False,234,130,395,265,0.076,220,636.4,298.5,40.97,16.7,13.5,5.1,15.4,5.7,none
+93242,"near Laton, Fresno County",Fresno,2995,False,234,95,455,360,0.162,206,1776.3,149.0,43.53,9.0,11.9,6.5,13.2,6.6,none
+95205,"Stockton, San Joaquin County",San Joaquin,47113,False,234,163,313,150,0.026,217,1034.5,192.7,27.86,10.9,8.7,6.8,15.0,6.4,none
+93550,"Palmdale, Los Angeles County",Los Angeles,74860,False,236,176,320,144,0.0,225,866.3,109.7,8.51,9.4,6.8,5.7,13.7,5.3,none
+94923,"near Bodega, Sonoma County",Sonoma,1634,False,238,87,446,359,0.166,310,1097.2,65.3,17.46,6.1,0.0,7.2,12.5,8.7,none
+95457,"near Lower Lake, Lake County",Lake,3178,False,239,115,460,346,0.106,259,1260.0,140.3,72.15,12.1,5.4,7.8,12.5,7.9,none
+90001,"Florence-Graham, Los Angeles County",Los Angeles,62922,False,240,135,369,234,0.068,224,804.0,292.4,40.51,15.7,11.1,5.7,15.2,5.6,hot
+92233,"near Calipatria, Imperial County",Imperial,8290,False,240,123,397,274,0.076,232,496.9,88.8,17.08,10.9,11.8,5.9,13.1,5.5,none
+93033,"Oxnard, Ventura County",Ventura,79987,False,241,134,392,258,0.062,231,661.9,176.1,13.55,17.1,5.1,5.0,13.9,5.5,none
+93210,"near Coalinga, Fresno County",Fresno,18336,False,244,131,398,267,0.078,249,731.8,64.2,18.43,9.6,8.1,6.5,12.7,6.2,none
+95971,"East Quincy, Plumas County",Plumas,7029,False,244,126,428,302,0.068,245,1025.4,241.4,0.59,6.9,5.7,7.2,10.9,7.3,hot
+93535,"Lancaster, Los Angeles County",Los Angeles,80855,False,245,167,352,185,0.008,228,1005.3,101.6,7.19,5.6,6.9,6.1,13.4,5.5,none
+92567,"Nuevo, Riverside County",Riverside,10049,False,246,154,368,214,0.026,236,892.4,152.8,10.41,9.5,8.7,6.1,13.2,6.3,none
+95536,"near Ferndale, Humboldt County",Humboldt,3123,False,248,152,422,270,0.036,248,1054.0,92.0,27.27,4.8,7.2,8.9,12.8,8.5,none
+92322,"Crestline, San Bernardino County",San Bernardino,2668,False,249,144,440,296,0.042,277,801.2,82.8,4.96,5.9,2.0,7.6,11.8,7.7,none
+96025,"Dunsmuir, Siskiyou County",Siskiyou,1887,False,249,131,429,298,0.064,234,1339.4,193.9,45.13,6.9,8.3,9.2,13.7,8.7,none
+93514,"near Dixon Lane-MeadowCreek, Inyo County",Inyo,13510,False,251,129,450,321,0.09,244,771.4,380.4,0.0,7.3,5.4,6.8,12.0,7.5,hot
+95464,"Nice, Lake County",Lake,2477,False,251,103,489,386,0.138,229,2365.4,270.5,115.2,2.0,9.6,9.2,13.9,8.4,none
+93560,"Rosamond, Kern County",Kern,22740,False,252,167,381,214,0.02,253,908.4,85.2,5.63,5.8,5.0,6.6,12.5,6.0,none
+90023,"Los Angeles, Los Angeles County",Los Angeles,43426,False,254,146,420,274,0.042,233,782.7,342.1,45.7,14.6,12.8,5.4,15.6,5.9,hot
+92325,"Crestline, San Bernardino County",San Bernardino,5167,False,254,164,395,231,0.012,246,1201.8,76.5,4.39,7.5,0.0,6.4,10.9,6.7,hot
+95449,"Hopland, Mendocino County",Mendocino,2152,False,254,115,459,344,0.094,255,1282.3,242.4,47.17,11.4,6.5,8.5,13.3,7.8,none
+93267,"near Strathmore, Tulare County",Tulare,7010,False,257,137,401,264,0.056,240,984.7,142.2,42.28,8.8,0.8,8.1,16.4,7.9,none
+93434,"Guadalupe, Santa Barbara County",Santa Barbara,8928,False,257,112,469,357,0.096,263,870.7,254.0,60.22,17.6,4.8,6.1,14.6,6.3,none
+95351,"Modesto, Stanislaus County",Stanislaus,48485,False,257,178,351,173,0.012,235,1194.5,214.8,30.97,9.3,9.2,7.0,14.7,6.7,none
+95709,"Camino, El Dorado County",El Dorado,3752,False,257,163,417,254,0.012,247,1108.6,81.2,8.13,5.2,3.0,7.7,12.1,8.1,none
+93656,"Riverdale, Fresno County",Fresno,6559,False,259,113,463,350,0.088,257,1244.0,115.9,35.43,13.6,1.0,6.6,13.3,6.4,none
+90744,"Los Angeles, Los Angeles County",Los Angeles,52730,False,260,167,379,212,0.018,250,749.1,238.8,29.52,13.7,10.1,5.5,15.2,5.8,none
+91731,"El Monte, Los Angeles County",Los Angeles,27548,False,260,146,406,260,0.038,237,678.6,280.2,35.68,12.8,13.0,5.4,16.2,6.2,none
+96013,"near Burney, Shasta County",Shasta,3858,False,262,142,470,328,0.048,251,1612.0,274.6,162.34,7.3,9.6,9.0,13.4,8.6,none
+95953,"Live Oak, Sutter County",Sutter,10996,False,263,155,417,262,0.028,254,863.5,167.1,42.28,10.8,11.7,7.2,13.4,6.9,none
+92408,"San Bernardino, San Bernardino County",San Bernardino,2418,False,266,117,461,344,0.086,242,1140.9,237.0,14.37,12.9,3.0,6.2,14.7,6.3,none
+95322,"Gustine, Merced County",Merced,8323,False,269,176,429,253,0.014,273,888.1,66.3,12.79,4.9,2.4,7.4,14.0,7.2,none
+92352,"Lake Arrowhead, San Bernardino County",San Bernardino,8210,False,274,170,468,298,0.016,265,330.8,47.2,2.43,5.3,3.7,7.1,12.1,7.9,hot
+95975,"near Lake Wildwood, Nevada County",Nevada,4389,False,274,98,602,504,0.148,157,15180.1,122.8,31.93,6.7,2.8,8.3,12.0,7.7,none
+92405,"San Bernardino, San Bernardino County",San Bernardino,29744,False,276,194,381,187,0.002,256,1190.1,217.7,13.45,11.8,5.6,6.0,13.2,5.7,hot
+93638,"Madera, Madera County",Madera,51556,False,278,175,395,220,0.004,264,1037.9,194.9,44.22,10.9,6.8,7.0,15.3,6.8,none
+95426,"Cobb, Lake County",Lake,1333,False,280,106,618,512,0.102,243,2484.1,111.4,58.16,0.1,10.7,7.4,11.7,7.6,none
+95470,"Redwood Valley, Mendocino County",Mendocino,6041,False,280,116,499,383,0.064,280,851.8,323.4,55.99,9.1,2.0,10.9,15.8,9.5,none
+96028,"near Fall River Mills, Shasta County",Shasta,2750,False,282,144,550,406,0.04,299,2002.2,374.5,191.32,7.2,5.6,9.0,14.0,9.3,hot
+95932,"Colusa, Colusa County",Colusa,7633,False,283,174,429,255,0.01,266,898.5,78.0,24.02,5.8,7.5,7.2,13.5,7.2,none
+90201,"Bell, Los Angeles County",Los Angeles,92384,False,286,165,449,284,0.022,261,713.2,307.5,40.77,15.0,9.4,5.6,15.7,5.7,none
+92262,"Palm Springs, Riverside County",Riverside,28370,False,286,184,416,232,0.012,275,824.8,243.1,10.09,5.3,7.7,7.5,15.0,9.2,none
+93280,"Wasco, Kern County",Kern,29728,False,286,184,423,239,0.018,269,1205.8,109.8,18.78,11.2,3.3,5.4,13.4,5.4,none
+93926,"near Gonzales, Monterey County",Monterey,10877,False,287,171,432,261,0.02,306,885.0,136.6,26.44,13.4,4.1,5.1,14.0,5.6,none
+90063,"East Los Angeles, Los Angeles County",Los Angeles,50672,False,291,165,473,308,0.016,262,687.9,330.1,44.33,16.0,13.3,4.8,14.6,5.5,none
+91962,"near Pine Valley, San Diego County",San Diego,2402,False,292,157,477,320,0.028,267,1559.6,52.9,10.19,3.9,1.4,6.9,11.1,7.0,none
+92590,"near Temecula, Riverside County",Riverside,5109,False,292,153,509,356,0.034,274,756.9,138.0,9.44,6.4,11.3,6.1,12.1,6.3,none
+93930,"King City, Monterey County",Monterey,17032,False,292,180,463,283,0.01,287,723.8,55.9,17.25,9.6,3.3,6.1,13.7,5.9,none
+92231,"Calexico, Imperial County",Imperial,38664,False,294,154,434,280,0.028,260,752.1,165.5,33.01,6.9,8.4,5.9,17.1,7.3,none
+95565,"near Scotia, Humboldt County",Humboldt,4763,False,294,154,509,355,0.032,289,1752.9,173.9,94.31,4.1,5.0,9.7,13.1,7.8,none
+92404,"San Bernardino, San Bernardino County",San Bernardino,66326,False,295,225,384,159,0.0,276,1064.8,196.0,11.82,10.4,5.7,6.2,13.1,5.9,hot
+90038,"Los Angeles, Los Angeles County",Los Angeles,30068,False,296,138,510,372,0.054,272,737.3,316.8,43.3,16.4,21.0,5.0,11.3,4.7,none
+93610,"Chowchilla, Madera County",Madera,23213,False,296,206,441,235,0.004,282,871.3,144.4,43.08,8.0,8.1,8.0,14.0,6.9,none
+93648,"Parlier, Fresno County",Fresno,16431,False,296,153,489,336,0.036,271,855.9,232.6,64.75,12.0,6.9,6.1,16.2,6.6,none
+96020,"Chester, Plumas County",Plumas,1759,False,296,139,566,427,0.054,270,292.8,98.4,9.89,0.0,12.4,7.9,12.3,8.4,none
+96021,"Corning, Tehama County",Tehama,13635,False,296,198,439,241,0.01,278,1220.6,193.0,36.02,8.7,7.2,8.0,13.3,7.6,none
+94956,"Inverness, Marin County",Marin,1634,False,297,140,697,557,0.05,288,1266.2,49.5,7.84,0.6,4.1,5.8,11.0,7.3,none
+92270,"Rancho Mirage, Riverside County",Riverside,16747,False,298,176,528,352,0.018,312,771.2,254.0,9.6,3.6,4.4,8.5,15.4,11.3,none
+92320,"Calimesa, Riverside County",Riverside,7412,False,298,182,465,283,0.014,297,1413.3,177.3,10.44,6.3,3.0,7.2,12.8,7.7,none
+95462,"near Monte Rio, Sonoma County",Sonoma,3029,False,298,186,467,281,0.012,290,1380.3,76.9,26.89,4.0,6.9,7.2,11.9,7.7,none
+95341,"Merced, Merced County",Merced,38304,False,299,211,416,205,0.004,279,831.5,164.8,65.56,10.8,9.2,6.7,14.5,6.2,none
+90270,"Maywood, Los Angeles County",Los Angeles,24648,False,300,143,510,367,0.046,239,719.4,310.8,41.86,17.6,7.4,5.1,15.0,5.6,none
+93247,"Lindsay, Tulare County",Tulare,17400,False,302,175,462,287,0.01,298,818.9,167.1,50.01,10.1,7.8,6.6,15.4,6.8,none
+95965,"Oroville, Butte County",Butte,19407,False,302,193,482,289,0.002,268,1426.4,244.9,54.23,4.4,10.9,9.2,13.1,7.7,none
+95912,"near Arbuckle, Colusa County",Colusa,5151,False,303,180,445,265,0.01,300,898.9,63.0,16.84,9.3,1.0,6.4,13.0,6.3,none
+95988,"Willows, Glenn County",Glenn,7503,False,303,197,478,281,0.002,292,1139.7,105.4,34.73,9.6,3.5,7.9,12.5,7.4,none
+90303,"Inglewood, Los Angeles County",Los Angeles,21738,False,309,199,451,252,0.004,291,921.7,284.7,37.08,11.7,11.7,5.4,14.8,5.5,none
+92225,"near Mesa Verde, Riverside County",Riverside,19163,False,309,200,467,267,0.006,302,926.5,132.2,32.98,4.0,8.5,7.1,15.1,7.0,hot
+94108,"San Francisco, San Francisco County",San Francisco,15292,False,309,122,578,456,0.082,309,619.1,375.2,40.22,3.1,70.3,6.5,14.6,7.1,none
+93263,"Shafter, Kern County",Kern,18592,False,310,198,471,274,0.016,293,1168.6,171.8,26.36,11.8,5.0,5.9,13.5,5.7,none
+91402,"Los Angeles, Los Angeles County",Los Angeles,67298,False,312,207,446,239,0.0,285,739.8,249.9,32.82,13.1,10.7,5.5,14.5,5.5,none
+93654,"Reedley, Fresno County",Fresno,30636,False,312,219,448,229,0.0,295,967.1,165.6,50.58,10.2,6.8,6.8,14.8,7.3,none
+93250,"McFarland, Kern County",Kern,14770,False,313,202,511,309,0.008,316,678.9,156.9,28.83,8.7,6.5,6.3,16.0,6.2,none
+92553,"Moreno Valley, Riverside County",Riverside,72507,False,314,230,416,186,0.0,294,924.9,207.8,12.36,12.4,5.3,5.3,13.4,5.3,none
+95461,"near Middletown, Lake County",Lake,4335,False,314,146,515,369,0.044,323,1046.9,121.1,48.8,12.3,1.0,7.7,12.3,7.6,none
+95690,"near Walnut Grove, Sacramento County",Sacramento,3808,False,314,144,562,418,0.044,418,1027.7,129.6,14.55,5.8,2.1,6.5,12.6,7.1,none
+95360,"Newman, Stanislaus County",Stanislaus,12713,False,315,193,481,288,0.008,305,1179.5,79.2,14.56,7.2,3.8,5.9,12.3,5.9,none
+90047,"Los Angeles, Los Angeles County",Los Angeles,40486,False,316,201,476,275,0.002,281,890.6,287.8,39.04,7.2,14.1,6.1,15.9,5.9,none
+90062,"Los Angeles, Los Angeles County",Los Angeles,31585,False,316,209,452,243,0.002,296,810.7,292.5,40.59,11.7,10.6,6.0,15.4,5.8,none
+91733,"South El Monte, Los Angeles County",Los Angeles,35294,False,316,191,480,289,0.01,283,702.5,291.1,36.81,13.3,7.4,5.6,16.3,6.0,none
+95252,"Rancho Calaveras, Calaveras County",Calaveras,16984,False,316,209,473,264,0.0,308,854.0,77.4,13.96,7.3,0.7,7.8,12.3,7.6,none
+92210,"Indian Wells, Riverside County",Riverside,5577,False,318,170,508,338,0.018,332,818.5,211.9,8.6,3.9,1.0,8.4,14.9,11.5,none
+93546,"near Mammoth Lakes, Mono County",Mono,10746,False,321,155,595,440,0.04,339,664.9,259.8,0.0,9.2,4.5,5.0,8.9,4.9,hot
+93202,"Armona, Kings County",Kings,5109,False,322,172,551,379,0.022,334,1224.7,176.4,51.12,11.6,6.3,6.0,13.3,6.0,none
+95460,"Mendocino, Mendocino County",Mendocino,2199,False,326,169,529,360,0.022,328,1199.9,273.5,3.04,2.9,0.9,8.1,12.8,8.9,none
+92113,"San Diego, San Diego County",San Diego,50317,False,328,209,512,303,0.002,315,745.7,370.2,58.38,12.9,14.1,5.9,14.3,5.8,none
+93458,"Santa Maria, Santa Barbara County",Santa Barbara,59162,False,328,166,570,404,0.022,320,721.6,284.4,65.17,19.7,6.3,5.6,12.7,5.4,none
+93920,Monterey County,Monterey,1741,False,328,134,685,551,0.064,400,904.9,43.4,12.67,5.7,0.0,5.9,10.6,6.3,none
+95247,"near Douglas Flat, Calaveras County",Calaveras,3398,False,328,207,526,319,0.004,365,1102.2,111.5,25.67,3.4,5.3,7.9,12.7,8.9,none
+90040,"Commerce, Los Angeles County",Los Angeles,12401,False,329,180,520,340,0.018,314,756.4,300.4,39.67,13.1,13.0,4.6,14.9,5.8,none
+93635,"Los Banos, Merced County",Merced,51875,False,329,226,447,221,0.0,304,791.4,81.4,14.99,7.0,7.2,5.8,13.1,5.9,none
+95966,"Oroville East, Butte County",Butte,28035,False,329,226,471,245,0.002,313,1227.8,195.0,41.62,7.2,4.8,9.1,13.5,8.5,none
+95642,"near Jackson, Amador County",Amador,8392,False,330,205,557,352,0.0,327,911.4,103.1,9.22,4.4,4.0,7.5,12.0,8.2,hot
+93510,"Acton, Los Angeles County",Los Angeles,8147,False,332,195,531,336,0.012,307,1488.9,99.5,8.97,6.4,1.3,5.9,11.1,5.9,none
+95215,"Garden Acres, San Joaquin County",San Joaquin,21083,False,333,249,466,217,0.0,317,1163.8,173.0,25.55,9.5,3.2,6.9,14.1,7.1,none
+90018,"Los Angeles, Los Angeles County",Los Angeles,50806,False,334,216,498,282,0.0,324,710.8,315.2,42.98,10.8,16.2,5.7,15.0,5.8,none
+93644,"Oakhurst, Madera County",Madera,8324,False,334,199,528,329,0.002,341,1010.0,93.4,47.69,5.5,2.5,9.1,13.4,9.2,none
+94509,"Antioch, Contra Costa County",Contra Costa,72068,False,334,252,445,193,0.0,322,903.7,152.1,11.23,8.2,6.5,6.0,12.9,5.9,none
+95987,"Williams, Colusa County",Colusa,6789,False,336,206,512,306,0.004,319,1165.1,71.7,24.78,10.4,4.2,5.1,12.0,5.6,none
+95206,"Stockton, San Joaquin County",San Joaquin,60198,False,338,244,432,188,0.0,329,903.1,177.9,25.16,10.8,6.1,5.8,14.5,5.7,none
+95814,"Sacramento, Sacramento County",Sacramento,11226,False,339,155,608,453,0.038,301,854.2,356.4,36.49,3.4,39.5,7.0,12.1,6.5,none
+90220,"Compton, Los Angeles County",Los Angeles,51506,False,341,244,487,243,0.0,338,965.8,277.9,35.91,12.6,6.3,5.8,15.1,5.6,none
+92264,"Palm Springs, Riverside County",Riverside,19418,False,341,220,515,295,0.0,343,827.6,243.2,9.39,4.4,6.2,7.3,14.6,9.9,none
+96142,"near Tahoma, El Dorado County",El Dorado,844,True,342,145,622,477,0.042,405,1391.7,219.9,10.12,7.9,2.0,6.7,10.5,6.8,none
+95815,"Sacramento, Sacramento County",Sacramento,37066,False,343,243,478,235,0.0,325,1102.6,337.7,32.36,8.2,11.9,7.3,13.2,6.3,none
+90022,"East Los Angeles, Los Angeles County",Los Angeles,55248,False,344,215,521,306,0.002,321,758.1,328.1,43.08,14.4,10.3,4.9,14.9,5.6,none
+90221,"Compton, Los Angeles County",Los Angeles,51024,False,344,223,492,269,0.0,335,875.6,294.4,37.71,14.3,6.9,5.5,14.7,5.3,none
+95017,"near Bonny Doon, Santa Cruz County",Santa Cruz,4237,False,344,205,559,354,0.014,337,1255.0,65.8,8.1,5.8,0.2,5.7,10.1,6.1,none
+95969,"Paradise, Butte County",Butte,10086,False,344,212,530,318,0.002,348,935.5,184.8,39.17,4.4,5.0,9.7,14.2,9.7,none
+96080,"near Red Bluff, Tehama County",Tehama,30298,False,344,242,497,255,0.0,331,939.4,213.1,26.17,6.4,7.1,9.0,13.0,8.3,none
+90043,"Los Angeles, Los Angeles County",Los Angeles,46764,False,348,228,518,290,0.0,340,854.0,278.4,37.98,5.1,15.0,6.1,15.8,6.0,none
+91732,"El Monte, Los Angeles County",Los Angeles,62949,False,348,212,511,299,0.002,330,643.3,277.9,34.49,13.0,8.1,5.4,15.9,5.9,none
+93223,"Farmersville, Tulare County",Tulare,10868,False,349,213,550,337,0.006,345,989.7,204.8,59.95,6.0,7.5,6.9,15.8,6.7,none
+93270,"near Terra Bella, Tulare County",Tulare,6208,False,349,228,523,295,0.002,352,1328.8,96.4,25.33,7.9,1.4,5.7,13.5,6.3,none
+94621,"Oakland, Alameda County",Alameda,36055,False,350,225,503,278,0.0,336,955.5,356.5,37.88,8.5,15.5,6.1,14.4,5.5,none
+90008,"Los Angeles, Los Angeles County",Los Angeles,36224,False,352,223,514,291,0.0,344,824.8,287.8,39.19,6.9,15.5,5.9,15.4,5.9,none
+93561,"Golden Hills, Kern County",Kern,32585,False,352,221,508,287,0.0,318,766.3,68.1,6.52,5.7,2.3,6.8,11.7,7.0,hot
+93023,"Ojai, Ventura County",Ventura,17414,False,353,239,521,282,0.0,359,634.4,107.3,7.34,5.9,4.3,7.0,12.1,7.4,none
+95224,"Avery, Calaveras County",Calaveras,3139,False,354,161,607,446,0.03,342,2097.3,85.9,12.76,1.1,0.0,6.7,10.6,7.0,none
+90031,"Los Angeles, Los Angeles County",Los Angeles,37084,False,355,221,545,324,0.004,349,578.0,325.2,44.41,11.7,18.2,5.2,14.8,5.7,none
+93618,"Dinuba, Tulare County",Tulare,33770,False,356,229,512,283,0.002,350,1007.6,183.8,56.83,10.1,5.0,6.4,15.3,6.6,none
+92234,"Cathedral City, Riverside County",Riverside,51728,False,359,234,499,265,0.0,353,829.7,258.9,10.27,9.3,5.0,6.2,14.2,7.2,none
+92250,"Holtville, Imperial County",Imperial,7784,False,360,214,553,339,0.01,374,913.7,152.6,29.56,4.2,6.1,6.4,15.6,7.4,none
+95614,"Auburn Lake Trails, El Dorado County",El Dorado,5021,False,360,221,553,332,0.002,366,1059.3,81.9,7.85,3.5,0.9,6.5,11.1,7.1,none
+93630,"Kerman, Fresno County",Fresno,21808,False,363,228,529,301,0.004,351,905.0,173.5,44.33,6.9,8.4,6.8,14.8,6.8,none
+95338,"near Bootjack, Mariposa County",Mariposa,11407,False,363,216,581,365,0.006,364,1070.6,86.0,200.87,3.2,4.5,8.5,13.3,8.8,none
+92136,"San Diego, San Diego County",San Diego,4573,True,364,84,915,831,0.142,628,0.0,320.6,52.64,0.0,100.0,5.8,5.2,2.6,none
+93650,"Fresno, Fresno County",Fresno,3357,False,364,157,658,501,0.028,333,2363.8,316.4,55.01,6.9,8.4,6.1,13.6,6.4,none
+93552,"Palmdale, Los Angeles County",Los Angeles,43624,False,366,248,535,287,0.0,362,679.6,99.6,7.7,8.9,3.6,4.8,12.9,4.8,none
+93927,"Greenfield, Monterey County",Monterey,21489,False,366,222,561,339,0.004,386,717.5,74.7,18.59,10.4,3.4,5.0,13.0,5.1,none
+95236,"near Peters, San Joaquin County",San Joaquin,5333,False,367,217,559,342,0.008,399,923.7,61.5,10.58,2.6,2.7,6.6,11.5,6.6,none
+90010,"Los Angeles, Los Angeles County",Los Angeles,1964,False,368,124,725,601,0.066,311,1560.5,322.8,44.5,11.5,18.0,4.3,11.7,4.4,none
+92392,"Victorville, San Bernardino County",San Bernardino,59889,False,368,252,517,265,0.0,360,948.0,119.2,11.06,8.3,3.4,5.7,12.5,5.6,none
+92678,"Trabuco Canyon, Orange County",Orange,1003,False,368,189,621,432,0.016,368,1512.9,107.3,6.15,5.0,0.0,5.4,9.9,5.7,none
+93030,"Oxnard, Ventura County",Ventura,57541,False,368,235,545,310,0.0,361,728.9,201.5,15.36,14.3,5.5,4.6,12.8,5.1,none
+95207,"Stockton, San Joaquin County",San Joaquin,50506,False,368,288,463,175,0.0,347,959.8,171.8,24.54,6.6,8.2,6.7,13.5,6.5,none
+93060,"Santa Paula, Ventura County",Ventura,33742,False,370,261,540,279,0.0,383,656.9,152.0,11.02,10.4,3.5,5.5,13.8,6.2,none
+93616,"near Del Rey, Fresno County",Fresno,3024,False,370,168,654,487,0.016,286,3018.5,234.6,60.33,8.3,4.3,5.6,14.6,6.6,none
+92201,"Indio, Riverside County",Riverside,66626,False,371,247,530,283,0.0,379,709.0,217.6,10.18,9.9,4.9,5.7,14.0,6.4,none
+92105,"San Diego, San Diego County",San Diego,68963,False,372,240,576,336,0.0,346,728.2,378.7,57.85,14.5,12.7,5.6,13.2,5.5,none
+93015,"Fillmore, Ventura County",Ventura,21712,False,374,252,545,293,0.004,370,835.0,102.9,8.43,7.8,4.8,4.7,12.0,5.4,none
+92344,"Hesperia, San Bernardino County",San Bernardino,26957,False,375,250,537,287,0.0,378,893.6,116.0,9.79,9.9,2.9,5.3,11.2,5.4,none
+90007,"Los Angeles, Los Angeles County",Los Angeles,38702,False,378,214,573,359,0.008,358,836.2,326.6,44.53,10.3,30.4,5.3,11.8,4.6,none
+90029,"Los Angeles, Los Angeles County",Los Angeles,31415,False,378,225,563,338,0.006,367,730.5,319.8,43.99,12.0,22.7,5.2,12.5,5.2,none
+90731,"Los Angeles, Los Angeles County",Los Angeles,60790,False,378,279,487,208,0.0,357,709.7,184.6,23.36,9.5,12.0,5.6,12.8,5.6,none
+93257,"Porterville, Tulare County",Tulare,81920,False,378,277,494,217,0.0,356,930.7,135.5,38.97,7.2,6.7,6.9,14.0,6.7,none
+95627,"near Esparto, Yolo County",Yolo,6132,False,378,243,584,341,0.002,391,1065.6,72.3,10.84,6.3,0.6,5.6,11.3,5.9,none
+92844,"Garden Grove, Orange County",Orange,25321,False,379,232,549,317,0.002,355,677.6,268.3,24.69,8.0,9.4,5.7,16.0,6.2,none
+96047,"near Igo, Shasta County",Shasta,3211,False,379,233,610,377,0.0,371,2018.1,174.6,26.85,5.8,1.1,7.6,12.2,8.0,none
+94514,"Byron, Contra Costa County",Contra Costa,1903,False,382,192,602,410,0.012,404,1316.2,124.2,12.35,4.6,0.0,6.2,12.3,6.3,none
+95228,"Copperopolis, Calaveras County",Calaveras,5009,False,383,234,581,347,0.002,414,1145.0,71.9,20.93,1.0,2.6,7.3,11.9,7.8,none
+90004,"Los Angeles, Los Angeles County",Los Angeles,56113,False,386,234,619,385,0.01,375,568.3,323.4,44.33,14.3,19.0,4.6,12.5,4.7,none
+92335,"Fontana, San Bernardino County",San Bernardino,92011,False,386,260,559,299,0.0,369,759.0,227.2,14.9,14.3,4.6,4.9,12.9,5.4,none
+92227,"Brawley, Imperial County",Imperial,28099,False,388,257,541,284,0.0,381,913.9,180.6,33.79,5.6,8.1,6.0,15.3,6.8,none
+93256,"near Pixley, Tulare County",Tulare,6690,False,388,218,595,377,0.012,396,1170.1,155.0,40.04,11.1,5.6,5.2,12.6,5.2,none
+95946,"Lake Wildwood, Nevada County",Nevada,7692,False,388,255,587,332,0.0,408,810.8,91.6,29.47,6.0,3.1,8.0,12.5,8.9,none
+94924,"Bolinas, Marin County",Marin,1627,False,390,222,671,449,0.004,388,961.1,47.3,8.09,1.4,2.4,5.7,10.8,7.5,none
+92260,"Palm Desert, Riverside County",Riverside,32836,False,392,249,593,344,0.0,394,692.6,246.8,9.26,5.3,4.8,7.7,14.1,9.4,none
+93219,"Earlimart, Tulare County",Tulare,7339,False,392,207,660,453,0.012,393,554.3,146.8,35.17,7.8,5.1,6.0,16.3,6.5,none
+95237,"Lockeford, San Joaquin County",San Joaquin,3190,False,392,198,642,444,0.016,326,2333.7,133.2,20.28,4.9,1.5,6.7,11.8,6.9,none
+95354,"Modesto, Stanislaus County",Stanislaus,25454,False,393,282,532,250,0.0,363,1319.8,209.9,29.22,5.0,9.0,7.1,12.5,6.5,none
+95948,"Gridley, Butte County",Butte,11413,False,394,272,547,275,0.0,395,1039.2,187.8,47.53,8.4,4.9,7.8,13.5,7.5,none
+95660,"North Highlands, Sacramento County",Sacramento,37934,False,396,284,549,265,0.0,376,1078.2,312.3,27.8,7.5,8.9,7.8,12.5,6.5,none
+92585,"Menifee, Riverside County",Riverside,37495,False,398,288,533,245,0.0,392,1059.6,154.4,10.59,6.1,5.1,5.7,12.3,6.0,none
+92701,"Santa Ana, Orange County",Orange,52546,False,399,267,553,286,0.0,373,745.8,276.9,23.55,13.3,8.7,4.8,13.4,5.2,none
+95667,"Placerville, El Dorado County",El Dorado,37993,False,402,281,580,299,0.0,372,778.9,98.8,9.31,3.7,3.7,7.5,11.9,7.9,none
+92703,"Santa Ana, Orange County",Orange,64485,False,404,277,571,294,0.0,382,664.8,264.2,22.66,13.6,7.3,4.7,14.1,5.4,none
+92530,"Lake Elsinore, Riverside County",Riverside,65157,False,406,284,556,272,0.0,387,830.5,132.5,7.51,7.7,4.0,5.5,11.8,5.4,none
+95640,"near Ione, Amador County",Amador,17253,False,406,257,598,341,0.0,401,685.8,87.1,7.62,4.8,3.9,6.3,11.8,7.0,none
+94133,"San Francisco, San Francisco County",San Francisco,23426,False,408,169,690,521,0.024,397,605.3,354.9,38.67,3.1,44.8,5.8,13.2,6.5,none
+95210,"Stockton, San Joaquin County",San Joaquin,49612,False,408,301,519,218,0.0,385,843.9,173.6,25.38,6.1,6.6,6.6,14.8,6.3,none
+95901,"near Marysville, Yuba County",Yuba,33472,False,409,305,529,224,0.0,384,1081.9,204.3,46.31,7.1,9.2,7.6,12.2,6.7,none
+92173,"San Diego, San Diego County",San Diego,25862,False,410,262,589,327,0.0,390,779.9,256.7,47.16,12.1,10.5,4.8,14.1,5.7,none
+92394,"Victorville, San Bernardino County",San Bernardino,43881,False,410,268,589,321,0.0,409,898.6,114.1,10.96,7.3,3.3,5.5,12.4,5.2,none
+93215,"Delano, Kern County",Kern,54845,False,410,268,626,358,0.0,419,673.2,131.0,27.33,9.3,4.2,5.6,15.0,5.8,none
+95623,"near Diamond Springs, El Dorado County",El Dorado,2849,False,410,267,614,347,0.0,398,1067.8,105.9,9.51,0.8,1.9,7.2,11.6,7.5,none
+92082,"Valley Center, San Diego County",San Diego,22159,False,414,269,586,317,0.0,403,733.8,95.4,12.51,10.1,2.0,6.0,11.3,6.5,none
+93960,"near Soledad, Monterey County",Monterey,27190,False,416,256,613,357,0.004,437,756.4,91.5,18.87,10.7,1.8,4.9,12.5,5.1,none
+95346,"Sierra Village, Tuolumne County",Tuolumne,819,True,418,149,891,742,0.034,679,786.7,133.6,52.45,0.2,11.4,5.6,10.1,6.7,none
+95445,"near Anchor Bay, Mendocino County",Mendocino,5715,False,418,251,664,413,0.004,438,1482.2,227.0,177.06,7.6,2.5,7.9,13.2,8.7,none
+91755,"Monterey Park, Los Angeles County",Los Angeles,29122,False,420,229,654,426,0.004,389,540.4,288.3,38.6,5.8,12.7,5.3,17.0,6.3,none
+92676,"near Williams Canyon, Orange County",Orange,1759,False,423,257,644,387,0.002,441,1136.6,126.9,8.07,4.8,1.4,5.6,10.7,6.1,none
+93532,"Elizabeth Lake, Los Angeles County",Los Angeles,1802,False,423,230,646,416,0.004,472,698.1,66.7,4.77,2.9,1.2,5.9,10.6,5.7,none
+90301,"Inglewood, Los Angeles County",Los Angeles,36641,False,425,273,600,327,0.0,406,729.6,284.5,36.98,8.4,12.1,5.6,15.1,5.7,none
+95388,"Winton, Merced County",Merced,16473,False,425,299,596,297,0.0,423,843.8,140.3,43.75,10.5,5.6,6.0,13.2,6.0,none
+92399,"Yucaipa, San Bernardino County",San Bernardino,54680,False,426,320,550,230,0.0,413,940.5,166.2,9.54,5.7,6.4,6.1,11.0,6.3,none
+94124,"San Francisco, San Francisco County",San Francisco,33440,False,426,265,616,351,0.0,402,833.4,353.5,34.07,5.3,17.4,6.0,14.5,5.9,none
+95240,"Lodi, San Joaquin County",San Joaquin,53176,False,426,343,534,191,0.0,415,919.7,177.8,25.14,6.8,7.3,6.9,12.4,6.6,none
+95605,"West Sacramento, Yolo County",Yolo,13339,False,428,292,607,315,0.002,410,993.2,329.2,33.62,8.9,10.6,6.9,12.3,6.3,none
+90716,"Hawaiian Gardens, Los Angeles County",Los Angeles,13691,False,431,241,695,454,0.0,411,526.7,286.4,32.13,13.9,9.3,4.8,14.0,5.2,none
+93905,"Salinas, Monterey County",Monterey,66317,False,431,266,663,397,0.002,421,590.1,214.6,43.76,15.7,5.1,5.2,13.6,5.3,none
+92376,"Rialto, San Bernardino County",San Bernardino,90613,False,433,331,548,217,0.0,417,876.4,222.2,13.88,10.0,5.4,5.1,13.2,5.5,none
+93460,"Santa Ynez, Santa Barbara County",Santa Barbara,8195,False,434,264,662,398,0.0,446,945.4,132.5,16.94,6.5,4.0,6.7,11.4,7.4,none
+96019,"Shasta Lake, Shasta County",Shasta,9298,False,434,278,639,361,0.0,416,1135.9,290.6,62.48,6.6,5.8,9.2,13.0,8.0,none
+92551,"Moreno Valley, Riverside County",Riverside,42815,False,436,310,592,282,0.0,445,718.5,177.5,10.51,11.1,4.6,4.6,12.3,4.8,none
+95482,"Ukiah, Mendocino County",Mendocino,32943,False,437,297,593,296,0.0,425,827.2,305.8,36.11,8.4,11.2,7.5,12.4,7.2,none
+90089,"Los Angeles, Los Angeles County",Los Angeles,4632,False,440,133,942,809,0.054,530,859.3,294.8,41.01,2.6,41.2,4.3,5.9,2.3,none
+93271,"near Three Rivers, Tulare County",Tulare,2538,False,440,267,650,384,0.0,455,1178.2,57.7,21.19,3.2,1.4,6.3,11.1,7.4,none
+92595,"Wildomar, Riverside County",Riverside,30593,False,442,314,594,280,0.0,422,730.4,139.6,8.47,7.9,4.3,5.7,11.6,5.9,none
+94603,"Oakland, Alameda County",Alameda,32892,False,442,308,613,305,0.0,424,935.8,355.2,37.33,9.5,11.3,5.5,13.8,5.1,none
+93728,"Fresno, Fresno County",Fresno,19155,False,443,299,658,359,0.002,429,1160.2,317.8,66.51,5.7,10.2,7.0,13.8,6.7,none
+90806,"Long Beach, Los Angeles County",Los Angeles,41299,False,444,334,578,244,0.0,420,768.8,265.5,30.99,10.1,9.4,5.5,14.0,5.3,none
+93463,"Solvang, Santa Barbara County",Santa Barbara,6632,False,444,271,676,405,0.0,470,713.1,135.2,17.32,7.0,7.0,6.3,11.2,7.6,none
+95501,"Eureka, Humboldt County",Humboldt,23732,False,444,297,633,336,0.0,412,1270.8,358.9,132.72,6.3,11.6,8.0,11.6,6.9,none
+90020,"Los Angeles, Los Angeles County",Los Angeles,46709,False,448,278,715,437,0.002,430,494.2,313.9,43.31,13.8,19.1,4.1,12.1,4.2,none
+96035,"Proberta, Tehama County",Tehama,4048,False,449,268,712,445,0.0,449,1043.9,205.6,29.25,3.6,0.0,8.6,14.1,8.2,none
+90802,"Long Beach, Los Angeles County",Los Angeles,40641,False,450,303,595,292,0.0,432,983.3,225.0,25.91,9.2,15.2,4.4,9.7,4.1,none
+90810,"Long Beach, Los Angeles County",Los Angeles,35833,False,450,313,606,293,0.0,428,832.4,272.4,32.5,8.7,10.5,5.1,14.4,5.6,none
+92249,"Heber, Imperial County",Imperial,8272,False,450,219,724,505,0.014,483,927.0,184.3,36.17,10.9,2.6,4.7,14.7,5.8,none
+95301,"Atwater, Merced County",Merced,42623,False,452,329,615,286,0.0,456,759.9,154.1,51.08,9.0,7.0,6.7,13.0,6.4,none
+92683,"Westminster, Orange County",Orange,83236,False,454,293,628,335,0.0,434,653.5,265.2,24.43,6.6,7.9,6.0,15.8,6.9,none
+93409,"near California Polytechnic State University, San Luis Obispo County",San Luis Obispo,2952,True,454,197,830,633,0.026,407,0.0,282.2,51.94,,,7.7,16.6,8.0,none
+94612,"Oakland, Alameda County",Alameda,12283,False,454,208,758,550,0.01,457,710.5,394.9,43.04,4.1,48.8,5.0,11.9,5.4,none
+95340,"Merced, Merced County",Merced,36020,False,454,336,614,278,0.0,427,1083.4,158.5,65.39,5.1,8.8,6.8,12.6,6.5,none
+92310,San Bernardino County,San Bernardino,8445,False,455,143,952,809,0.048,689,143.4,261.6,0.0,3.5,1.1,2.3,3.5,1.5,hot
+96007,"Anderson, Shasta County",Shasta,27540,False,455,312,630,318,0.0,435,1068.2,303.2,48.67,7.0,7.5,8.5,12.5,7.8,none
+94515,"Calistoga, Napa County",Napa,6568,False,456,237,752,515,0.006,495,680.7,183.9,32.11,11.5,4.9,6.6,12.3,7.4,none
+91205,"Glendale, Los Angeles County",Los Angeles,37168,False,457,318,641,323,0.0,444,706.2,296.1,40.62,7.2,17.3,7.0,12.4,6.5,none
+90262,"Lynwood, Los Angeles County",Los Angeles,63195,False,458,307,656,349,0.0,431,770.8,299.1,39.23,13.6,7.0,4.9,14.2,5.1,none
+92359,"Mentone, San Bernardino County",San Bernardino,10249,False,458,291,684,393,0.0,479,1008.6,170.6,9.59,3.6,5.9,5.8,11.0,5.8,none
+95695,"Woodland, Yolo County",Yolo,39019,False,458,349,586,237,0.0,426,1012.7,176.9,23.03,6.4,8.2,6.2,11.7,6.5,none
+94601,"Oakland, Alameda County",Alameda,54643,False,459,303,638,335,0.0,436,713.6,373.7,40.41,10.7,14.1,5.5,13.5,5.4,none
+91605,"Los Angeles, Los Angeles County",Los Angeles,54730,False,460,345,608,263,0.0,439,748.0,257.6,35.17,11.8,10.1,5.4,12.6,5.2,none
+92509,"Jurupa Valley, Riverside County",Riverside,81182,False,460,344,624,280,0.0,448,793.9,223.6,14.7,11.8,4.1,5.1,12.6,5.5,none
+92624,"Dana Point, Orange County",Orange,5766,False,460,279,713,435,0.0,478,912.7,153.1,10.75,5.3,7.0,5.4,10.5,6.4,none
+90805,"Long Beach, Los Angeles County",Los Angeles,90054,False,461,339,613,274,0.0,440,852.0,289.8,35.4,11.4,8.5,5.2,13.7,5.1,none
+92055,San Diego County,San Diego,40415,False,461,199,828,629,0.01,377,29632.0,142.8,14.34,1.9,2.0,1.3,1.3,0.9,none
+90019,"Los Angeles, Los Angeles County",Los Angeles,58395,False,462,333,678,345,0.0,447,625.1,305.4,41.63,12.6,12.5,5.0,13.2,5.1,none
+95823,"Sacramento, Sacramento County",Sacramento,83673,False,462,322,604,282,0.0,433,820.3,297.1,29.03,6.2,9.6,6.7,14.4,6.2,none
+93614,"Coarsegold, Madera County",Madera,12501,False,463,326,673,347,0.0,486,915.8,114.2,25.46,5.0,0.7,7.8,12.4,8.3,none
+92843,"Garden Grove, Orange County",Orange,49092,False,464,309,650,341,0.0,459,601.9,271.2,24.19,9.9,8.5,5.1,14.9,5.8,none
+90015,"Los Angeles, Los Angeles County",Los Angeles,24673,False,466,262,701,439,0.0,464,851.4,336.1,45.81,10.9,24.3,4.4,10.8,4.2,hot
+96062,Shasta County,Shasta,2302,False,466,288,676,388,0.0,482,1426.5,161.6,40.74,5.3,2.3,7.8,12.2,8.1,none
+90016,"Los Angeles, Los Angeles County",Los Angeles,40364,False,468,350,630,280,0.0,443,947.1,306.7,41.21,9.7,11.7,5.1,13.4,5.1,none
+92236,"Coachella, Riverside County",Riverside,43222,False,469,309,670,361,0.0,498,620.3,186.8,9.94,10.2,4.6,4.2,12.8,4.8,none
+95659,"near East Nicolaus, Sutter County",Sutter,2339,False,469,302,697,395,0.0,462,2018.8,177.3,28.26,3.5,1.8,7.2,11.9,7.8,none
+90028,"Los Angeles, Los Angeles County",Los Angeles,31549,False,470,254,709,456,0.004,463,721.5,315.7,43.2,12.5,27.5,4.3,8.6,3.9,none
+92253,"La Quinta, Riverside County",Riverside,31718,False,470,320,638,318,0.0,488,579.3,201.4,8.9,5.6,4.2,6.8,13.2,8.0,none
+95497,"Sea Ranch, Sonoma County",Sonoma,937,True,470,192,829,637,0.024,581,384.2,161.4,200.57,1.8,6.8,8.2,14.0,10.6,none
+91950,"National City, San Diego County",San Diego,61732,False,471,316,670,354,0.0,442,716.7,347.6,56.67,12.1,10.8,5.1,14.1,5.9,none
+93309,"Bakersfield, Kern County",Kern,64647,False,472,372,604,232,0.0,453,922.0,245.2,37.51,7.7,8.9,6.7,12.9,6.4,none
+95945,"near Grass Valley, Nevada County",Nevada,30647,False,473,290,716,426,0.0,450,755.7,151.4,44.33,4.3,7.8,8.5,12.4,8.6,none
+91103,"Pasadena, Los Angeles County",Los Angeles,27466,False,474,343,615,272,0.0,461,746.3,255.8,34.93,8.5,10.5,5.6,14.0,5.8,none
+95703,"near Meadow Vista, Placer County",Placer,3816,False,474,285,699,414,0.004,514,951.3,172.8,22.89,7.8,4.8,6.6,10.8,7.3,none
+95903,Yuba County,Yuba,5880,False,474,267,744,477,0.002,476,682.6,54.5,6.8,8.8,1.9,2.2,2.7,1.3,none
+92211,"Palm Desert, Riverside County",Riverside,26780,False,475,298,703,405,0.0,499,576.3,246.6,10.0,4.3,3.3,7.9,13.9,10.3,none
+93536,"Lancaster, Los Angeles County",Los Angeles,70741,False,476,303,668,365,0.0,469,820.6,106.9,7.33,3.4,4.5,5.4,11.2,5.2,none
+95380,"Turlock, Stanislaus County",Stanislaus,45002,False,476,369,612,243,0.0,466,950.5,187.7,35.53,6.5,8.6,6.7,12.0,6.4,none
+92243,"El Centro, Imperial County",Imperial,46554,False,477,313,660,347,0.002,477,811.2,195.4,36.47,5.2,5.8,6.0,15.8,7.0,none
+93306,"Bakersfield, Kern County",Kern,70906,False,478,373,606,233,0.0,467,882.0,227.8,36.41,7.0,7.4,6.7,13.9,6.5,none
+90222,"Compton, Los Angeles County",Los Angeles,26839,False,479,328,630,302,0.0,458,947.5,286.8,37.74,9.0,10.2,5.0,13.9,5.0,none
+91303,"Los Angeles, Los Angeles County",Los Angeles,31991,False,480,296,692,396,0.0,487,665.4,211.8,24.4,14.1,6.6,4.7,11.3,4.5,none
+92028,"Fallbrook, San Diego County",San Diego,48802,False,480,372,612,240,0.0,481,750.6,144.1,14.59,8.8,3.9,6.2,11.5,6.7,none
+93308,"near Oildale, Kern County",Kern,58718,False,480,359,644,285,0.0,454,1039.7,246.1,37.89,4.8,8.6,8.0,12.2,6.8,none
+93551,"Palmdale, Los Angeles County",Los Angeles,60275,False,480,318,659,341,0.0,471,910.2,110.1,7.91,5.6,2.6,4.9,11.3,5.1,none
+95446,"Guerneville, Sonoma County",Sonoma,3473,False,480,295,704,409,0.006,468,1330.3,126.2,34.38,5.0,5.1,6.7,11.4,7.2,none
+93022,"Oak View, Ventura County",Ventura,8446,False,481,330,670,340,0.0,489,1023.7,136.7,9.37,3.3,2.7,6.1,11.1,6.3,none
+95528,"near Hydesville, Humboldt County",Humboldt,4141,False,482,291,726,435,0.0,480,1721.9,137.6,108.97,4.6,2.5,7.7,11.4,7.1,none
+92054,"Oceanside, San Diego County",San Diego,38005,False,483,310,670,360,0.0,451,752.6,238.3,27.41,14.4,6.4,5.7,10.5,5.6,none
+92804,"Anaheim, Orange County",Orange,70628,False,484,357,611,254,0.0,465,728.2,281.1,28.51,10.6,8.3,5.6,13.8,6.0,none
+94520,"Concord, Contra Costa County",Contra Costa,38239,False,484,331,665,334,0.0,460,817.9,275.6,23.31,11.5,10.3,5.0,11.1,5.0,none
+94590,"Vallejo, Solano County",Solano,34570,False,484,357,636,279,0.0,452,923.5,294.8,30.62,7.3,9.1,6.4,13.5,6.2,none
+92587,"Menifee, Riverside County",Riverside,15222,False,486,347,670,323,0.0,494,641.2,128.3,7.97,5.4,3.6,6.2,11.4,6.3,none
+92397,"Wrightwood, San Bernardino County",San Bernardino,5287,False,488,279,743,464,0.0,500,135.8,62.8,4.89,2.2,2.2,6.2,10.6,6.7,none
+94103,"San Francisco, San Francisco County",San Francisco,32057,False,488,213,788,575,0.012,474,924.6,388.7,40.31,5.2,51.9,3.8,9.3,4.4,none
+95220,"near Collierville, San Joaquin County",San Joaquin,10318,False,488,341,674,333,0.0,496,906.3,159.8,21.85,8.5,1.5,6.9,11.8,6.9,none
+95692,"near Wheatland, Yuba County",Yuba,4495,False,488,274,693,420,0.004,475,1427.6,176.3,29.85,3.5,6.0,7.2,11.2,6.5,none
+90723,"Paramount, Los Angeles County",Los Angeles,52050,False,489,307,708,401,0.0,473,771.3,303.9,37.84,15.2,5.5,4.7,13.4,4.9,none
+95361,"Oakdale, Stanislaus County",Stanislaus,35195,False,490,366,637,271,0.0,492,866.5,149.1,22.33,5.9,6.1,6.9,11.1,6.8,none
+92025,"Escondido, San Diego County",San Diego,52872,False,497,328,684,356,0.0,485,746.5,275.3,35.58,14.2,6.4,6.0,11.6,5.8,none
+92093,"San Diego, San Diego County",San Diego,11134,False,498,157,1025,868,0.042,303,7229.6,367.7,46.17,2.7,28.5,1.9,1.4,0.8,none
+92571,"Perris, Riverside County",Riverside,61407,False,498,360,635,275,0.0,501,645.2,180.6,11.41,11.6,4.3,4.3,12.0,4.5,none
+93625,"near Fowler, Fresno County",Fresno,11535,False,498,308,729,421,0.0,484,1347.4,276.9,66.56,6.7,5.4,6.3,14.6,6.8,none
+91766,"Pomona, Los Angeles County",Los Angeles,75176,False,500,360,673,313,0.0,493,679.9,255.5,22.79,13.1,6.3,4.5,13.1,4.9,none
+94704,"Berkeley, Alameda County",Alameda,24607,False,501,210,829,619,0.01,497,960.9,337.9,36.88,3.7,53.6,3.6,5.5,2.7,none
+93609,"Caruthers, Fresno County",Fresno,5071,False,502,301,740,439,0.002,519,1197.6,197.1,50.79,6.6,1.5,6.6,14.1,6.8,none
+95075,"near Tres Pinos, San Benito County",San Benito,4201,False,506,308,738,430,0.0,491,1217.2,51.9,13.31,0.9,2.0,4.9,9.7,5.4,none
+96148,"Tahoe Vista, Placer County",Placer,1240,False,507,208,837,629,0.01,561,1235.3,270.5,0.84,2.3,0.0,4.6,8.9,4.9,none
+95231,"French Camp, San Joaquin County",San Joaquin,6109,False,508,211,812,601,0.014,284,3259.7,184.9,25.37,8.3,6.8,4.7,10.7,4.6,none
+93101,"Santa Barbara, Santa Barbara County",Santa Barbara,31428,False,511,327,734,407,0.0,518,640.7,270.2,24.56,10.1,13.1,5.4,10.3,5.3,none
+95821,"Arden-Arcade, Sacramento County",Sacramento,34678,False,511,349,708,359,0.0,490,794.8,332.1,29.87,4.9,10.4,8.0,12.5,7.1,none
+91764,"Ontario, San Bernardino County",San Bernardino,55762,False,515,408,658,250,0.0,512,945.4,243.7,18.74,10.8,4.6,4.9,12.2,5.1,none
+95658,"near Newcastle, Placer County",Placer,2863,False,515,299,776,477,0.002,504,1141.1,192.6,19.39,3.3,8.6,6.0,10.3,6.7,none
+95222,"Angels, Calaveras County",Calaveras,4480,False,516,299,799,500,0.0,569,857.8,173.6,44.49,0.5,5.2,8.3,12.9,8.9,none
+90304,"Lennox, Los Angeles County",Los Angeles,22001,False,518,346,722,376,0.002,503,632.6,287.0,36.78,11.9,7.8,4.9,14.2,5.2,none
+92582,"San Jacinto, Riverside County",Riverside,14047,False,520,339,711,372,0.002,525,1118.6,141.3,10.75,5.5,2.0,4.8,11.5,4.9,none
+91406,"Los Angeles, Los Angeles County",Los Angeles,56821,False,521,401,665,264,0.0,502,794.9,263.6,32.95,11.0,8.6,5.4,12.3,5.2,none
+95453,"Lakeport, Lake County",Lake,10014,False,521,341,795,454,0.0,524,970.5,286.6,124.26,3.3,6.8,8.6,13.4,8.5,none
+93436,"Lompoc, Santa Barbara County",Santa Barbara,56055,False,522,419,644,225,0.0,505,780.7,163.3,31.22,8.3,6.4,6.4,12.2,6.4,none
+96141,"near Tahoma, Placer County",Placer,577,True,524,213,801,588,0.012,554,1910.4,258.9,8.01,2.6,0.0,5.4,10.1,6.6,none
+92501,"Riverside, Riverside County",Riverside,18677,False,525,378,690,312,0.0,508,1072.2,259.3,16.18,9.6,5.5,5.0,11.5,5.1,none
+93221,"near Exeter, Tulare County",Tulare,16204,False,526,375,707,332,0.0,507,1128.6,184.3,54.45,5.6,6.7,6.8,12.4,6.8,none
+95324,"Hilmar-Irwin, Merced County",Merced,8672,False,528,346,746,400,0.0,535,870.1,157.4,33.52,4.6,4.2,8.3,11.6,7.1,none
+91352,"Los Angeles, Los Angeles County",Los Angeles,47052,False,529,412,673,261,0.0,517,737.3,250.1,34.66,10.9,6.7,5.5,13.6,5.7,none
+91606,"Los Angeles, Los Angeles County",Los Angeles,38452,False,530,393,703,310,0.0,513,823.6,270.7,36.73,11.0,8.5,5.5,12.2,5.4,none
+95111,"San Jose, Santa Clara County",Santa Clara,55613,False,530,370,704,334,0.0,516,594.0,252.3,17.87,8.5,9.1,4.5,13.7,5.0,none
+95693,"Wilton, Sacramento County",Sacramento,9428,False,532,312,735,423,0.0,547,719.7,94.6,10.04,2.4,2.7,6.3,11.1,6.8,none
+95006,"Boulder Creek, Santa Cruz County",Santa Cruz,9959,False,533,304,773,469,0.004,523,991.3,91.5,8.28,2.2,1.9,5.3,9.3,5.6,none
+92354,"Loma Linda, San Bernardino County",San Bernardino,30517,False,536,390,713,323,0.0,515,829.4,224.5,13.2,7.5,8.5,4.6,11.2,5.4,none
+95531,"near Crescent City, Del Norte County",Del Norte,26083,False,536,385,709,324,0.0,509,1097.9,213.8,120.33,5.5,8.4,7.4,11.3,6.8,none
+95828,"Florin, Sacramento County",Sacramento,58324,False,537,395,680,285,0.0,510,805.8,294.6,28.21,7.4,6.9,6.4,14.1,6.2,none
+95963,"near Orland, Glenn County",Glenn,19779,False,538,402,724,322,0.0,539,770.6,175.9,42.86,8.1,4.1,7.5,12.8,7.2,none
+91331,"Los Angeles, Los Angeles County",Los Angeles,90004,False,540,411,699,288,0.0,526,683.6,245.6,33.11,8.3,8.2,5.1,14.7,5.6,none
+95334,"Livingston, Merced County",Merced,18050,False,540,381,744,363,0.0,542,774.4,167.5,44.35,6.9,5.8,5.7,14.3,6.0,none
+95655,"Mather, Sacramento County",Sacramento,4901,False,540,233,827,594,0.018,354,2286.6,220.0,17.83,2.1,13.8,4.6,9.3,4.5,none
+95370,"Phoenix Lake, Tuolumne County",Tuolumne,31086,False,542,338,777,439,0.0,546,937.0,217.1,76.79,4.7,6.1,8.2,12.4,8.3,none
+90305,"Inglewood, Los Angeles County",Los Angeles,14708,False,543,364,763,399,0.0,540,896.8,282.9,37.64,5.5,8.1,5.2,15.3,5.7,none
+90680,"Stanton, Orange County",Orange,35175,False,544,401,691,290,0.0,529,721.4,272.6,27.34,9.6,6.2,5.5,14.3,6.1,none
+92503,"Riverside, Riverside County",Riverside,81125,False,544,421,682,261,0.0,527,832.7,221.3,14.58,10.2,3.4,5.0,12.4,5.4,none
+93036,"Oxnard, Ventura County",Ventura,47670,False,544,351,743,392,0.0,536,702.6,211.2,16.01,11.9,4.2,4.6,12.0,5.1,none
+94801,"Richmond, Contra Costa County",Contra Costa,34307,False,544,372,747,375,0.0,528,696.4,326.9,38.6,9.9,11.8,5.3,13.2,5.3,none
+95315,"Delhi, Merced County",Merced,15244,False,544,392,742,350,0.0,559,969.2,168.2,39.5,9.6,3.3,5.4,12.7,5.6,none
+91770,"Rosemead, Los Angeles County",Los Angeles,57095,False,545,308,794,486,0.0,506,606.0,293.6,38.51,6.4,7.0,5.4,16.8,6.2,none
+92083,"Vista, San Diego County",San Diego,25186,False,546,357,764,407,0.0,511,905.7,225.4,27.85,14.0,5.2,4.6,10.0,4.6,none
+95694,"Winters, Yolo County",Yolo,9234,False,547,340,747,407,0.0,521,652.9,123.3,13.77,6.3,7.7,5.0,10.7,5.7,none
+95959,"near Nevada City, Nevada County",Nevada,15422,False,547,358,795,437,0.0,570,862.0,121.2,49.09,5.4,3.5,7.6,11.9,8.1,none
+95465,"near Occidental, Sonoma County",Sonoma,1757,False,549,355,778,423,0.0,563,1525.5,125.7,32.66,4.0,1.6,6.3,10.8,7.3,none
+92346,"Highland, San Bernardino County",San Bernardino,49813,False,552,428,704,276,0.0,545,815.6,186.5,10.92,6.5,3.0,5.7,12.3,5.9,none
+93274,"Tulare, Tulare County",Tulare,78838,False,552,426,696,270,0.0,531,1042.1,210.8,58.59,10.4,3.8,6.2,12.6,6.0,none
+95386,"Waterford, Stanislaus County",Stanislaus,13335,False,552,412,715,303,0.0,557,926.9,139.5,20.68,6.0,2.9,6.4,11.0,6.0,none
+95350,"Modesto, Stanislaus County",Stanislaus,57784,False,553,423,687,264,0.0,520,1025.6,220.8,29.86,4.4,7.3,7.0,12.1,6.9,none
+91405,"Los Angeles, Los Angeles County",Los Angeles,53577,False,554,418,693,275,0.0,534,669.9,254.7,33.16,8.5,12.4,5.5,12.3,5.1,none
+93705,"Fresno, Fresno County",Fresno,33938,False,554,390,728,338,0.0,522,940.2,309.6,61.31,5.3,8.7,7.1,13.8,6.5,none
+90012,"Los Angeles, Los Angeles County",Los Angeles,30184,False,556,346,796,450,0.0,549,579.0,343.2,46.56,10.0,17.8,4.8,12.5,5.2,none
+92407,"San Bernardino, San Bernardino County",San Bernardino,83873,False,556,437,706,269,0.0,556,861.2,181.6,11.54,8.6,3.0,4.9,11.3,4.9,none
+94963,"San Geronimo, Marin County",Marin,3898,False,559,326,793,467,0.0,605,900.5,110.5,17.74,2.4,4.7,5.8,10.7,7.0,none
+91204,"Glendale, Los Angeles County",Los Angeles,15516,False,560,400,751,351,0.0,543,900.5,305.8,41.83,8.3,11.5,5.9,11.7,5.6,none
+95991,"Yuba City, Sutter County",Sutter,40899,False,560,419,726,307,0.0,532,979.6,196.9,45.13,6.8,5.7,7.1,12.4,6.6,none
+93555,"Ridgecrest, Kern County",Kern,33601,False,561,368,724,356,0.0,548,931.1,224.9,11.38,3.7,6.5,6.3,10.8,6.1,hot
+95204,"Stockton, San Joaquin County",San Joaquin,31785,False,561,437,710,273,0.0,533,1039.2,174.0,24.87,2.9,7.0,6.1,12.3,6.2,none
+91752,"Jurupa Valley, Riverside County",Riverside,35102,False,562,411,705,294,0.0,568,736.6,222.8,15.22,10.8,4.3,4.7,12.2,5.2,none
+93041,"Port Hueneme, Ventura County",Ventura,25507,False,562,388,742,354,0.0,586,669.5,165.3,12.67,7.2,4.8,5.4,11.6,5.6,none
+90401,"Santa Monica, Los Angeles County",Los Angeles,5600,False,563,278,879,601,0.008,587,1018.8,262.5,34.35,3.5,27.9,3.9,8.2,4.3,none
+91401,"Los Angeles, Los Angeles County",Los Angeles,38931,False,563,409,728,319,0.0,537,742.4,270.1,35.21,11.0,9.7,5.6,11.2,5.2,none
+94565,"Pittsburg, Contra Costa County",Contra Costa,102648,False,563,443,701,258,0.0,552,659.7,193.9,14.94,7.7,6.8,5.0,12.5,5.1,none
+90280,"South Gate, Los Angeles County",Los Angeles,93573,False,564,399,766,367,0.0,541,648.2,297.7,39.78,12.8,7.7,4.4,13.8,5.1,none
+95838,"Sacramento, Sacramento County",Sacramento,36841,False,566,431,738,307,0.0,553,1069.6,327.5,31.9,8.2,6.0,6.3,12.8,5.6,none
+91042,"Los Angeles, Los Angeles County",Los Angeles,26066,False,568,422,726,304,0.0,544,620.2,192.8,27.73,6.8,9.5,6.4,11.7,6.1,none
+92555,"Moreno Valley, Riverside County",Riverside,44730,False,568,433,714,281,0.0,555,941.7,186.7,11.01,7.1,3.5,4.5,12.0,4.9,none
+94109,"San Francisco, San Francisco County",San Francisco,46433,False,568,258,888,630,0.008,538,800.2,365.2,39.65,4.0,50.9,4.0,8.7,4.7,none
+92027,"Escondido, San Diego County",San Diego,49955,False,570,426,733,307,0.0,558,857.8,233.9,30.61,10.6,6.7,5.5,11.4,5.6,none
+91763,"Montclair, San Bernardino County",San Bernardino,37986,False,575,426,730,304,0.0,566,737.9,243.2,20.55,9.3,5.2,5.2,13.3,5.7,none
+94505,"Discovery Bay, Contra Costa County",Contra Costa,15328,False,580,361,814,453,0.0,576,596.4,92.2,9.32,5.7,2.2,5.4,10.4,5.8,none
+95949,"near Alta Sierra, Nevada County",Nevada,25126,False,580,387,818,431,0.0,588,818.2,128.4,28.99,4.5,1.7,7.6,11.9,8.2,none
+92802,"Anaheim, Orange County",Orange,47299,False,581,439,724,285,0.0,565,718.2,287.6,27.62,10.3,6.2,5.5,13.5,5.8,none
+94589,"Vallejo, Solano County",Solano,33597,False,581,416,751,336,0.0,550,741.5,277.4,29.09,8.9,7.9,5.2,13.7,5.8,none
+93923,"near Carmel-by-the-Sea, Monterey County",Monterey,7357,False,582,399,804,405,0.0,598,963.5,139.4,38.51,3.0,7.4,6.0,11.5,8.3,none
+94561,"Oakley, Contra Costa County",Contra Costa,47294,False,582,385,773,388,0.0,551,778.9,113.8,8.43,4.3,4.9,4.7,10.3,4.7,none
+95942,"Forest Ranch, Butte County",Butte,2188,False,582,290,909,619,0.0,738,928.8,135.4,37.25,3.6,0.0,7.0,10.8,7.3,none
+93427,"near Buellton, Santa Barbara County",Santa Barbara,6876,False,584,386,772,386,0.0,584,1100.8,112.2,16.47,5.4,1.3,5.2,10.1,5.8,none
+94940,"near Point Reyes Station, Marin County",Marin,2817,False,584,344,825,481,0.0,575,1158.8,63.5,14.39,1.1,0.2,4.9,9.0,5.7,none
+95540,"Fortuna, Humboldt County",Humboldt,14726,False,584,408,789,381,0.0,562,1185.2,236.0,105.18,4.8,4.8,8.1,11.9,7.5,none
+95005,"Ben Lomond, Santa Cruz County",Santa Cruz,8235,False,587,394,787,393,0.002,599,802.9,102.8,13.23,5.6,4.1,5.1,9.0,5.5,none
+92505,"Riverside, Riverside County",Riverside,53177,False,588,445,741,296,0.0,571,818.3,225.4,14.83,10.2,3.2,4.9,11.9,5.2,none
+93955,"Seaside, Monterey County",Monterey,32955,False,590,390,811,421,0.0,591,709.2,216.3,55.47,12.2,6.0,5.5,11.9,5.5,none
+94607,"Oakland, Alameda County",Alameda,31076,False,590,351,843,492,0.0,567,844.5,399.1,43.76,4.0,29.3,4.8,12.0,5.0,none
+91746,"La Puente, Los Angeles County",Los Angeles,32976,False,592,412,787,376,0.0,585,707.9,265.1,31.83,10.8,6.1,4.3,14.2,5.4,none
+91306,"Los Angeles, Los Angeles County",Los Angeles,44963,False,593,459,711,252,0.0,580,639.6,214.7,25.36,9.3,6.2,5.4,13.1,5.5,none
+92504,"Riverside, Riverside County",Riverside,72350,False,593,484,725,241,0.0,572,911.7,227.5,14.74,7.7,4.7,5.2,11.9,5.7,none
+92324,"Colton, San Bernardino County",San Bernardino,56021,False,594,457,753,296,0.0,578,824.4,246.2,15.17,8.3,5.3,4.8,12.6,5.4,none
+95348,"Merced, Merced County",Merced,36119,False,594,445,765,320,0.0,577,883.0,154.8,57.53,7.9,7.0,5.6,11.6,5.4,none
+95603,"Auburn, Placer County",Placer,30696,False,594,442,742,300,0.0,593,782.3,188.4,21.91,5.2,4.2,7.5,11.6,7.7,none
+96094,"near Carrick, Siskiyou County",Siskiyou,7407,False,594,421,768,347,0.0,596,1009.5,284.7,68.86,5.7,4.6,8.1,12.8,8.0,none
+92223,"Beaumont, Riverside County",Riverside,66448,False,595,448,736,288,0.0,601,725.7,179.8,10.7,5.3,4.1,5.6,12.1,6.1,none
+90302,"Inglewood, Los Angeles County",Los Angeles,28680,False,596,405,816,411,0.0,590,785.5,282.1,37.26,11.2,7.0,4.8,12.9,4.7,none
+95451,"near Kelseyville, Lake County",Lake,15216,False,597,379,856,477,0.0,609,700.8,192.0,99.52,4.8,2.1,8.7,13.7,8.4,none
+91502,"Burbank, Los Angeles County",Los Angeles,9296,False,598,380,817,437,0.0,579,878.1,299.5,40.65,5.2,16.0,5.8,11.0,5.9,none
+92507,"Riverside, Riverside County",Riverside,69115,False,598,462,738,276,0.0,564,936.6,245.1,15.09,10.1,6.6,4.4,9.5,4.1,none
+92801,"Anaheim, Orange County",Orange,59067,False,600,429,768,339,0.0,574,740.8,297.7,30.04,11.6,6.2,5.1,13.0,5.5,none
+95358,"West Modesto, Stanislaus County",Stanislaus,31751,False,600,459,753,294,0.0,603,793.4,207.5,29.48,8.9,3.1,6.2,12.8,6.2,none
+93726,"Fresno, Fresno County",Fresno,49220,False,602,439,782,343,0.0,560,934.3,322.4,59.68,6.8,8.1,6.9,13.1,6.3,none
+95320,"Escalon, San Joaquin County",San Joaquin,13586,False,602,453,756,303,0.0,618,839.1,157.1,20.36,5.4,3.3,6.6,11.1,6.4,none
+92841,"Garden Grove, Orange County",Orange,28893,False,604,425,766,341,0.0,592,623.0,265.1,25.54,7.5,6.4,5.5,14.6,6.1,none
+90260,"Lawndale, Los Angeles County",Los Angeles,30781,False,605,457,803,346,0.0,607,794.5,279.5,34.52,11.1,6.1,5.0,12.8,5.0,none
+92706,"Santa Ana, Orange County",Orange,31334,False,605,432,806,374,0.0,583,564.2,284.9,24.99,12.3,6.5,4.8,12.8,5.4,none
+95327,"near Chinese Camp, Tuolumne County",Tuolumne,7634,False,605,369,850,481,0.0,629,817.3,176.2,58.23,9.0,1.4,7.2,11.9,7.0,none
+92313,"Grand Terrace, San Bernardino County",San Bernardino,14344,False,606,454,773,319,0.0,600,939.9,241.8,14.65,7.2,4.5,5.5,11.3,5.9,none
+95832,"Sacramento, Sacramento County",Sacramento,10343,False,606,418,824,407,0.0,617,840.1,280.9,27.75,6.0,6.3,5.9,13.6,5.6,none
+94533,"Fairfield, Solano County",Solano,80956,False,609,493,721,228,0.0,573,752.4,216.0,18.41,7.3,6.2,5.6,12.4,5.6,none
+91767,"Pomona, Los Angeles County",Los Angeles,47561,False,610,483,722,239,0.0,582,721.6,245.9,21.85,7.8,7.8,4.9,13.0,5.2,none
+92084,"Vista, San Diego County",San Diego,58618,False,610,472,752,280,0.0,589,822.8,204.8,25.4,10.4,4.5,5.7,11.0,5.9,none
+92096,"San Marcos, San Diego County",San Diego,9019,False,610,165,1218,1053,0.028,758,1483.1,230.9,30.31,3.8,0.0,,,,none
+95713,"near Colfax, Placer County",Placer,6327,False,610,427,790,363,0.0,630,919.5,170.0,25.08,4.9,4.3,6.8,10.7,7.0,none
+96114,"Janesville, Lassen County",Lassen,2910,False,611,358,846,488,0.0,652,1033.1,152.4,66.97,3.0,3.2,7.8,11.4,7.3,none
+95469,"Potter Valley, Mendocino County",Mendocino,1593,False,612,390,882,492,0.0,693,1230.7,205.4,40.07,3.3,0.0,7.4,11.9,7.6,none
+95722,"Meadow Vista, Placer County",Placer,4561,False,612,421,803,382,0.0,641,909.2,133.8,15.91,3.7,1.5,6.2,10.5,7.0,none
+95490,"Willits, Mendocino County",Mendocino,14461,False,613,417,833,416,0.0,604,763.6,209.3,36.07,4.4,6.8,7.8,12.0,7.3,none
+90602,"Whittier, Los Angeles County",Los Angeles,26675,False,615,470,779,309,0.0,606,689.8,260.5,31.57,9.3,9.2,4.5,12.8,5.1,none
+95917,"near Biggs, Butte County",Butte,3774,False,615,390,838,448,0.002,646,1097.3,174.6,44.21,5.2,5.6,6.3,10.9,6.3,none
+95304,"near Tracy, San Joaquin County",San Joaquin,28037,False,616,455,779,324,0.0,602,991.2,137.3,17.28,6.7,2.8,5.0,10.2,5.1,none
+92866,"Orange, Orange County",Orange,17369,False,618,422,805,383,0.0,595,804.8,291.1,25.31,9.6,9.0,5.3,10.5,5.4,none
+95363,"Patterson, Stanislaus County",Stanislaus,31832,False,618,458,763,305,0.0,624,780.6,122.2,18.01,4.4,4.1,5.2,12.1,5.5,none
+95602,"near North Auburn, Placer County",Placer,15307,False,618,461,786,325,0.0,637,680.6,141.5,19.62,3.5,4.6,7.0,11.5,7.9,none
+95046,"San Martin, Santa Clara County",Santa Clara,9657,False,620,388,853,465,0.0,659,684.5,140.7,18.81,8.2,2.7,5.0,11.8,5.9,none
+92316,"Bloomington, San Bernardino County",San Bernardino,38177,False,622,466,798,332,0.0,613,865.0,239.5,14.99,9.2,2.1,4.7,12.6,5.4,none
+96022,"near Cottonwood, Tehama County",Tehama,12361,False,622,419,847,428,0.0,619,1039.8,221.2,33.37,4.6,2.7,7.9,11.8,7.5,none
+94606,"Oakland, Alameda County",Alameda,45450,False,625,385,845,460,0.0,597,579.9,384.9,42.05,7.4,19.1,5.0,12.6,5.0,none
+91762,"Ontario, San Bernardino County",San Bernardino,61877,False,626,504,749,245,0.0,622,813.4,235.6,18.67,9.2,4.6,4.8,12.2,5.3,none
+96130,"near Johnstonville, Lassen County",Lassen,20036,False,628,469,806,337,0.0,611,1033.1,165.2,75.89,5.9,8.1,6.0,9.7,5.4,none
+93662,"Selma, Fresno County",Fresno,29970,False,629,428,818,390,0.0,616,963.4,269.4,70.35,8.5,4.5,5.7,14.0,6.4,none
+92557,"Moreno Valley, Riverside County",Riverside,56698,False,630,484,767,283,0.0,614,826.7,206.8,12.43,7.7,2.4,4.9,12.2,5.2,none
+95672,"near Cameron Park, El Dorado County",El Dorado,4723,False,632,401,838,437,0.0,634,655.9,102.9,8.1,4.3,1.2,5.4,9.7,6.1,none
+91335,"Los Angeles, Los Angeles County",Los Angeles,77738,False,634,517,733,216,0.0,610,724.6,235.7,28.45,8.5,7.5,5.4,12.4,5.5,none
+95326,"Hughson, Stanislaus County",Stanislaus,9183,False,634,485,809,324,0.0,648,751.6,190.5,29.81,7.1,6.5,6.2,11.0,6.4,none
+93454,"Santa Maria, Santa Barbara County",Santa Barbara,43606,False,635,487,799,312,0.0,620,899.4,293.7,66.46,10.0,6.7,5.9,12.4,6.1,none
+95842,"Foothill Farms, Sacramento County",Sacramento,33537,False,635,474,802,328,0.0,615,923.9,315.6,27.44,4.5,7.9,7.2,11.5,5.9,none
+95307,"Ceres, Stanislaus County",Stanislaus,49415,False,636,501,773,272,0.0,644,737.6,205.5,31.39,7.0,5.3,6.2,12.7,6.0,none
+91384,"Castaic, Los Angeles County",Los Angeles,27592,False,640,419,846,427,0.0,635,880.1,93.5,12.55,5.8,2.4,4.0,9.2,4.0,none
+94111,"San Francisco, San Francisco County",San Francisco,3473,False,640,320,944,624,0.006,657,629.6,374.3,39.92,1.3,34.4,5.1,11.4,6.4,none
+94574,"near St. Helena, Napa County",Napa,8131,False,640,472,813,341,0.0,661,782.5,128.6,16.72,3.4,4.6,5.6,11.0,6.9,none
+91343,"Los Angeles, Los Angeles County",Los Angeles,61323,False,641,509,793,284,0.0,625,642.9,248.9,31.68,9.9,8.0,4.9,12.6,5.0,none
+95841,"North Highlands, Sacramento County",Sacramento,20639,False,641,450,825,375,0.0,608,998.7,325.2,28.14,5.9,9.2,6.3,10.4,5.8,none
+93725,"Fresno, Fresno County",Fresno,23242,False,643,447,845,399,0.0,633,1062.8,301.5,64.66,9.2,2.9,5.7,14.0,6.1,none
+93230,"Hanford, Kings County",Kings,69432,False,644,509,787,278,0.0,612,822.4,186.3,51.58,6.0,7.4,6.3,12.2,6.2,none
+95467,"Hidden Valley Lake, Lake County",Lake,3605,False,644,403,933,530,0.0,734,762.6,103.1,45.81,5.7,1.9,6.6,10.8,6.6,none
+91411,"Los Angeles, Los Angeles County",Los Angeles,23878,False,645,450,843,393,0.0,626,945.8,278.6,35.07,10.2,7.2,5.0,10.9,4.7,none
+95383,"near Mi-Wuk Village, Tuolumne County",Tuolumne,2696,False,646,364,960,596,0.002,719,1136.2,192.6,72.4,7.2,0.0,6.5,11.1,7.5,none
+92584,"Menifee, Riverside County",Riverside,51548,False,647,480,799,319,0.0,627,868.0,147.7,9.97,5.6,3.2,4.6,10.1,5.0,none
+90804,"Long Beach, Los Angeles County",Los Angeles,37311,False,649,496,771,275,0.0,623,820.8,250.5,27.55,9.0,8.6,4.8,10.8,4.3,none
+93446,"El Paso de Robles (Paso Robles), San Luis Obispo County",San Luis Obispo,49530,False,650,515,795,280,0.0,651,773.3,162.5,30.92,8.8,3.4,6.3,10.8,6.5,none
+92562,"Murrieta, Riverside County",Riverside,69548,False,651,490,804,314,0.0,631,788.7,146.7,9.39,4.5,3.7,5.0,10.3,5.5,none
+94508,"Angwin, Napa County",Napa,4540,False,653,418,873,455,0.0,674,1011.7,97.3,11.55,3.0,0.9,4.5,8.4,4.9,none
+90740,"Seal Beach, Orange County",Orange,22807,False,654,485,823,338,0.0,638,650.7,246.0,25.09,1.9,10.3,6.0,13.1,8.5,none
+95116,"San Jose, Santa Clara County",Santa Clara,51578,False,654,481,823,342,0.0,621,559.8,311.0,21.97,7.7,9.5,4.5,13.8,5.2,none
+95683,"Rancho Murieta, Sacramento County",Sacramento,7416,False,654,422,861,439,0.0,708,797.2,143.2,11.02,1.0,3.6,5.5,10.6,7.1,none
+96140,"Carnelian Bay, Placer County",Placer,1480,False,654,351,931,580,0.0,684,905.1,215.4,1.07,0.9,0.0,4.0,8.0,5.3,none
+90717,"Lomita, Los Angeles County",Los Angeles,20225,False,656,516,796,280,0.0,653,919.5,216.3,26.43,7.3,5.2,5.2,12.0,5.5,none
+93430,"Cayucos, San Luis Obispo County",San Luis Obispo,4913,False,656,409,880,471,0.0,662,1363.2,163.2,28.21,2.5,0.5,6.5,11.0,7.6,none
+95379,"near Tuolumne City, Tuolumne County",Tuolumne,5739,False,656,392,959,567,0.0,724,1114.9,193.8,78.13,5.0,5.5,6.3,10.3,6.4,none
+91304,"Los Angeles, Los Angeles County",Los Angeles,53873,False,658,526,779,253,0.0,645,616.4,190.1,22.01,8.8,6.8,4.9,11.6,5.2,none
+90250,"Hawthorne, Los Angeles County",Los Angeles,98573,False,660,521,792,271,0.0,639,712.7,282.4,35.95,9.9,7.9,4.9,12.9,4.8,none
+92532,"Canyon Lake, Riverside County",Riverside,29065,False,661,424,841,417,0.0,650,846.8,139.7,8.53,4.5,1.5,4.5,10.4,4.5,none
+90640,"Montebello, Los Angeles County",Los Angeles,63320,False,662,489,857,368,0.0,655,587.9,296.2,38.58,10.6,7.7,4.4,14.0,5.5,none
+92203,"Indio, Riverside County",Riverside,31579,False,662,446,864,418,0.0,677,523.6,221.2,9.84,6.4,2.9,5.9,12.0,6.9,none
+92629,"Dana Point, Orange County",Orange,17589,False,662,457,858,401,0.0,632,867.0,137.0,9.11,3.6,1.7,5.1,10.3,6.3,none
+92707,"Santa Ana, Orange County",Orange,53510,False,662,472,843,371,0.0,654,659.5,259.0,20.93,12.5,4.0,4.0,12.2,4.8,none
+92832,"Fullerton, Orange County",Orange,22696,False,662,456,893,437,0.0,656,694.3,296.9,29.77,11.5,7.1,4.9,11.7,5.2,none
+95012,"Prunedale, Monterey County",Monterey,13772,False,662,375,913,538,0.0,664,1128.6,259.1,57.04,10.9,2.3,4.9,12.4,5.3,none
+91201,"Glendale, Los Angeles County",Los Angeles,22271,False,664,464,869,405,0.0,642,688.8,286.1,39.17,5.5,10.3,7.1,11.8,6.5,none
+95376,"Tracy, San Joaquin County",San Joaquin,54420,False,664,528,788,260,0.0,658,745.7,154.4,18.8,6.7,4.2,5.2,11.5,5.2,none
+95825,"Arden-Arcade, Sacramento County",Sacramento,28782,False,664,519,811,292,0.0,636,916.5,329.4,30.28,6.7,7.8,6.7,11.1,6.2,none
+93451,"near Whitley Gardens, San Luis Obispo County",San Luis Obispo,3109,False,665,403,891,488,0.0,667,1328.9,114.7,23.21,1.7,1.9,5.4,10.0,5.4,none
+96001,"Redding, Shasta County",Shasta,32983,False,668,486,868,382,0.0,640,996.4,359.5,64.68,5.3,8.2,7.5,11.5,7.3,none
+94531,"Antioch, Contra Costa County",Contra Costa,45381,False,670,483,866,383,0.0,647,698.0,131.5,9.69,4.1,2.7,4.6,12.1,4.9,none
+90710,"Los Angeles, Los Angeles County",Los Angeles,28618,False,672,529,800,271,0.0,673,712.1,235.9,29.24,8.9,5.6,4.8,13.2,5.3,none
+92020,"El Cajon, San Diego County",San Diego,55398,False,672,510,837,327,0.0,643,835.2,311.8,48.43,6.5,8.1,7.3,11.7,6.5,none
+91345,"Los Angeles, Los Angeles County",Los Angeles,18714,False,674,512,813,301,0.0,665,738.8,251.0,32.63,9.7,5.7,4.8,13.1,5.6,none
+92065,"Ramona, San Diego County",San Diego,36175,False,674,440,874,434,0.0,671,728.7,110.0,16.15,4.8,1.1,6.2,10.3,6.0,none
+92617,"Irvine, Orange County",Orange,24017,False,675,286,1021,735,0.002,594,1049.9,225.6,16.42,4.1,12.6,2.4,3.7,1.7,none
+91702,"Azusa, Los Angeles County",Los Angeles,61847,False,678,551,820,269,0.0,669,767.8,231.8,25.59,9.1,7.1,4.1,11.8,4.5,none
+91325,"Los Angeles, Los Angeles County",Los Angeles,29186,False,680,506,820,314,0.0,666,778.9,221.8,27.65,7.9,8.2,4.8,10.9,5.0,none
+94038,"Moss Beach, San Mateo County",San Mateo,5600,False,680,403,931,528,0.0,729,929.6,157.0,12.28,1.0,4.6,4.7,9.9,5.7,none
+95076,"Watsonville, Santa Cruz County",Santa Cruz,80774,False,682,506,839,333,0.0,685,679.9,215.5,43.68,8.7,5.3,5.8,13.1,6.2,none
+96003,"Redding, Shasta County",Shasta,44495,False,682,500,863,363,0.0,660,861.1,310.8,67.92,6.2,6.9,7.8,11.8,7.6,none
+96067,"Mount Shasta, Siskiyou County",Siskiyou,7408,False,682,426,958,532,0.0,695,809.2,279.8,60.86,3.2,5.9,8.1,12.9,8.5,none
+92879,"Corona, Riverside County",Riverside,45776,False,683,526,840,314,0.0,691,691.4,241.2,15.99,10.0,3.6,4.7,11.8,5.1,none
+96002,"Redding, Shasta County",Shasta,35323,False,684,531,885,354,0.0,672,1029.9,350.0,68.26,7.9,5.4,7.3,11.4,7.2,none
+95928,"Chico, Butte County",Butte,32736,False,685,517,887,370,0.0,668,915.0,288.2,70.43,7.7,8.9,6.5,9.9,6.0,none
+91901,"Alpine, San Diego County",San Diego,16300,False,687,472,895,423,0.0,700,841.3,145.5,23.94,4.0,3.2,6.5,10.7,6.5,none
+92704,"Santa Ana, Orange County",Orange,87173,False,688,512,843,331,0.0,683,619.0,247.9,20.48,10.3,4.1,4.3,13.2,5.2,none
+95110,"San Jose, Santa Clara County",Santa Clara,23165,False,688,467,881,414,0.0,670,851.9,329.0,22.41,6.8,12.6,3.8,10.2,4.0,none
+92860,"Norco, Riverside County",Riverside,26824,False,689,553,823,270,0.0,686,753.1,201.2,13.14,6.7,3.0,5.5,11.1,5.8,none
+92805,"Anaheim, Orange County",Orange,79975,False,690,504,896,392,0.0,687,735.7,293.7,28.04,12.8,4.5,4.4,11.8,4.7,none
+95626,"Elverta, Sacramento County",Sacramento,10157,False,690,494,881,387,0.0,694,1171.7,265.8,26.98,3.7,3.0,7.2,11.3,6.8,none
+95002,"San Jose, Santa Clara County",Santa Clara,1542,False,691,370,1007,638,0.0,649,2196.3,341.8,22.4,2.5,1.7,4.6,13.2,5.4,none
+94559,"Napa, Napa County",Napa,27468,False,692,549,832,284,0.0,663,759.3,189.7,20.88,7.2,5.0,5.9,10.6,5.9,none
+91342,"Los Angeles, Los Angeles County",Los Angeles,87479,False,694,553,835,282,0.0,690,668.0,208.1,27.6,9.7,4.8,4.6,12.8,5.0,none
+91754,"Monterey Park, Los Angeles County",Los Angeles,32098,False,694,438,933,495,0.0,676,573.6,307.7,41.18,3.4,11.1,4.6,15.6,5.9,none
+94804,"Richmond, Contra Costa County",Contra Costa,47372,False,694,492,875,383,0.0,675,740.2,347.9,40.31,8.0,8.4,5.5,13.2,5.4,none
+91390,"near Santa Clarita, Los Angeles County",Los Angeles,16068,False,696,444,940,496,0.0,709,710.3,85.3,10.03,3.0,1.7,4.7,9.6,4.8,none
+93001,"near San Buenaventura (Ventura), Ventura County",Ventura,33725,False,697,519,826,307,0.0,713,664.4,207.5,15.33,6.5,5.2,5.5,11.0,5.7,none
+91932,"Imperial Beach, San Diego County",San Diego,25764,False,698,510,888,378,0.0,696,795.4,259.2,47.04,10.1,6.8,5.5,11.1,5.4,none
+93631,"near Kingsburg, Tulare County",Tulare,17010,False,698,521,913,392,0.0,704,794.0,243.5,68.38,6.5,7.9,6.2,11.9,6.5,none
+96150,"near South Lake Tahoe, El Dorado County",El Dorado,29477,False,698,494,843,349,0.0,723,699.1,224.4,18.83,8.4,5.3,5.5,10.0,5.6,none
+90701,"Artesia, Los Angeles County",Los Angeles,15889,False,699,506,901,395,0.0,718,913.0,300.1,34.5,8.7,4.5,4.8,13.4,5.5,none
+90247,"Gardena, Los Angeles County",Los Angeles,50721,False,700,533,843,310,0.0,680,773.1,290.7,37.51,8.7,5.9,4.7,14.1,5.4,none
+93924,"Carmel Valley Village, Monterey County",Monterey,6129,False,700,489,925,436,0.0,757,928.2,101.4,25.17,2.8,1.4,5.4,10.3,6.8,none
+95570,"near Trinidad, Humboldt County",Humboldt,2854,False,700,483,943,460,0.0,742,979.5,175.6,80.81,4.0,2.3,7.1,11.9,7.6,none
+91768,"Pomona, Los Angeles County",Los Angeles,33367,False,702,534,861,327,0.0,703,775.6,256.8,23.73,10.5,4.9,4.3,11.7,4.5,none
+91786,"Upland, San Bernardino County",San Bernardino,54224,False,702,591,814,223,0.0,697,848.2,230.7,18.65,8.7,5.0,4.6,10.5,5.1,none
+94134,"San Francisco, San Francisco County",San Francisco,41202,False,703,479,915,436,0.0,678,650.2,359.9,34.11,3.6,13.6,4.9,13.9,5.8,none
+91706,"Baldwin Park, Los Angeles County",Los Angeles,70136,False,705,514,862,348,0.0,710,695.4,263.9,31.88,8.7,4.1,4.6,14.6,5.3,none
+95242,"near Lodi, San Joaquin County",San Joaquin,26750,False,705,582,832,250,0.0,702,815.0,162.8,22.55,6.1,3.5,5.9,10.6,6.4,none
+95258,"Woodbridge, San Joaquin County",San Joaquin,5319,False,706,523,905,382,0.0,752,798.4,151.2,21.39,3.3,1.1,6.2,11.6,6.7,none
+92101,"San Diego, San Diego County",San Diego,50876,False,707,445,945,500,0.0,681,819.6,379.8,57.67,7.7,20.9,4.4,8.6,4.7,cold
+90742,"Huntington Beach, Orange County",Orange,873,True,708,311,1016,705,0.002,803,1890.9,229.6,22.54,0.0,2.9,4.3,9.4,5.8,none
+92591,"Temecula, Riverside County",Riverside,37791,False,708,544,867,323,0.0,717,654.5,154.1,11.02,7.6,3.0,4.6,9.9,5.0,none
+92675,"San Juan Capistrano, Orange County",Orange,35028,False,710,533,907,374,0.0,714,593.5,153.1,10.23,5.2,3.0,5.2,11.2,6.4,none
+90067,"Los Angeles, Los Angeles County",Los Angeles,3769,False,712,371,1074,703,0.004,705,550.5,270.5,35.5,0.2,19.1,5.7,11.6,8.1,none
+90745,"Carson, Los Angeles County",Los Angeles,57397,False,714,523,889,366,0.0,711,725.3,275.3,33.79,7.2,5.2,4.8,14.7,5.7,none
+95133,"San Jose, Santa Clara County",Santa Clara,25991,False,714,509,910,401,0.0,692,472.7,297.9,21.35,7.3,8.9,4.2,13.5,4.9,none
+91710,"Chino, San Bernardino County",San Bernardino,78049,False,715,577,825,248,0.0,716,804.2,235.0,19.05,6.6,4.0,5.1,12.5,5.8,none
+93066,"near Somis, Ventura County",Ventura,6235,False,716,504,924,420,0.0,726,361.7,138.3,11.55,6.0,1.8,5.4,11.2,6.4,none
+95827,"Rancho Cordova, Sacramento County",Sacramento,22287,False,716,572,868,296,0.0,722,724.2,310.3,27.46,8.1,6.8,6.2,11.3,5.9,none
+95817,"Sacramento, Sacramento County",Sacramento,18011,False,718,461,954,493,0.0,682,1175.0,349.5,33.82,5.7,11.3,4.9,9.2,4.7,none
+92374,"Redlands, San Bernardino County",San Bernardino,41826,False,721,564,871,307,0.0,720,843.4,207.5,12.07,6.8,3.2,4.7,10.3,5.1,none
+90621,"Buena Park, Orange County",Orange,34192,False,723,508,945,437,0.0,706,624.1,307.6,33.43,12.1,7.3,3.9,12.1,4.6,none
+91010,"Duarte, Los Angeles County",Los Angeles,28707,False,723,548,868,320,0.0,707,644.2,245.2,29.33,6.0,8.1,4.8,13.4,5.8,none
+92021,"Bostonia, San Diego County",San Diego,65801,False,723,572,853,281,0.0,701,792.3,279.7,43.38,7.1,7.3,6.8,11.4,6.1,none
+93901,"Salinas, Monterey County",Monterey,33168,False,724,551,885,334,0.0,733,745.7,232.5,49.0,8.8,7.3,5.2,11.6,5.7,none
+95503,"Eureka, Humboldt County",Humboldt,25139,False,724,510,928,418,0.0,715,854.4,331.9,119.64,5.3,5.8,8.1,12.0,7.6,none
+95811,"Sacramento, Sacramento County",Sacramento,11557,False,724,432,962,530,0.0,712,879.8,353.6,35.74,4.1,16.6,5.2,9.2,4.3,none
+91360,"Thousand Oaks, Ventura County",Ventura,42431,False,725,585,872,287,0.0,721,613.7,172.6,15.33,5.4,6.3,5.3,10.4,6.2,none
+94558,"Napa, Napa County",Napa,62600,False,726,589,851,262,0.0,699,630.5,166.2,18.08,5.3,5.2,6.0,11.0,6.5,none
+95336,"Manteca, San Joaquin County",San Joaquin,53833,False,726,591,864,273,0.0,735,738.3,196.7,26.63,4.6,4.4,6.4,12.3,6.6,none
+95023,"Hollister, San Benito County",San Benito,56341,False,727,555,887,332,0.0,727,634.2,101.7,22.99,6.3,3.4,4.8,11.2,5.3,none
+94305,"Stanford, Santa Clara County",Santa Clara,18662,False,728,391,1019,628,0.0,739,428.8,348.0,16.12,2.0,33.3,2.1,3.3,1.6,none
+91040,"Los Angeles, Los Angeles County",Los Angeles,21555,False,729,566,886,320,0.0,737,704.7,198.8,28.01,5.2,6.6,6.0,11.5,6.0,none
+95993,"Yuba City, Sutter County",Sutter,40690,False,729,546,937,391,0.0,730,673.4,177.2,41.5,5.1,4.5,6.7,13.0,6.8,none
+95357,"Modesto, Stanislaus County",Stanislaus,13172,False,730,550,907,357,0.0,746,959.2,197.6,27.43,5.4,1.0,6.2,11.6,6.1,none
+92662,"Newport Beach, Orange County",Orange,2294,False,731,421,1026,605,0.0,759,854.2,194.8,13.89,1.4,6.6,4.8,9.8,7.2,none
+92806,"Anaheim, Orange County",Orange,38934,False,731,558,915,357,0.0,725,865.3,299.1,27.31,11.5,5.0,4.2,10.7,4.7,none
+95064,"Santa Cruz, Santa Cruz County",Santa Cruz,9802,False,731,287,1201,914,0.008,754,410.3,140.7,19.43,2.0,14.0,1.7,2.2,1.0,none
+93433,"Grover Beach, San Luis Obispo County",San Luis Obispo,12600,False,736,518,982,464,0.0,756,867.0,304.7,64.58,10.0,2.6,6.9,11.3,6.5,none
+95019,"Watsonville, Santa Cruz County",Santa Cruz,7587,False,736,481,1003,522,0.0,731,499.9,223.2,43.81,7.7,10.4,4.5,12.4,5.3,none
+95212,"Stockton, San Joaquin County",San Joaquin,22135,False,736,526,925,399,0.0,747,872.7,182.2,26.53,6.0,3.9,4.7,12.2,5.1,none
+93944,"Monterey, Monterey County",Monterey,2945,False,738,227,1355,1128,0.006,767,759.1,180.7,48.8,0.0,23.0,1.8,1.5,1.0,none
+90706,"Bellflower, Los Angeles County",Los Angeles,76819,False,744,616,890,274,0.0,741,780.1,307.0,36.59,8.9,6.1,5.0,12.9,5.0,none
+95316,"near Denair, Stanislaus County",Stanislaus,14674,False,745,583,924,341,0.0,764,1006.3,169.6,30.56,5.5,1.6,6.0,10.2,6.1,none
+91744,"Valinda, Los Angeles County",Los Angeles,74105,False,746,575,892,317,0.0,744,649.4,249.7,28.47,9.6,4.0,4.2,13.7,5.1,none
+93003,"San Buenaventura (Ventura), Ventura County",Ventura,50748,False,746,566,896,330,0.0,751,690.9,218.9,16.17,5.4,5.6,5.6,10.8,6.0,none
+90032,"Los Angeles, Los Angeles County",Los Angeles,43030,False,747,587,925,338,0.0,745,594.1,293.4,40.2,8.8,8.0,4.4,13.6,5.3,none
+94019,"Half Moon Bay, San Mateo County",San Mateo,12453,False,750,488,965,477,0.0,753,596.0,160.4,9.33,3.5,3.6,5.2,10.6,6.1,none
+91387,"Santa Clarita, Los Angeles County",Los Angeles,45677,False,754,584,905,321,0.0,765,643.3,141.9,17.39,7.7,3.4,4.4,10.1,4.3,none
+93740,"Fresno, Fresno County",Fresno,1716,False,754,271,1248,977,0.002,825,1594.7,312.1,55.0,6.2,7.6,2.3,1.9,1.0,none
+94513,"Brentwood, Contra Costa County",Contra Costa,69697,False,755,535,946,411,0.0,740,614.4,117.5,9.37,2.3,3.6,4.7,10.5,5.3,none
+92003,"Bonsall, San Diego County",San Diego,4724,False,758,503,1003,500,0.0,773,478.1,185.2,21.93,8.9,3.7,5.7,10.5,6.4,none
+92373,"Redlands, San Bernardino County",San Bernardino,34149,False,758,590,934,344,0.0,755,868.3,205.8,11.78,3.1,6.2,4.6,9.4,5.6,none
+93035,"Oxnard, Ventura County",Ventura,25552,False,758,569,971,402,0.0,768,654.2,182.6,13.79,6.3,1.5,5.0,11.5,5.8,none
+94806,"Richmond, Contra Costa County",Contra Costa,63338,False,758,584,915,331,0.0,736,718.3,313.0,34.78,7.4,8.3,4.8,13.0,5.2,none
+95122,"San Jose, Santa Clara County",Santa Clara,48706,False,758,535,935,400,0.0,728,555.0,288.8,20.42,7.3,5.7,4.4,14.2,5.1,none
+91324,"Los Angeles, Los Angeles County",Los Angeles,32905,False,760,652,880,228,0.0,749,761.1,206.2,25.29,7.6,5.6,4.7,11.2,5.1,none
+91340,"San Fernando, Los Angeles County",Los Angeles,43190,False,760,590,897,307,0.0,750,740.1,234.0,31.03,8.1,5.0,4.2,13.3,5.0,none
+91351,"Santa Clarita, Los Angeles County",Los Angeles,31697,False,762,576,909,333,0.0,769,712.0,127.9,15.88,5.0,3.1,4.5,10.6,4.6,none
+95820,"Sacramento, Sacramento County",Sacramento,33754,False,762,617,924,307,0.0,762,786.6,331.3,31.76,7.7,6.5,5.8,11.8,5.6,none
+93445,"Oceano, San Luis Obispo County",San Luis Obispo,6638,False,765,534,1006,473,0.0,799,760.0,283.5,60.91,7.8,2.8,7.0,12.3,6.7,none
+93637,"near Parkwood, Madera County",Madera,47922,False,765,597,926,329,0.0,760,734.4,206.7,47.01,5.5,5.1,6.1,13.0,6.2,none
+91708,"Chino, San Bernardino County",San Bernardino,19213,False,767,418,1072,654,0.0,792,472.9,212.2,15.27,9.4,6.6,3.2,8.3,3.0,none
+90660,"Pico Rivera, Los Angeles County",Los Angeles,61573,False,770,559,943,384,0.0,748,634.9,306.1,37.9,8.8,7.2,4.1,14.0,5.4,none
+94117,"San Francisco, San Francisco County",San Francisco,33693,False,770,417,1102,685,0.0,761,747.1,362.1,38.81,2.1,36.6,2.8,5.9,3.2,none
+95112,"San Jose, Santa Clara County",Santa Clara,54989,False,770,547,934,387,0.0,732,605.4,316.6,21.9,6.0,14.6,4.1,10.5,4.3,none
+95982,"near Sutter, Sutter County",Sutter,2863,False,770,538,1016,478,0.0,797,1007.6,125.3,31.69,2.9,2.4,5.7,9.4,5.7,none
+94018,"El Granada, San Mateo County",San Mateo,5806,False,771,434,1061,627,0.002,841,750.5,158.8,10.64,2.2,1.1,5.0,9.4,5.6,none
+91203,"Glendale, Los Angeles County",Los Angeles,17732,False,772,540,995,455,0.0,763,608.9,295.4,40.13,8.4,12.7,5.0,9.6,4.7,none
+95663,"near Penryn, Placer County",Placer,2757,False,773,537,978,441,0.0,772,1266.3,200.0,18.97,1.1,0.7,5.7,10.0,6.3,none
+92883,"Temescal Valley, Riverside County",Riverside,37054,False,775,590,964,374,0.0,782,495.3,167.4,10.31,4.1,4.2,4.8,11.1,5.3,none
+95632,"Galt, Sacramento County",Sacramento,29695,False,776,637,913,276,0.0,777,716.7,193.0,24.14,4.6,5.5,5.9,11.0,5.9,none
+91917,"near Jamul, San Diego County",San Diego,6675,False,778,476,1037,562,0.0,786,943.2,180.8,33.31,3.1,0.7,5.8,12.8,6.7,none
+94572,"Rodeo, Contra Costa County",Contra Costa,9516,False,778,547,1006,459,0.0,796,889.2,299.8,30.42,4.9,5.6,5.4,12.8,5.8,none
+95621,"Citrus Heights, Sacramento County",Sacramento,43219,False,778,628,949,321,0.0,783,833.2,311.6,26.45,7.3,4.1,6.6,10.6,6.4,none
+95356,"Modesto, Stanislaus County",Stanislaus,37713,False,779,655,903,248,0.0,775,773.7,211.6,28.05,4.6,5.0,6.1,11.6,6.4,none
+92627,"Costa Mesa, Orange County",Orange,59357,False,780,632,926,294,0.0,766,609.0,221.6,16.93,9.6,5.3,4.4,9.5,4.7,none
+96161,"Truckee, Nevada County",Nevada,19301,False,781,482,1081,599,0.0,779,480.7,401.3,1.25,7.1,2.9,4.2,7.8,4.6,none
+92661,"Newport Beach, Orange County",Orange,3464,False,782,445,1091,646,0.002,827,546.8,160.2,11.23,1.0,6.8,4.6,8.9,6.1,none
+95367,"Riverbank, Stanislaus County",Stanislaus,22019,False,782,637,939,302,0.0,785,813.9,189.3,24.81,4.9,2.8,5.7,11.7,5.7,none
+94585,"Suisun City, Solano County",Solano,27145,False,785,615,942,327,0.0,776,704.2,201.8,16.75,3.8,5.1,5.0,12.0,5.2,none
+91945,"Lemon Grove, San Diego County",San Diego,28977,False,786,624,963,339,0.0,771,975.4,335.2,54.19,8.2,5.6,5.5,11.9,5.7,none
+96145,"near Dollar Point, Placer County",Placer,3241,False,786,355,1104,749,0.0,698,1308.4,298.7,3.1,1.7,2.1,4.2,7.9,5.1,none
+93704,"Old Fig Garden, Fresno County",Fresno,32866,False,790,629,967,338,0.0,774,777.4,321.6,60.61,6.6,7.0,6.4,12.1,6.5,none
+95355,"Modesto, Stanislaus County",Stanislaus,61912,False,790,660,945,285,0.0,778,931.7,205.1,27.12,2.9,4.2,6.1,11.3,6.2,none
+93953,"Del Monte Forest, Monterey County",Monterey,3588,False,791,503,1130,627,0.0,824,644.7,159.9,43.78,2.5,8.1,5.5,11.2,7.9,none
+95441,"Geyserville, Sonoma County",Sonoma,3214,False,791,523,1046,523,0.0,812,1377.0,197.2,37.66,2.2,3.1,5.4,10.7,6.4,none
+92840,"Garden Grove, Orange County",Orange,54567,False,792,624,934,310,0.0,780,650.1,274.8,25.57,6.7,5.9,4.8,13.3,5.5,none
+94578,"San Leandro, Alameda County",Alameda,40775,False,792,609,964,355,0.0,770,587.8,360.2,35.72,7.9,8.4,5.2,12.9,5.2,none
+91321,"Santa Clarita, Los Angeles County",Los Angeles,39325,False,794,678,922,244,0.0,793,752.3,160.0,20.44,5.6,3.8,4.7,10.8,5.0,none
+90265,"Malibu, Los Angeles County",Los Angeles,13828,False,797,538,1038,500,0.0,800,568.9,99.5,9.97,1.2,1.7,4.8,9.7,5.9,none
+91776,"San Gabriel, Los Angeles County",Los Angeles,36749,False,798,572,1024,453,0.0,801,558.2,275.6,36.98,5.3,6.6,4.6,14.9,5.3,none
+95610,"Citrus Heights, Sacramento County",Sacramento,44148,False,799,677,948,271,0.0,791,869.5,297.4,24.33,6.2,5.0,6.3,9.9,5.9,none
+92882,"Corona, Riverside County",Riverside,72886,False,800,653,942,289,0.0,794,681.3,241.7,16.59,9.1,2.7,4.5,11.2,5.0,none
+93657,"Sanger, Fresno County",Fresno,32343,False,800,649,974,325,0.0,795,853.4,233.2,53.12,6.0,3.9,5.6,13.0,6.2,none
+95822,"Sacramento, Sacramento County",Sacramento,47065,False,801,653,942,289,0.0,784,780.0,310.6,30.61,5.0,7.5,5.4,12.5,5.9,none
+95442,"near Glen Ellen, Sonoma County",Sonoma,4826,False,806,590,1039,450,0.0,887,727.0,167.6,31.76,3.0,4.0,5.8,11.1,6.9,none
+90502,"West Carson, Los Angeles County",Los Angeles,18467,False,808,551,1079,528,0.0,806,796.5,272.9,33.95,5.1,7.8,4.2,12.8,5.2,none
+91748,"Rowland Heights, Los Angeles County",Los Angeles,42408,False,808,595,1014,419,0.0,807,529.6,256.8,27.33,6.8,4.1,4.3,14.6,5.3,none
+92651,"Laguna Beach, Orange County",Orange,22812,False,810,592,1017,425,0.0,790,557.7,138.8,8.55,1.7,2.9,4.9,10.0,6.4,none
+93103,"Santa Barbara, Santa Barbara County",Santa Barbara,15835,False,810,500,1126,627,0.0,833,586.8,264.2,23.9,11.7,3.4,4.4,10.1,5.3,none
+93727,"Fresno, Fresno County",Fresno,79475,False,810,657,963,306,0.0,781,851.8,291.3,57.81,6.0,9.2,5.1,11.5,5.3,none
+91362,"Thousand Oaks, Ventura County",Ventura,34757,False,811,665,992,328,0.0,820,521.8,168.2,15.22,4.8,5.8,4.8,10.0,5.6,none
+93612,"Clovis, Fresno County",Fresno,35672,False,811,647,1004,357,0.0,787,955.8,304.7,53.69,4.9,6.8,6.4,11.4,6.2,none
+93004,"San Buenaventura (Ventura), Ventura County",Ventura,32849,False,814,620,987,367,0.0,804,768.3,208.1,15.5,3.5,4.9,5.1,10.7,5.8,none
+93010,"Camarillo, Ventura County",Ventura,43915,False,816,654,968,314,0.0,808,646.7,190.6,15.0,3.7,6.0,4.9,10.5,5.8,none
+93906,"Salinas, Monterey County",Monterey,63064,False,816,612,1027,415,0.0,834,605.2,216.6,43.47,11.0,4.0,4.5,11.6,4.9,none
+94709,"Berkeley, Alameda County",Alameda,11923,False,816,474,1092,618,0.0,789,493.8,316.3,35.12,5.8,28.0,3.0,5.7,3.1,none
+94115,"San Francisco, San Francisco County",San Francisco,38734,False,820,433,1135,702,0.0,798,506.5,361.9,39.37,3.1,36.9,3.7,8.3,4.5,none
+94517,"Clayton, Contra Costa County",Contra Costa,12609,False,821,643,997,354,0.0,817,760.4,163.1,12.06,1.9,3.6,4.8,9.9,5.8,none
+90248,"Los Angeles, Los Angeles County",Los Angeles,6429,False,822,631,1066,435,0.0,837,576.4,290.1,36.14,8.5,5.0,4.4,13.8,5.4,none
+92179,"near Chula Vista, San Diego County",San Diego,3170,True,822,562,1065,503,0.0,811,3.3,161.3,32.95,,,5.3,12.7,6.0,none
+95020,"Gilroy, Santa Clara County",Santa Clara,65236,False,824,687,962,275,0.0,818,625.0,147.6,23.95,5.9,4.2,4.4,11.4,5.0,none
+95065,"near Pasatiempo, Santa Cruz County",Santa Cruz,13310,False,824,660,1040,380,0.0,821,646.0,192.0,26.51,6.7,4.9,5.6,10.2,6.4,none
+95209,"Stockton, San Joaquin County",San Joaquin,47563,False,826,708,970,262,0.0,814,724.7,168.8,23.44,3.8,3.5,5.3,12.0,5.6,none
+90249,"Gardena, Los Angeles County",Los Angeles,27016,False,828,645,1012,367,0.0,828,688.1,282.5,36.07,8.0,4.2,4.8,13.5,5.3,none
+94595,"Walnut Creek, Contra Costa County",Contra Costa,20475,False,828,619,1023,404,0.0,805,634.4,283.1,24.93,1.2,8.7,5.7,12.3,9.0,cold
+95673,"Rio Linda, Sacramento County",Sacramento,12302,False,829,662,1011,349,0.0,838,941.6,289.5,29.15,5.1,2.4,6.7,10.9,6.1,none
+91935,"Jamul, San Diego County",San Diego,7057,False,830,373,1119,747,0.004,743,1354.3,189.5,33.25,1.7,2.8,6.1,11.0,6.6,none
+94525,"Crockett, Contra Costa County",Contra Costa,3212,False,830,549,1084,535,0.0,852,1118.8,299.3,30.06,3.2,5.2,5.6,10.8,6.0,none
+91730,"Rancho Cucamonga, San Bernardino County",San Bernardino,74045,False,831,716,953,237,0.0,823,682.1,218.3,16.06,6.2,4.5,4.6,10.8,4.9,none
+93723,"near Biola, Fresno County",Fresno,15758,False,832,631,1046,415,0.0,836,950.1,247.4,51.8,5.9,4.0,5.4,12.1,5.7,none
+95608,"Carmichael, Sacramento County",Sacramento,66234,False,833,696,979,283,0.0,809,763.9,303.9,25.64,4.0,6.9,6.5,10.8,6.8,none
+95682,"Cameron Park, El Dorado County",El Dorado,31647,False,834,669,1018,349,0.0,830,604.8,159.2,12.7,2.7,2.7,5.8,10.1,6.4,none
+94112,"San Francisco, San Francisco County",San Francisco,80237,False,835,595,1031,436,0.0,802,581.2,342.0,33.04,4.3,13.7,4.2,12.4,5.2,none
+90746,"Carson, Los Angeles County",Los Angeles,27978,False,836,622,1043,422,0.0,829,733.3,283.2,35.4,4.9,4.2,4.9,14.6,5.7,none
+92688,"Rancho Santa Margarita, Orange County",Orange,42074,False,836,628,1031,403,0.0,819,492.9,155.6,9.61,5.1,4.4,4.0,8.9,4.3,none
+90027,"Los Angeles, Los Angeles County",Los Angeles,45914,False,837,627,1013,386,0.0,788,651.8,303.5,42.03,7.3,14.7,4.4,9.1,4.5,none
+92102,"San Diego, San Diego County",San Diego,41461,False,838,636,1055,419,0.0,815,627.6,375.8,58.36,11.1,7.9,4.6,11.1,4.7,none
+94105,"San Francisco, San Francisco County",San Francisco,14288,False,840,434,1190,756,0.002,864,481.4,393.6,40.93,3.0,36.5,2.1,5.3,2.4,none
+92691,"Mission Viejo, Orange County",Orange,41897,False,841,689,1006,317,0.0,826,552.0,180.2,11.67,3.7,4.1,5.2,10.6,6.0,none
+90026,"Los Angeles, Los Angeles County",Los Angeles,65285,False,842,638,1026,388,0.0,810,637.1,329.5,45.2,9.0,11.8,4.0,10.5,4.2,none
+93313,"Bakersfield, Kern County",Kern,57231,False,842,706,1021,315,0.0,849,779.6,226.1,36.09,8.9,3.3,4.6,11.5,4.7,none
+91761,"Ontario, San Bernardino County",San Bernardino,62908,False,844,727,992,265,0.0,840,701.7,240.1,18.05,7.7,2.7,4.3,11.7,4.9,none
+92040,"Lakeside, San Diego County",San Diego,42586,False,846,679,1032,353,0.0,843,887.3,254.3,38.81,5.3,4.9,6.4,10.4,6.1,none
+92592,"Temecula, Riverside County",Riverside,85420,False,848,658,1030,372,0.0,822,616.9,138.6,9.8,4.2,1.6,4.3,9.5,4.7,none
+94110,"San Francisco, San Francisco County",San Francisco,66440,False,850,528,1112,584,0.0,832,578.8,370.1,37.01,5.0,27.3,3.5,8.3,4.0,none
+92596,"French Valley, Riverside County",Riverside,31201,False,851,640,1037,397,0.0,845,509.7,140.8,9.88,4.9,1.6,4.2,9.7,4.5,none
+94605,"Oakland, Alameda County",Alameda,46830,False,853,647,1045,398,0.0,813,763.9,351.3,37.02,4.0,8.6,5.1,12.9,5.2,none
+95476,"Sonoma, Sonoma County",Sonoma,34924,False,854,698,1014,316,0.0,867,600.1,170.1,28.52,3.9,3.9,6.2,11.3,7.2,none
+91723,"Covina, Los Angeles County",Los Angeles,16118,False,855,684,1042,358,0.0,831,1044.5,261.9,28.35,7.6,3.2,4.0,11.1,4.4,none
+95620,"Dixon, Solano County",Solano,23606,False,855,724,1001,277,0.0,851,759.4,209.7,21.2,3.9,4.5,5.4,10.9,5.6,none
+91737,"Rancho Cucamonga, San Bernardino County",San Bernardino,19718,False,858,701,1032,331,0.0,873,542.6,198.0,14.82,5.4,3.1,4.9,11.2,5.6,none
+90732,"Los Angeles, Los Angeles County",Los Angeles,23673,False,860,705,1004,299,0.0,860,526.5,178.0,22.38,3.7,6.0,5.2,11.4,5.8,none
+92648,"Huntington Beach, Orange County",Orange,42362,False,861,733,998,265,0.0,850,595.3,204.7,17.39,6.0,5.4,4.8,9.9,5.5,none
+95425,"Cloverdale, Sonoma County",Sonoma,10149,False,862,579,1099,520,0.0,890,821.0,177.0,32.21,3.8,1.9,6.0,10.6,6.5,none
+94063,"North Fair Oaks, San Mateo County",San Mateo,36371,False,863,695,1034,339,0.0,839,614.5,376.1,22.74,8.1,9.3,4.0,9.9,4.3,cold
+95010,"Capitola, Santa Cruz County",Santa Cruz,11624,False,865,686,1091,405,0.0,868,604.8,213.9,33.62,4.6,6.0,6.3,11.0,6.7,none
+95436,"Forestville, Sonoma County",Sonoma,6361,False,865,492,1172,680,0.0,842,1397.5,189.6,44.72,2.8,1.3,5.7,10.2,6.5,none
+95670,"Rancho Cordova, Sacramento County",Sacramento,58135,False,865,735,993,258,0.0,847,776.8,298.4,24.65,4.2,6.8,5.8,10.6,5.8,none
+90670,"Santa Fe Springs, Los Angeles County",Los Angeles,20742,False,866,622,1070,448,0.0,874,661.5,311.3,37.66,5.4,6.3,4.6,14.0,5.6,none
+91722,"Covina, Los Angeles County",Los Angeles,38513,False,866,717,1009,292,0.0,863,749.4,250.7,28.12,8.2,4.2,4.0,11.9,4.7,none
+92612,"Irvine, Orange County",Orange,34557,False,866,663,1036,373,0.0,816,512.1,244.9,18.23,6.9,9.3,3.9,8.5,4.4,none
+93065,"Simi Valley, Ventura County",Ventura,67202,False,866,721,1015,294,0.0,859,592.7,150.4,15.96,5.0,2.7,4.9,10.2,5.3,none
+91330,"Los Angeles, Los Angeles County",Los Angeles,2647,False,867,297,1342,1045,0.006,1318,395.0,203.2,25.3,4.2,0.0,1.5,2.1,0.9,none
+90404,"Santa Monica, Los Angeles County",Los Angeles,25798,False,868,659,1048,389,0.0,844,739.0,262.8,34.28,4.9,11.7,4.3,9.4,4.6,none
+95961,"Olivehurst, Yuba County",Yuba,34038,False,868,727,1016,289,0.0,848,809.0,191.3,40.07,5.3,4.8,5.9,10.5,5.3,none
+91101,"Pasadena, Los Angeles County",Los Angeles,23872,False,870,641,1052,411,0.0,835,610.1,272.8,36.82,4.7,15.8,4.1,9.7,4.5,none
+95662,"Orangevale, Sacramento County",Sacramento,38658,False,870,721,1023,302,0.0,869,845.6,275.5,21.31,3.4,4.2,6.3,10.1,6.3,none
+91311,"Los Angeles, Los Angeles County",Los Angeles,40119,False,872,735,1031,296,0.0,871,619.1,187.0,22.62,5.9,4.9,4.6,10.9,5.2,none
+91911,"Chula Vista, San Diego County",San Diego,83169,False,872,689,1035,346,0.0,865,690.4,289.0,50.98,8.1,5.5,4.8,13.0,5.7,none
+91773,"San Dimas, Los Angeles County",Los Angeles,31333,False,876,760,1022,262,0.0,878,811.5,244.4,23.47,5.8,3.1,4.8,11.6,5.5,none
+95121,"San Jose, Santa Clara County",Santa Clara,35183,False,876,655,1065,410,0.0,862,476.9,267.0,19.11,4.3,6.3,3.9,13.6,5.0,none
+92508,"Riverside, Riverside County",Riverside,38485,False,877,710,1028,318,0.0,883,652.3,192.8,11.94,5.2,3.3,4.1,10.0,4.5,none
+92672,"San Clemente, Orange County",Orange,34384,False,878,700,1059,360,0.0,861,579.6,146.8,11.18,4.2,3.6,4.6,8.5,5.1,none
+92336,"Fontana, San Bernardino County",San Bernardino,96538,False,880,738,1031,293,0.0,866,737.7,202.2,13.46,5.9,2.2,3.7,10.7,4.3,none
+92337,"Fontana, San Bernardino County",San Bernardino,37090,False,880,728,1046,318,0.0,870,690.5,229.8,15.14,7.2,2.7,3.8,11.1,4.3,none
+92626,"Costa Mesa, Orange County",Orange,53325,False,880,731,1029,298,0.0,858,703.2,241.5,19.0,8.9,4.2,4.3,9.0,4.7,none
+92673,"San Clemente, Orange County",Orange,30823,False,880,641,1093,452,0.0,846,454.7,130.8,9.11,2.8,1.8,4.7,9.5,5.6,none
+94951,"Penngrove, Sonoma County",Sonoma,2310,False,880,541,1187,646,0.0,961,840.1,266.6,56.06,3.1,6.0,6.2,10.8,6.9,none
+95401,"Santa Rosa, Sonoma County",Sonoma,42545,False,880,705,1084,379,0.0,893,722.0,281.9,59.99,8.5,4.6,6.1,10.7,5.9,none
+92058,"Oceanside, San Diego County",San Diego,21721,False,881,664,1072,408,0.0,855,452.1,212.5,24.14,10.2,6.2,3.9,7.0,3.5,none
+95687,"Vacaville, Solano County",Solano,67975,False,881,761,1026,265,0.0,853,811.2,194.1,16.92,2.2,3.6,5.2,10.7,5.5,none
+91361,"Thousand Oaks, Ventura County",Ventura,15111,False,882,720,1047,327,0.0,886,555.0,162.4,14.83,4.1,2.5,5.2,10.3,6.4,none
+92114,"San Diego, San Diego County",San Diego,66848,False,882,707,1051,344,0.0,856,740.4,330.8,54.24,7.5,5.0,4.9,13.5,5.5,none
+93277,"Visalia, Tulare County",Tulare,57300,False,884,732,1065,333,0.0,875,909.4,234.0,66.46,5.0,4.1,6.0,11.5,6.2,none
+92606,"Irvine, Orange County",Orange,34361,False,887,699,1059,360,0.0,857,832.1,256.9,19.52,4.3,8.3,3.3,9.1,3.8,none
+93063,"Simi Valley, Ventura County",Ventura,55436,False,888,765,1025,260,0.0,880,682.2,166.6,19.03,4.2,3.1,5.1,10.4,5.5,none
+92881,"Corona, Riverside County",Riverside,28171,False,892,747,1048,301,0.0,895,613.1,219.0,14.16,5.0,4.7,4.3,10.6,4.9,none
+91750,"La Verne, Los Angeles County",Los Angeles,32568,False,896,767,1024,257,0.0,885,708.3,223.1,20.47,2.9,5.6,4.9,11.4,5.8,none
+92677,"Laguna Niguel, Orange County",Orange,64158,False,899,711,1079,368,0.0,872,505.6,156.3,9.95,3.7,2.4,4.7,9.9,5.7,none
+90501,"Torrance, Los Angeles County",Los Angeles,41787,False,900,751,1057,306,0.0,896,599.8,256.4,31.49,8.8,5.4,4.2,11.6,4.7,none
+91206,"Glendale, Los Angeles County",Los Angeles,31642,False,900,741,1064,323,0.0,882,579.3,275.9,37.83,5.3,8.3,5.8,11.0,5.8,none
+92692,"Mission Viejo, Orange County",Orange,54809,False,900,720,1066,346,0.0,884,575.3,169.4,10.78,3.7,2.3,4.8,10.2,5.9,none
+95661,"Roseville, Placer County",Placer,32589,False,900,771,1033,262,0.0,894,699.9,286.1,24.15,4.6,6.3,5.8,10.4,6.4,none
+91501,"Burbank, Los Angeles County",Los Angeles,21707,False,902,676,1078,402,0.0,854,533.9,280.1,38.44,3.9,12.8,5.6,10.0,5.3,none
+92057,"Oceanside, San Diego County",San Diego,61087,False,902,787,1030,243,0.0,876,655.7,189.2,22.03,6.4,3.2,5.1,10.5,5.5,none
+94577,"San Leandro, Alameda County",Alameda,46036,False,902,700,1092,392,0.0,877,640.2,351.0,36.25,4.5,10.3,4.7,12.3,5.3,none
+95691,"West Sacramento, Yolo County",Yolo,40031,False,902,744,1049,305,0.0,881,864.2,302.6,30.46,4.1,6.7,5.6,10.6,5.4,none
+94014,"Daly City, San Mateo County",San Mateo,45688,False,904,731,1084,353,0.0,879,620.1,332.3,31.13,5.7,8.7,4.0,12.5,5.0,none
+92563,"Murrieta, Riverside County",Riverside,90288,False,907,736,1078,342,0.0,891,619.8,154.5,10.73,4.3,1.7,4.1,9.6,4.5,none
+93012,"Camarillo, Ventura County",Ventura,38925,False,907,738,1061,323,0.0,897,624.6,175.8,14.16,2.7,3.8,4.9,10.2,5.9,none
+94579,"San Leandro, Alameda County",Alameda,23418,False,907,682,1164,482,0.0,911,632.9,333.8,33.93,4.4,7.2,4.8,13.3,5.5,none
+93907,"Prunedale, Monterey County",Monterey,19101,False,908,677,1126,449,0.0,920,623.4,228.0,46.99,5.5,1.5,6.4,12.9,6.5,none
+91104,"Pasadena, Los Angeles County",Los Angeles,34152,False,912,789,1043,254,0.0,898,619.3,237.7,32.12,6.4,7.0,4.6,11.0,5.0,none
+91350,"Santa Clarita, Los Angeles County",Los Angeles,41780,False,912,715,1094,379,0.0,905,625.0,119.2,14.89,3.4,2.3,4.2,9.4,4.4,none
+94947,"Novato, Marin County",Marin,21877,False,912,726,1122,396,0.0,922,682.8,228.3,39.49,5.2,6.0,5.8,10.7,6.4,none
+95060,"Santa Cruz, Santa Cruz County",Santa Cruz,40801,False,912,744,1104,360,0.0,888,602.1,194.5,27.26,3.8,8.1,5.1,9.2,5.4,none
+91701,"Rancho Cucamonga, San Bernardino County",San Bernardino,40275,False,914,772,1050,278,0.0,917,653.0,202.7,15.26,3.6,3.4,4.9,10.8,5.7,none
+91792,"West Covina, Los Angeles County",Los Angeles,33405,False,914,745,1067,322,0.0,904,558.4,241.1,25.94,6.2,4.4,3.9,13.2,4.7,none
+94591,"Vallejo, Solano County",Solano,59913,False,914,738,1069,331,0.0,889,705.1,278.6,27.4,4.9,4.6,5.1,12.9,5.8,none
+96073,"near Palo Cedro, Shasta County",Shasta,5213,False,914,704,1182,478,0.0,956,992.6,284.8,64.74,4.0,2.3,6.7,11.0,7.4,none
+91008,"Bradbury, Los Angeles County",Los Angeles,1041,False,916,717,1145,428,0.0,960,1030.2,210.9,25.15,1.3,3.8,3.8,10.9,4.8,none
+94519,"Concord, Contra Costa County",Contra Costa,21030,False,917,744,1108,364,0.0,925,679.2,246.8,20.21,3.9,4.8,5.4,10.9,5.6,none
+90056,"Ladera Heights, Los Angeles County",Los Angeles,7589,False,919,654,1199,545,0.0,966,609.9,298.0,38.91,5.5,5.4,4.6,13.7,5.8,none
+91355,"Santa Clarita, Los Angeles County",Los Angeles,29554,False,919,746,1080,334,0.0,919,553.9,140.3,18.14,3.0,5.0,4.5,9.6,4.9,none
+92506,"Riverside, Riverside County",Riverside,40222,False,919,763,1086,323,0.0,902,678.5,228.9,14.34,4.5,2.3,5.1,10.9,5.8,none
+95524,"near Arcata, Humboldt County",Humboldt,5305,False,919,605,1216,611,0.0,950,727.2,308.4,123.35,7.1,1.3,7.2,11.4,7.4,none
+90601,"Rose Hills, Los Angeles County",Los Angeles,30195,False,920,754,1075,321,0.0,912,848.4,269.9,32.83,5.4,5.1,4.1,12.3,5.0,none
+95127,"San Jose, Santa Clara County",Santa Clara,54929,False,920,727,1059,332,0.0,900,663.6,265.3,18.96,5.2,3.3,4.3,13.0,5.1,none
+94518,"Concord, Contra Costa County",Contra Costa,27023,False,921,776,1065,289,0.0,899,580.9,252.4,20.97,5.9,5.3,5.1,10.9,5.7,none
+95037,"Morgan Hill, Santa Clara County",Santa Clara,51474,False,921,716,1089,373,0.0,916,605.5,148.5,16.61,3.0,3.5,4.5,10.6,5.1,none
+95688,"Vacaville, Solano County",Solano,42442,False,921,784,1066,282,0.0,892,625.9,184.3,16.79,3.4,4.3,5.2,10.2,5.5,none
+95219,"Stockton, San Joaquin County",San Joaquin,31694,False,922,772,1065,293,0.0,908,726.5,165.3,22.53,2.5,3.0,5.0,11.2,5.4,none
+95407,"Santa Rosa, Sonoma County",Sonoma,41824,False,922,736,1144,409,0.0,945,772.0,277.5,58.76,8.0,3.5,5.6,11.2,5.3,none
+93292,"Visalia, Tulare County",Tulare,39384,False,923,742,1142,400,0.0,909,772.7,212.9,62.14,6.2,2.4,5.9,11.6,5.8,none
+94964,"near Corte Madera, Marin County",Marin,1694,True,923,254,1342,1088,0.006,1288,0.0,240.4,32.85,0.0,0.0,4.7,12.1,5.9,cold
+95448,"Healdsburg, Sonoma County",Sonoma,15299,False,923,707,1153,446,0.0,951,697.9,195.8,41.24,6.0,1.2,6.1,11.1,6.9,none
+93110,"Eastern Goleta Valley, Santa Barbara County",Santa Barbara,17886,False,924,680,1155,475,0.0,930,646.2,262.2,24.29,3.8,7.2,5.3,10.3,6.3,none
+90814,"Long Beach, Los Angeles County",Los Angeles,18762,False,926,735,1099,364,0.0,915,723.4,240.7,26.05,5.7,7.5,4.1,8.9,4.3,none
+93710,"Fresno, Fresno County",Fresno,30821,False,926,767,1078,311,0.0,906,810.8,317.5,55.52,5.6,6.8,5.9,10.8,5.9,none
+90650,"Norwalk, Los Angeles County",Los Angeles,101486,False,927,767,1122,355,0.0,923,673.2,320.8,38.1,9.0,4.6,4.1,12.7,4.8,none
+94535,"Fairfield, Solano County",Solano,3917,False,927,440,1236,796,0.002,688,1708.3,160.9,11.71,1.4,2.9,1.9,2.7,1.2,none
+90604,"South Whittier, Los Angeles County",Los Angeles,42257,False,928,770,1080,311,0.0,918,761.6,281.4,32.54,8.5,5.1,3.9,11.1,4.6,none
+91344,"Los Angeles, Los Angeles County",Los Angeles,52734,False,930,815,1064,249,0.0,910,601.3,229.0,29.37,5.9,6.4,4.8,11.1,5.3,none
+92679,"Coto de Caza, Orange County",Orange,31574,False,934,711,1150,439,0.0,903,548.2,141.2,8.55,2.6,1.1,4.0,8.9,4.7,none
+92251,"near Imperial, Imperial County",Imperial,31104,False,935,727,1139,413,0.0,976,765.7,169.2,30.8,3.9,2.2,4.5,11.7,4.8,none
+95330,"Lathrop, San Joaquin County",San Joaquin,26895,False,935,627,1116,489,0.002,932,796.0,191.5,25.54,5.1,0.9,4.5,11.6,4.6,none
+95403,"near Fulton, Sonoma County",Sonoma,44731,False,935,766,1115,349,0.0,944,747.3,278.4,58.55,5.8,6.8,5.7,10.5,5.9,none
+93064,"near Simi Valley, Ventura County",Ventura,5879,False,936,614,1164,550,0.0,943,859.3,141.4,16.01,1.5,0.3,3.4,9.6,3.9,none
+93013,"Carpinteria, Santa Barbara County",Santa Barbara,17962,False,937,708,1132,424,0.0,984,657.3,252.0,21.3,4.9,3.1,5.4,11.0,6.2,none
+94720,"Berkeley, Alameda County",Alameda,4485,False,940,517,1233,716,0.0,941,502.5,343.8,36.88,0.6,29.1,2.4,2.7,1.3,none
+95926,"Chico, Butte County",Butte,38530,False,940,765,1134,369,0.0,928,877.1,280.4,68.11,7.1,5.6,5.7,8.6,5.2,none
+91910,"Chula Vista, San Diego County",San Diego,81999,False,941,796,1095,299,0.0,937,699.6,307.2,52.84,8.0,6.2,4.6,12.1,5.5,none
+94521,"Concord, Contra Costa County",Contra Costa,38068,False,942,800,1061,261,0.0,942,727.4,207.7,16.23,2.8,4.1,4.7,10.4,5.5,none
+94702,"Berkeley, Alameda County",Alameda,17856,False,943,672,1161,489,0.0,913,650.8,361.3,40.38,2.2,17.7,4.4,9.9,4.8,none
+90631,"La Habra, Orange County",Orange,64183,False,944,812,1057,245,0.0,952,610.3,250.5,26.69,5.8,6.2,4.3,11.6,5.2,none
+92377,"Rialto, San Bernardino County",San Bernardino,15433,False,944,747,1118,371,0.0,953,555.6,210.4,13.72,4.5,1.0,4.5,11.8,5.1,none
+93245,"Lemoore, Kings County",Kings,37924,False,945,757,1118,361,0.0,929,741.9,145.9,43.25,6.0,2.6,5.2,10.0,4.8,none
+93402,"Los Osos, San Luis Obispo County",San Luis Obispo,14054,False,946,761,1136,375,0.0,954,750.4,189.6,34.2,4.6,2.8,5.9,10.4,6.7,none
+94619,"Oakland, Alameda County",Alameda,20273,False,946,710,1158,448,0.0,907,838.8,376.0,40.26,5.0,8.9,4.4,11.2,4.9,none
+90605,"South Whittier, Los Angeles County",Los Angeles,36828,False,948,765,1127,362,0.0,964,685.6,276.9,32.84,9.0,3.7,3.9,11.9,4.7,none
+91202,"Glendale, Los Angeles County",Los Angeles,20676,False,948,760,1111,351,0.0,927,593.4,289.7,39.43,4.8,9.9,5.5,10.2,5.6,none
+92026,"Escondido, San Diego County",San Diego,57231,False,950,820,1090,270,0.0,939,656.2,239.6,30.6,6.6,4.0,5.5,10.8,5.9,none
+92780,"Tustin, Orange County",Orange,59495,False,950,807,1088,281,0.0,947,628.2,277.8,22.79,7.6,4.7,4.4,11.1,4.9,none
+95648,"Lincoln, Placer County",Placer,57656,False,950,768,1105,337,0.0,967,613.7,199.6,21.34,2.9,2.1,6.1,11.0,7.2,none
+93636,"Bonadelle Ranchos, Madera County",Madera,10260,False,952,720,1165,445,0.0,987,579.0,225.3,38.24,4.3,2.3,6.8,11.8,6.8,none
+92630,"Lake Forest, Orange County",Orange,70232,False,953,799,1092,293,0.0,934,607.9,197.5,13.07,4.4,2.9,4.5,10.3,5.2,none
+94121,"San Francisco, San Francisco County",San Francisco,45640,False,954,657,1169,512,0.0,901,451.6,305.7,34.28,2.8,19.3,3.8,9.8,4.8,none
+94901,"San Rafael, Marin County",Marin,41535,False,954,783,1121,338,0.0,949,538.9,267.3,38.42,7.4,7.3,5.2,10.2,5.7,cold
+90065,"Los Angeles, Los Angeles County",Los Angeles,46244,False,956,790,1125,335,0.0,936,599.7,302.3,41.86,8.1,7.6,4.1,11.8,4.8,none
+91601,"Los Angeles, Los Angeles County",Los Angeles,36695,False,956,773,1133,360,0.0,921,702.2,287.4,38.61,8.2,9.0,3.8,8.2,3.6,none
+92019,"El Cajon, San Diego County",San Diego,44091,False,956,783,1112,329,0.0,958,700.7,261.6,42.25,4.0,6.4,6.3,10.5,6.2,none
+94564,"Pinole, Contra Costa County",Contra Costa,22883,False,957,730,1163,433,0.0,969,541.0,283.4,29.35,5.5,6.2,4.9,12.3,5.8,none
+90046,"Los Angeles, Los Angeles County",Los Angeles,51501,False,958,744,1143,399,0.0,914,617.5,277.7,37.78,6.5,11.9,3.8,7.4,4.0,none
+92708,"Fountain Valley, Orange County",Orange,54228,False,958,818,1071,253,0.0,940,673.3,253.7,21.7,3.5,5.0,4.8,12.1,6.0,none
+95148,"San Jose, Santa Clara County",Santa Clara,46687,False,959,769,1128,359,0.0,972,521.0,238.5,17.0,4.4,3.7,3.6,12.9,4.6,none
+91803,"Alhambra, Los Angeles County",Los Angeles,28997,False,960,730,1159,429,0.0,935,610.0,314.6,42.1,4.5,6.5,4.3,14.3,5.3,none
+94132,"San Francisco, San Francisco County",San Francisco,24304,False,960,699,1173,474,0.0,933,533.6,331.5,31.75,2.9,15.1,4.1,10.4,4.9,none
+90623,"La Palma, Orange County",Orange,13829,False,961,707,1177,470,0.0,962,572.4,294.0,32.17,4.8,7.9,4.1,12.7,5.5,none
+92868,"Orange, Orange County",Orange,22957,False,962,760,1117,357,0.0,926,705.7,294.1,26.18,5.6,8.8,3.9,9.7,4.3,none
+91020,"La Crescenta-Montrose, Los Angeles County",Los Angeles,5041,False,963,607,1206,599,0.0,948,1673.4,253.4,35.57,2.2,1.5,4.5,10.2,4.8,none
+91354,"Santa Clarita, Los Angeles County",Los Angeles,34526,False,963,743,1154,411,0.0,975,554.4,113.2,14.39,2.6,2.7,3.7,8.8,4.0,none
+92056,"Oceanside, San Diego County",San Diego,61431,False,964,851,1081,230,0.0,955,662.3,208.5,25.48,5.9,4.1,5.1,10.1,5.8,none
+90807,"Long Beach, Los Angeles County",Los Angeles,34970,False,966,799,1101,302,0.0,965,798.4,277.1,32.52,4.4,6.4,4.6,11.4,5.0,none
+93444,"Nipomo, San Luis Obispo County",San Luis Obispo,21723,False,966,782,1169,387,0.0,989,729.8,288.1,65.96,7.2,3.7,6.0,11.1,6.7,none
+94114,"San Francisco, San Francisco County",San Francisco,34834,False,968,630,1224,594,0.0,938,585.5,353.8,36.87,2.1,25.4,2.9,6.7,3.8,none
+92081,"Vista, San Diego County",San Diego,26889,False,970,778,1148,370,0.0,963,645.9,229.4,28.53,8.9,2.7,5.0,9.3,5.1,none
+93442,"Morro Bay, San Luis Obispo County",San Luis Obispo,11207,False,970,770,1154,384,0.0,986,729.5,210.9,37.13,2.2,2.8,6.6,11.2,7.6,none
+93921,"Carmel-by-the-Sea, Monterey County",Monterey,6785,False,970,685,1241,556,0.0,993,501.7,188.5,50.94,1.7,7.2,5.8,11.0,8.2,none
+95843,"Antelope, Sacramento County",Sacramento,47326,False,971,812,1092,280,0.0,988,738.2,277.8,24.43,5.4,4.1,5.5,10.1,4.9,none
+94545,"Hayward, Alameda County",Alameda,33462,False,973,751,1179,428,0.0,957,560.6,351.2,32.8,5.3,8.3,4.3,12.5,5.0,none
+91745,"Hacienda Heights, Los Angeles County",Los Angeles,53941,False,974,744,1143,399,0.0,973,556.3,263.9,30.86,4.6,4.6,4.1,14.0,5.5,none
+92647,"Huntington Beach, Orange County",Orange,67142,False,975,851,1099,248,0.0,978,683.9,246.3,22.4,7.1,2.7,4.8,10.4,5.3,none
+93021,"Moorpark, Ventura County",Ventura,34499,False,976,777,1149,372,0.0,994,567.0,156.0,14.56,4.3,1.9,4.1,9.5,4.7,none
+95062,"Live Oak, Santa Cruz County",Santa Cruz,35493,False,976,805,1161,356,0.0,970,665.7,205.4,30.74,4.1,5.7,5.5,9.9,5.8,none
+95391,"Mountain House, San Joaquin County",San Joaquin,25757,False,977,712,1178,466,0.0,977,345.7,133.9,14.85,5.1,3.4,2.7,8.3,3.0,none
+95616,"Davis, Yolo County",Yolo,56515,False,977,794,1127,334,0.0,931,508.8,232.7,25.27,3.8,10.9,4.3,6.8,4.1,none
+94107,"San Francisco, San Francisco County",San Francisco,29939,False,978,596,1248,652,0.0,924,472.8,387.7,39.12,2.0,30.4,2.9,6.6,3.2,none
+94930,"Fairfax, Marin County",Marin,7902,False,978,699,1169,470,0.0,1001,758.5,170.1,25.04,3.1,1.1,5.3,10.0,6.2,none
+92625,"Newport Beach, Orange County",Orange,9826,False,979,815,1147,332,0.0,1007,636.4,197.4,14.09,1.6,3.9,4.6,9.7,6.6,none
+94903,"San Rafael, Marin County",Marin,30673,False,980,760,1169,409,0.0,971,572.2,257.7,39.33,4.2,8.2,5.7,10.4,6.7,none
+95472,"near Sebastopol, Sonoma County",Sonoma,29094,False,980,768,1171,403,0.0,1010,602.9,207.0,47.19,2.8,5.1,6.5,11.0,7.2,none
+90211,"Beverly Hills, Los Angeles County",Los Angeles,4129,False,981,674,1244,570,0.0,1042,749.8,273.5,36.81,9.2,3.9,4.3,8.6,5.0,none
+92653,"Laguna Hills, Orange County",Orange,28837,False,981,801,1128,327,0.0,979,597.8,190.9,12.66,3.3,2.3,4.6,10.5,5.7,none
+92705,"North Tustin, Orange County",Orange,45593,False,983,834,1114,280,0.0,981,533.1,261.6,21.31,7.4,4.7,4.4,10.6,5.4,none
+93109,"Santa Barbara, Santa Barbara County",Santa Barbara,10989,False,984,717,1222,505,0.0,1036,561.4,253.1,23.08,6.0,3.6,5.5,9.7,6.2,none
+93422,"Atascadero, San Luis Obispo County",San Luis Obispo,34512,False,985,816,1184,368,0.0,998,747.3,256.2,45.88,5.1,4.4,6.3,10.2,6.4,none
+92154,"San Diego, San Diego County",San Diego,80590,False,988,827,1130,303,0.0,985,708.1,260.6,47.45,7.3,4.5,4.3,12.3,5.2,none
+93111,"Eastern Goleta Valley, Santa Barbara County",Santa Barbara,12997,False,988,733,1223,490,0.0,1019,542.7,251.0,23.86,4.8,5.2,5.3,10.5,6.5,none
+94609,"Oakland, Alameda County",Alameda,23603,False,989,690,1212,522,0.0,959,717.1,393.9,42.63,4.0,16.2,3.4,7.8,3.4,none
+95337,"Manteca, San Joaquin County",San Joaquin,47645,False,989,833,1131,298,0.0,990,758.7,194.3,25.43,4.0,1.4,5.0,11.0,5.0,none
+95118,"San Jose, Santa Clara County",Santa Clara,30704,False,990,816,1139,323,0.0,1012,697.4,269.6,17.69,4.6,5.9,3.9,9.8,4.6,none
+92656,"Aliso Viejo, Orange County",Orange,48729,False,991,820,1156,336,0.0,1000,587.5,186.2,12.17,4.2,3.8,3.6,8.3,3.9,none
+95377,"Tracy, San Joaquin County",San Joaquin,34313,False,992,720,1173,453,0.0,1022,599.3,143.1,17.24,3.3,1.9,3.9,10.2,4.2,none
+95816,"Sacramento, Sacramento County",Sacramento,18743,False,992,711,1202,491,0.0,946,775.1,356.9,34.9,3.8,13.3,3.7,6.9,3.8,none
+91790,"West Covina, Los Angeles County",Los Angeles,41111,False,994,829,1142,313,0.0,1006,610.5,263.9,30.47,5.8,4.5,4.2,12.8,5.0,none
+95973,"Chico, Butte County",Butte,44319,False,994,843,1170,327,0.0,996,814.0,272.4,65.95,6.1,5.0,5.8,9.6,5.9,none
+94123,"San Francisco, San Francisco County",San Francisco,23315,False,995,630,1245,615,0.0,968,519.5,340.8,38.3,1.7,27.4,2.3,4.9,2.9,none
+90292,"Marina del Rey, Los Angeles County",Los Angeles,23113,False,996,730,1194,464,0.0,974,582.4,229.0,29.81,6.3,8.5,3.6,7.6,4.2,cold
+91791,"West Covina, Los Angeles County",Los Angeles,32170,False,996,827,1144,317,0.0,1005,564.9,262.9,29.06,5.0,5.7,4.1,12.6,5.1,none
+93117,"Goleta, Santa Barbara County",Santa Barbara,52683,False,997,770,1167,397,0.0,991,654.8,230.7,22.51,5.1,6.9,4.2,7.2,3.9,none
+90620,"Buena Park, Orange County",Orange,58498,False,999,833,1133,300,0.0,999,729.8,296.2,31.44,4.9,4.5,4.8,12.5,5.5,none
+95066,"Scotts Valley, Santa Cruz County",Santa Cruz,8293,False,1000,727,1224,497,0.0,1035,641.3,203.4,25.03,3.1,5.7,4.9,9.2,5.7,none
+91801,"Alhambra, Los Angeles County",Los Angeles,52025,False,1002,790,1171,381,0.0,983,577.7,287.9,39.07,4.1,7.8,4.0,13.2,4.9,none
+92008,"Carlsbad, San Diego County",San Diego,27504,False,1002,819,1184,365,0.0,995,913.3,251.4,29.73,5.6,3.8,4.8,9.0,5.4,none
+90715,"Lakewood, Los Angeles County",Los Angeles,20230,False,1003,806,1162,356,0.0,1024,631.3,292.2,32.94,6.9,6.0,4.0,11.6,4.5,none
+95938,"Durham, Butte County",Butte,5266,False,1004,673,1273,600,0.0,1079,789.9,268.4,64.52,2.4,2.4,6.8,11.0,7.1,none
+92646,"Huntington Beach, Orange County",Orange,55905,False,1006,873,1138,265,0.0,1009,661.9,216.6,17.9,4.4,2.3,4.9,10.4,6.0,none
+93940,"Monterey, Monterey County",Monterey,30734,False,1008,772,1182,410,0.0,1018,548.7,201.5,52.85,6.9,6.4,4.9,9.5,5.8,none
+94304,"Palo Alto, Santa Clara County",Santa Clara,3441,False,1009,718,1235,517,0.0,1033,622.9,351.6,16.94,0.5,10.9,3.0,7.4,4.9,none
+91320,"Thousand Oaks, Ventura County",Ventura,44912,False,1010,843,1153,310,0.0,1015,522.3,172.0,14.56,4.1,2.4,4.4,9.6,5.2,none
+90606,"West Whittier-Los Nietos, Los Angeles County",Los Angeles,31578,False,1012,824,1175,351,0.0,1011,722.5,296.8,36.11,6.1,3.9,4.0,13.1,5.1,none
+93722,"Fresno, Fresno County",Fresno,91069,False,1012,851,1175,324,0.0,1016,861.4,288.7,58.33,5.1,4.1,5.3,11.9,5.3,none
+95678,"Roseville, Placer County",Placer,47606,False,1014,864,1131,267,0.0,1017,653.7,278.7,24.5,4.5,7.5,4.7,8.8,4.8,none
+95382,"Turlock, Stanislaus County",Stanislaus,34102,False,1016,868,1164,296,0.0,1041,683.9,191.9,34.22,3.4,4.3,5.6,9.9,5.8,none
+91724,"Covina, Los Angeles County",Los Angeles,28534,False,1018,870,1152,282,0.0,1043,710.5,253.2,26.2,3.3,5.0,4.4,11.8,5.1,none
+94608,"Emeryville, Alameda County",Alameda,38374,False,1018,732,1221,489,0.0,982,694.4,401.8,44.03,4.1,15.7,3.5,8.3,3.5,none
+95119,"San Jose, Santa Clara County",Santa Clara,10754,False,1018,736,1204,468,0.0,1061,826.1,227.1,16.19,3.7,1.3,3.4,9.9,4.3,none
+91739,"Rancho Cucamonga, San Bernardino County",San Bernardino,41349,False,1020,795,1181,386,0.0,1031,769.6,212.2,14.94,3.9,2.5,3.5,9.3,4.0,none
+90275,"Rolling Hills, Los Angeles County",Los Angeles,43234,False,1022,836,1168,332,0.0,1028,548.9,150.3,18.24,2.4,3.7,3.8,10.5,5.5,none
+90290,"Topanga, Los Angeles County",Los Angeles,10533,False,1022,818,1207,389,0.0,1060,446.4,145.5,16.73,3.5,1.3,4.6,9.2,5.2,none
+92694,"Ladera Ranch, Orange County",Orange,38176,False,1022,791,1213,422,0.0,992,510.1,147.8,9.29,2.5,1.8,3.3,7.5,3.8,none
+94158,"San Francisco, San Francisco County",San Francisco,14990,False,1022,599,1276,677,0.004,1020,467.1,392.2,39.72,1.1,26.0,2.3,5.4,2.3,none
+95018,"Ben Lomond, Santa Cruz County",Santa Cruz,8699,False,1023,763,1221,458,0.0,1052,624.2,136.9,18.17,0.4,1.1,4.8,8.6,5.2,none
+91740,"Glendora, Los Angeles County",Los Angeles,26305,False,1024,885,1150,265,0.0,1037,725.7,246.9,25.1,4.8,2.8,4.7,11.4,5.2,none
+94041,"Mountain View, Santa Clara County",Santa Clara,17048,False,1024,662,1242,580,0.0,980,864.7,370.9,20.43,2.6,9.0,3.0,7.9,3.5,cold
+91016,"Monrovia, Los Angeles County",Los Angeles,39403,False,1025,908,1115,207,0.0,1048,719.3,230.4,28.12,4.9,4.6,4.3,10.8,4.7,none
+90241,"Downey, Los Angeles County",Los Angeles,44199,False,1028,852,1188,336,0.0,1032,648.5,323.6,40.59,8.0,5.2,4.1,12.1,4.8,none
+91741,"Glendora, Los Angeles County",Los Angeles,28246,False,1028,859,1167,308,0.0,1027,866.7,215.7,22.18,2.6,3.2,4.4,10.0,5.1,none
+91977,"La Presa, San Diego County",San Diego,57416,False,1030,874,1181,307,0.0,1021,832.3,302.4,50.69,7.3,3.8,4.9,11.1,5.3,none
+92069,"San Marcos, San Diego County",San Diego,41211,False,1030,876,1192,316,0.0,1039,554.4,246.7,31.71,8.7,3.8,4.7,10.0,4.8,none
+95126,"San Jose, Santa Clara County",Santa Clara,36805,False,1031,851,1188,337,0.0,1004,605.4,326.6,21.82,6.3,8.3,3.5,8.7,3.8,none
+94550,"Livermore, Alameda County",Alameda,47736,False,1032,835,1204,369,0.0,1025,592.8,180.0,17.67,1.3,5.5,4.3,9.1,5.0,cold
+95677,"Rocklin, Placer County",Placer,23605,False,1032,895,1153,258,0.0,1051,666.3,265.9,23.76,4.0,5.4,5.3,9.3,5.5,none
+90036,"Los Angeles, Los Angeles County",Los Angeles,35265,False,1033,842,1198,356,0.0,1013,643.2,279.8,38.44,6.6,10.0,3.2,6.9,3.3,none
+92867,"Orange, Orange County",Orange,48562,False,1034,896,1164,268,0.0,1044,725.6,270.3,22.89,7.2,2.1,4.5,10.1,5.0,none
+95368,"Salida, Stanislaus County",Stanislaus,8500,False,1034,738,1238,500,0.0,1065,1002.4,217.8,29.63,2.9,1.9,4.4,10.0,4.7,none
+95762,"El Dorado Hills, El Dorado County",El Dorado,45862,False,1035,857,1196,339,0.0,1049,482.5,170.9,12.46,1.5,2.3,4.6,9.6,5.6,none
+94118,"San Francisco, San Francisco County",San Francisco,37710,False,1036,689,1259,570,0.0,1003,469.1,339.1,37.92,1.8,24.1,3.1,7.5,3.9,none
+91784,"Upland, San Bernardino County",San Bernardino,28491,False,1037,882,1188,306,0.0,1067,592.8,201.3,16.15,2.0,2.3,4.7,10.9,6.1,none
+93291,"Visalia, Tulare County",Tulare,63773,False,1038,870,1222,352,0.0,1047,760.0,233.4,66.6,7.2,3.1,4.8,10.9,5.0,none
+95117,"San Jose, Santa Clara County",Santa Clara,28865,False,1038,837,1191,354,0.0,1030,767.0,329.9,20.35,4.3,6.7,3.6,10.0,4.1,none
+95519,"McKinleyville, Humboldt County",Humboldt,20246,False,1038,803,1221,418,0.0,1045,886.9,270.8,117.48,4.0,1.5,6.8,10.4,6.5,none
+95135,"San Jose, Santa Clara County",Santa Clara,19222,False,1039,835,1212,377,0.0,1058,517.2,198.3,14.1,0.7,2.6,3.6,11.9,5.5,none
+91377,"Oak Park, Ventura County",Ventura,13757,False,1040,800,1213,413,0.0,1076,526.5,153.9,14.59,3.0,1.8,4.0,8.8,4.6,none
+95404,"Santa Rosa, Sonoma County",Sonoma,40799,False,1040,868,1207,339,0.0,1054,643.7,273.3,57.08,4.7,7.7,5.4,10.0,5.8,none
+90024,"Los Angeles, Los Angeles County",Los Angeles,51166,False,1042,757,1235,479,0.0,1002,449.7,276.1,35.42,2.8,16.3,3.4,5.6,3.2,none
+92831,"Fullerton, Orange County",Orange,39227,False,1042,888,1166,278,0.0,1040,635.9,275.7,25.57,7.7,5.7,3.9,8.9,4.2,none
+95829,"Vineyard, Sacramento County",Sacramento,33188,False,1044,872,1191,319,0.0,1078,569.5,256.0,23.54,2.9,2.6,5.3,12.3,5.4,none
+92823,"Brea, Orange County",Orange,6741,False,1046,677,1297,621,0.0,997,1245.4,241.3,21.35,1.2,0.0,3.4,10.3,4.8,none
+92870,"Placentia, Orange County",Orange,53461,False,1046,913,1161,248,0.0,1055,663.5,265.8,23.89,6.8,2.6,4.4,10.9,5.3,none
+90403,"Santa Monica, Los Angeles County",Los Angeles,23100,False,1048,818,1221,403,0.0,1029,473.6,243.3,31.8,3.4,11.2,4.1,8.2,4.7,none
+94541,"Hayward, Alameda County",Alameda,62814,False,1050,905,1161,256,0.0,1059,694.0,339.2,32.61,5.5,6.1,4.5,11.6,4.8,none
+94803,"Richmond, Contra Costa County",Contra Costa,27142,False,1052,868,1191,323,0.0,1070,620.6,293.9,31.25,6.2,3.0,4.9,12.2,5.7,none
+93311,"Bakersfield, Kern County",Kern,58672,False,1054,920,1173,253,0.0,1066,834.1,221.7,32.21,5.2,3.7,4.1,9.8,4.5,none
+90042,"Los Angeles, Los Angeles County",Los Angeles,53446,False,1055,889,1189,300,0.0,1038,550.9,287.5,39.78,8.0,7.2,3.7,10.8,4.3,none
+91307,"Los Angeles, Los Angeles County",Los Angeles,30593,False,1055,919,1179,260,0.0,1074,609.9,185.1,20.49,2.9,3.1,4.7,10.1,5.4,none
+92115,"San Diego, San Diego County",San Diego,65331,False,1055,858,1202,344,0.0,1023,785.5,366.8,55.64,6.3,8.0,4.8,9.1,4.3,none
+94580,"San Lorenzo, Alameda County",Alameda,33772,False,1056,832,1244,412,0.0,1063,693.3,354.8,34.93,2.8,6.8,4.8,12.4,5.2,none
+94544,"Hayward, Alameda County",Alameda,75019,False,1057,905,1171,266,0.0,1062,662.1,335.0,31.59,6.7,4.6,4.3,12.0,4.7,none
+91381,"Stevenson Ranch, Los Angeles County",Los Angeles,22582,False,1058,835,1201,366,0.0,1081,510.3,146.0,19.11,4.5,2.1,3.6,9.2,3.8,none
+94552,"Castro Valley, Alameda County",Alameda,8987,False,1058,704,1255,551,0.0,1026,1178.2,277.9,27.31,0.9,2.9,4.0,11.1,5.0,none
+95833,"Sacramento, Sacramento County",Sacramento,46146,False,1058,890,1198,308,0.0,1057,849.8,327.8,33.76,6.1,4.3,4.7,10.3,4.6,none
+94028,"Portola Valley, San Mateo County",San Mateo,6481,False,1060,823,1255,432,0.0,1118,409.0,269.1,10.38,2.9,2.7,4.8,9.6,6.8,none
+95045,"near San Juan Bautista, San Benito County",San Benito,6748,False,1060,829,1238,409,0.0,1119,537.4,177.9,36.38,5.8,1.0,4.8,10.8,5.7,none
+94122,"San Francisco, San Francisco County",San Francisco,58258,False,1061,761,1235,474,0.0,1014,429.6,304.6,32.47,2.1,16.1,3.4,9.2,4.3,none
+95128,"Fruitdale, Santa Clara County",Santa Clara,30699,False,1061,900,1191,291,0.0,1068,673.1,332.2,21.56,5.9,6.1,3.8,9.8,4.4,none
+95521,"Arcata, Humboldt County",Humboldt,19830,False,1061,841,1231,390,0.0,1046,886.6,314.5,130.71,2.8,7.6,5.8,8.2,5.0,none
+90712,"Lakewood, Los Angeles County",Los Angeles,31710,False,1062,883,1192,309,0.0,1064,817.2,277.8,32.62,5.4,5.4,4.0,10.3,4.4,none
+90035,"Los Angeles, Los Angeles County",Los Angeles,30016,False,1065,846,1224,378,0.0,1050,717.5,280.1,37.51,5.4,8.5,4.0,8.0,4.3,none
+95366,"Ripon, San Joaquin County",San Joaquin,18968,False,1066,898,1208,310,0.0,1089,662.2,209.9,28.35,3.4,1.5,5.8,10.2,5.9,none
+94301,"Palo Alto, Santa Clara County",Santa Clara,16416,False,1067,808,1243,435,0.0,1034,429.7,382.7,20.92,1.4,12.9,3.5,8.9,5.0,none
+94503,"American Canyon, Napa County",Napa,22214,False,1068,905,1199,294,0.0,1077,703.9,252.9,26.16,5.1,2.8,4.4,11.5,4.9,none
+92833,"Fullerton, Orange County",Orange,51590,False,1069,899,1214,315,0.0,1082,648.3,290.9,30.33,5.5,4.9,4.1,11.9,5.0,none
+91780,"Temple City, Los Angeles County",Los Angeles,31179,False,1070,877,1205,328,0.0,1071,610.8,261.7,34.34,4.6,3.6,4.2,13.3,5.1,none
+95033,"near Lexington Hills, Santa Clara County",Santa Clara,7274,False,1070,875,1214,339,0.0,1115,618.8,189.5,16.77,3.3,1.0,4.5,9.1,5.4,none
+95624,"Elk Grove, Sacramento County",Sacramento,67756,False,1071,936,1174,238,0.0,1088,691.1,258.1,25.78,3.2,3.6,5.1,11.2,5.4,none
+92660,"Newport Beach, Orange County",Orange,42063,False,1072,930,1189,259,0.0,1073,553.6,213.1,15.57,2.4,4.9,4.4,9.2,5.8,none
+90242,"Downey, Los Angeles County",Los Angeles,41426,False,1074,877,1224,347,0.0,1080,696.5,314.6,39.35,6.6,5.3,3.9,11.7,4.6,none
+92835,"Fullerton, Orange County",Orange,30260,False,1074,934,1199,265,0.0,1086,637.0,260.6,25.03,4.0,4.6,4.6,11.2,6.1,none
+93105,"Santa Barbara, Santa Barbara County",Santa Barbara,28517,False,1077,836,1255,419,0.0,1105,607.5,258.5,23.59,4.4,4.2,5.1,9.9,6.6,none
+95138,"near San Jose, Santa Clara County",Santa Clara,22835,False,1077,889,1226,337,0.0,1097,508.1,227.3,16.9,4.1,2.7,3.6,11.4,4.2,none
+90291,"Los Angeles, Los Angeles County",Los Angeles,26548,False,1078,867,1218,351,0.0,1056,501.8,240.5,31.31,4.5,9.9,3.4,7.4,3.8,none
+95492,"Windsor, Sonoma County",Sonoma,22626,False,1079,901,1247,346,0.0,1103,645.6,243.2,51.61,5.6,4.4,5.5,10.3,5.8,none
+92880,"Eastvale, Riverside County",Riverside,75433,False,1081,918,1209,291,0.0,1091,642.6,220.3,14.83,4.2,2.2,3.4,10.1,3.9,none
+90210,"Los Angeles, Los Angeles County",Los Angeles,20410,False,1082,883,1220,337,0.0,1072,471.7,231.1,30.52,3.3,7.8,4.8,9.7,6.1,none
+93908,"near Spreckels, Monterey County",Monterey,10157,False,1082,846,1264,418,0.0,1144,611.3,157.4,33.36,1.3,2.7,4.9,10.4,6.0,none
+93950,"Pacific Grove, Monterey County",Monterey,14951,False,1082,849,1251,402,0.0,1112,585.4,175.4,47.17,3.1,4.9,5.3,10.2,6.5,none
+94401,"San Mateo, San Mateo County",San Mateo,31240,False,1082,897,1218,321,0.0,1083,529.5,366.4,27.01,5.9,7.0,4.4,10.5,5.0,cold
+94703,"Berkeley, Alameda County",Alameda,21866,False,1082,786,1273,487,0.0,1053,537.9,351.9,39.0,3.2,15.8,3.6,8.1,4.0,none
+91326,"Los Angeles, Los Angeles County",Los Angeles,40172,False,1084,951,1205,254,0.0,1093,585.3,200.6,25.2,5.9,2.5,4.0,10.5,4.9,none
+94602,"Oakland, Alameda County",Alameda,31811,False,1084,884,1233,349,0.0,1069,541.3,374.8,40.28,4.4,9.8,4.6,11.0,5.0,none
+94931,"Cotati, Sonoma County",Sonoma,8550,False,1084,800,1262,462,0.0,1111,758.4,276.8,58.53,4.4,5.6,5.5,9.5,5.4,none
+92861,"Villa Park, Orange County",Orange,6043,False,1085,904,1243,339,0.0,1121,680.1,266.1,21.98,0.9,1.6,5.3,11.7,7.2,none
+91207,"Glendale, Los Angeles County",Los Angeles,12718,False,1086,813,1279,466,0.0,1099,627.9,263.8,36.25,1.1,6.4,5.6,10.7,6.1,none
+91711,"Claremont, Los Angeles County",Los Angeles,37316,False,1086,916,1213,297,0.0,1092,658.4,222.6,19.3,2.7,5.7,3.7,8.8,4.5,none
+93933,"Marina, Monterey County",Monterey,27744,False,1086,864,1256,392,0.0,1113,606.6,241.6,56.47,5.5,4.9,5.1,11.0,5.2,none
+91709,"Chino Hills, San Bernardino County",San Bernardino,78632,False,1090,938,1227,289,0.0,1108,514.0,216.0,17.77,5.0,2.5,3.6,10.6,4.5,none
+92155,"Coronado, San Diego County",San Diego,2985,False,1090,493,1369,876,0.0,1109,779.6,274.2,46.95,10.3,2.9,1.3,1.1,0.9,none
+94015,"Daly City, San Mateo County",San Mateo,64091,False,1090,884,1226,342,0.0,1085,484.6,328.2,29.92,5.1,7.6,3.7,11.7,4.9,none
+95628,"Fair Oaks, Sacramento County",Sacramento,38940,False,1090,939,1205,266,0.0,1107,677.9,286.6,22.63,3.3,3.1,5.8,10.1,6.4,none
+95831,"Sacramento, Sacramento County",Sacramento,43371,False,1091,921,1210,289,0.0,1101,657.0,287.7,28.67,3.2,4.8,4.8,12.0,6.0,none
+91007,"Arcadia, Los Angeles County",Los Angeles,36041,False,1092,916,1210,294,0.0,1094,490.2,235.7,30.67,3.9,5.8,3.6,12.2,5.0,none
+93401,"San Luis Obispo, San Luis Obispo County",San Luis Obispo,31618,False,1092,936,1237,301,0.0,1087,759.8,295.3,55.24,6.0,6.0,5.2,8.8,5.6,none
+92649,"Huntington Beach, Orange County",Orange,34714,False,1093,980,1200,220,0.0,1110,530.7,222.1,20.6,2.9,4.0,4.9,10.2,5.9,none
+94551,"near Livermore, Alameda County",Alameda,39540,False,1093,871,1254,383,0.0,1104,570.6,199.7,19.78,3.7,4.5,4.1,8.9,4.3,cold
+92078,"Lake San Marcos, San Diego County",San Diego,47490,False,1095,954,1217,263,0.0,1090,572.9,231.9,29.27,6.6,3.6,4.9,9.4,5.4,none
+93455,"Orcutt, Santa Barbara County",Santa Barbara,42294,False,1096,950,1240,290,0.0,1098,699.1,273.9,61.13,5.6,3.9,5.7,10.8,6.2,none
+92657,"Newport Beach, Orange County",Orange,6794,False,1097,796,1267,471,0.0,1136,530.3,182.9,12.59,0.9,0.9,3.7,9.8,5.3,none
+94116,"San Francisco, San Francisco County",San Francisco,40293,False,1098,853,1256,403,0.0,1075,497.8,296.9,30.18,2.3,10.3,3.8,10.9,5.0,none
+95746,"Granite Bay, Placer County",Placer,23372,False,1099,930,1215,285,0.0,1138,643.3,229.4,17.82,2.0,3.1,4.7,9.4,5.7,none
+95132,"San Jose, Santa Clara County",Santa Clara,39573,False,1100,906,1225,319,0.0,1102,464.2,287.6,21.19,4.5,4.4,3.6,12.4,4.7,none
+91001,"Altadena, Los Angeles County",Los Angeles,35794,False,1106,975,1217,242,0.0,1132,585.1,215.2,29.67,3.4,4.1,4.4,11.5,5.2,none
+91942,"La Mesa, San Diego County",San Diego,40542,False,1106,938,1263,325,0.0,1096,901.5,348.5,52.99,4.8,5.6,5.2,9.4,5.4,none
+95409,"near Santa Rosa, Sonoma County",Sonoma,26632,False,1106,908,1252,344,0.0,1123,670.7,250.5,50.61,2.8,5.0,5.8,10.7,7.4,none
+91316,"Los Angeles, Los Angeles County",Los Angeles,31647,False,1108,887,1249,362,0.0,1095,496.8,263.6,31.94,4.3,7.4,4.9,9.4,5.3,none
+92610,"Lake Forest, Orange County",Orange,4957,False,1109,718,1277,560,0.002,1134,570.2,173.8,11.05,1.5,0.0,3.0,8.0,3.5,none
+91356,"Los Angeles, Los Angeles County",Los Angeles,26690,False,1114,941,1229,288,0.0,1114,614.3,253.7,30.24,3.3,6.8,4.8,9.6,5.3,none
+90504,"Torrance, Los Angeles County",Los Angeles,34002,False,1116,961,1235,274,0.0,1127,651.4,284.6,35.11,3.8,6.1,4.1,11.7,4.9,none
+95073,"Soquel, Santa Cruz County",Santa Cruz,12730,False,1116,906,1299,393,0.0,1148,617.8,196.0,30.54,1.9,3.4,5.4,9.9,6.1,none
+90505,"Torrance, Los Angeles County",Los Angeles,36404,False,1118,992,1212,220,0.0,1126,606.5,204.5,24.62,4.0,3.4,4.0,10.5,5.0,none
+92663,"Newport Beach, Orange County",Orange,17408,False,1119,940,1237,297,0.0,1116,455.9,194.1,14.37,2.0,3.8,4.3,8.4,5.3,none
+90069,"West Hollywood, Los Angeles County",Los Angeles,24829,False,1120,895,1266,371,0.0,1117,599.4,265.1,36.01,3.0,10.3,3.8,8.0,4.5,none
+95139,"San Jose, Santa Clara County",Santa Clara,7516,False,1120,918,1250,332,0.0,1159,556.9,220.2,16.72,1.8,3.5,3.9,10.2,4.6,none
+95671,"Folsom, Sacramento County",Sacramento,4432,True,1121,454,1335,881,0.002,1295,39.8,220.5,15.75,0.0,0.0,3.6,8.7,3.6,none
+94030,"Millbrae, San Mateo County",San Mateo,22689,False,1122,934,1264,330,0.0,1128,507.8,336.7,26.21,3.6,7.8,3.9,11.0,5.3,cold
+91978,"Spring Valley, San Diego County",San Diego,9781,False,1123,867,1297,430,0.0,1168,563.4,293.6,48.86,7.7,2.9,5.3,10.7,5.4,none
+90755,"Signal Hill, Los Angeles County",Los Angeles,11468,False,1124,851,1280,429,0.0,1179,715.1,266.8,30.2,5.6,2.8,4.0,10.5,4.2,none
+94506,"Blackhawk, Contra Costa County",Contra Costa,21266,False,1124,887,1282,395,0.0,1122,424.1,160.3,13.21,0.7,1.2,3.6,9.8,4.8,cold
+91367,"Los Angeles, Los Angeles County",Los Angeles,39742,False,1126,1028,1213,185,0.0,1133,552.7,230.3,26.11,4.9,5.0,4.5,9.2,4.9,none
+94952,"Petaluma, Sonoma County",Sonoma,31749,False,1126,964,1256,292,0.0,1156,601.8,226.8,46.94,5.7,3.4,5.5,9.7,6.0,none
+91006,"Arcadia, Los Angeles County",Los Angeles,33174,False,1127,974,1246,272,0.0,1140,497.8,236.3,29.67,3.6,4.5,3.7,12.4,4.9,none
+91789,"Walnut, Los Angeles County",Los Angeles,34403,False,1128,915,1259,344,0.0,1129,594.2,251.7,25.39,3.4,1.9,3.5,13.2,4.8,none
+94534,"near Green Valley, Solano County",Solano,38395,False,1128,991,1237,246,0.0,1124,596.7,222.3,19.62,3.0,2.8,4.5,10.8,5.2,none
+94928,"Rohnert Park, Sonoma County",Sonoma,43075,False,1128,930,1267,337,0.0,1141,821.4,265.1,56.34,5.5,4.6,4.8,8.7,4.7,none
+95758,"Elk Grove, Sacramento County",Sacramento,69448,False,1128,1022,1210,188,0.0,1143,627.2,253.2,25.49,3.5,4.6,4.4,10.8,4.8,none
+92010,"Carlsbad, San Diego County",San Diego,16594,False,1131,846,1300,454,0.0,1150,523.8,234.7,28.29,4.0,5.9,4.7,8.9,5.1,none
+92821,"Brea, Orange County",Orange,37964,False,1132,1008,1241,233,0.0,1146,585.2,259.6,24.27,3.8,5.3,4.2,10.3,5.0,none
+91125,"Pasadena, Los Angeles County",Los Angeles,6064,False,1134,713,1321,608,0.0,1106,743.7,264.0,35.59,1.5,9.8,2.0,4.5,2.4,none
+94510,"Benicia, Solano County",Solano,27926,False,1134,976,1243,267,0.0,1135,630.9,252.3,22.82,2.1,2.9,5.4,10.6,6.0,none
+94080,"South San Francisco, San Mateo County",San Mateo,64029,False,1135,975,1249,274,0.0,1130,550.2,334.6,28.6,3.1,7.6,4.0,11.6,5.1,none
+90240,"Downey, Los Angeles County",Los Angeles,24181,False,1136,960,1294,334,0.0,1153,668.9,330.1,41.15,5.9,5.4,3.7,11.7,4.6,none
+94546,"Castro Valley, Alameda County",Alameda,47638,False,1136,982,1244,262,0.0,1139,616.4,320.7,31.55,3.8,6.8,4.7,10.7,5.1,none
+92139,"San Diego, San Diego County",San Diego,33266,False,1137,938,1295,357,0.0,1149,701.7,319.0,53.77,6.7,4.1,4.1,11.9,4.8,none
+90274,"Rancho Palos Verdes, Los Angeles County",Los Angeles,22770,False,1138,949,1265,316,0.0,1147,431.8,155.5,18.57,1.5,1.9,3.9,10.2,5.7,none
+95650,"Loomis, Placer County",Placer,17831,False,1138,944,1252,308,0.0,1167,688.4,240.3,21.62,0.9,2.4,5.3,9.4,5.9,none
+90503,"Torrance, Los Angeles County",Los Angeles,44540,False,1139,1030,1225,195,0.0,1152,617.7,235.0,28.56,4.7,5.1,3.6,10.1,4.5,none
+90630,"Cypress, Orange County",Orange,50082,False,1139,1014,1235,221,0.0,1154,670.8,278.7,29.54,4.9,4.7,4.0,10.9,5.0,none
+94553,"Martinez, Contra Costa County",Contra Costa,39401,False,1140,1021,1228,207,0.0,1142,689.0,260.9,22.06,2.8,3.8,4.9,9.9,5.3,none
+90720,"Rossmoor, Orange County",Orange,24579,False,1141,1001,1259,258,0.0,1164,665.4,269.3,28.82,5.6,1.5,4.8,10.7,5.8,none
+91364,"Los Angeles, Los Angeles County",Los Angeles,26783,False,1141,1023,1242,219,0.0,1172,659.9,226.4,25.95,3.9,3.6,4.5,9.3,5.3,none
+95826,"Rosemont, Sacramento County",Sacramento,39378,False,1141,1009,1252,243,0.0,1151,721.1,321.6,29.17,4.1,4.8,5.2,9.6,5.2,none
+90232,"Culver City, Los Angeles County",Los Angeles,15054,False,1142,879,1296,417,0.0,1120,533.4,296.1,38.71,4.7,10.6,3.4,8.3,3.9,cold
+91024,"Sierra Madre, Los Angeles County",Los Angeles,10940,False,1142,954,1275,321,0.0,1187,715.6,220.2,28.28,3.3,3.8,4.0,9.5,5.2,none
+91403,"Los Angeles, Los Angeles County",Los Angeles,21031,False,1144,942,1289,347,0.0,1137,676.6,282.9,35.46,5.7,7.2,3.6,7.7,4.1,none
+91301,"Agoura Hills, Los Angeles County",Los Angeles,30669,False,1146,1000,1258,258,0.0,1169,566.4,180.0,17.46,2.4,0.8,4.3,9.1,5.0,none
+94954,"Petaluma, Sonoma County",Sonoma,38018,False,1146,978,1275,297,0.0,1175,620.3,260.7,52.2,3.3,6.2,5.4,10.0,5.8,none
+95123,"San Jose, Santa Clara County",Santa Clara,67400,False,1147,1025,1239,214,0.0,1161,507.1,249.3,17.31,3.9,4.3,3.8,9.9,4.3,none
+91607,"Los Angeles, Los Angeles County",Los Angeles,29029,False,1148,984,1276,292,0.0,1155,687.5,287.4,38.15,5.8,6.1,4.5,8.9,4.5,none
+95136,"San Jose, Santa Clara County",Santa Clara,50985,False,1150,1034,1244,210,0.0,1163,494.2,260.8,17.9,4.0,4.5,3.8,10.2,4.3,none
+95776,"Woodland, Yolo County",Yolo,25496,False,1150,1025,1249,224,0.0,1178,466.1,209.5,25.95,3.6,4.2,4.4,10.2,4.7,none
+90405,"Santa Monica, Los Angeles County",Los Angeles,26968,False,1152,910,1277,367,0.0,1125,496.4,255.6,33.45,3.0,9.6,4.0,8.5,4.6,none
+94949,"near Novato, Marin County",Marin,19171,False,1152,980,1298,318,0.0,1192,545.5,246.9,40.09,4.7,3.7,5.4,10.5,6.2,none
+92104,"San Diego, San Diego County",San Diego,42383,False,1154,902,1303,401,0.0,1145,789.9,385.5,57.26,8.1,6.2,3.5,7.4,3.6,cold
+90638,"La Mirada, Los Angeles County",Los Angeles,47180,False,1156,1009,1254,245,0.0,1174,608.4,287.3,32.46,4.8,4.1,4.2,12.0,5.3,none
+93312,"Greenacres, Kern County",Kern,59787,False,1157,1036,1256,220,0.0,1162,756.3,239.9,35.01,3.9,3.7,4.8,9.7,4.9,none
+93314,"Rosedale, Kern County",Kern,32954,False,1158,954,1270,316,0.0,1173,757.7,222.2,31.87,3.5,1.5,5.0,9.6,4.9,none
+94086,"Sunnyvale, Santa Clara County",Santa Clara,55128,False,1158,962,1279,317,0.0,1131,426.6,338.8,19.44,2.7,9.8,2.4,7.5,3.0,cold
+94085,"Sunnyvale, Santa Clara County",Santa Clara,21857,False,1164,907,1306,399,0.0,1158,583.0,352.8,21.01,5.3,7.1,2.4,7.6,2.9,cold
+92845,"Garden Grove, Orange County",Orange,15441,False,1168,1041,1259,218,0.0,1186,716.1,272.2,26.94,2.4,3.8,4.8,10.4,5.7,none
+95864,"Arden-Arcade, Sacramento County",Sacramento,26617,False,1169,1010,1269,259,0.0,1190,651.8,326.2,29.09,3.5,4.8,5.4,9.8,6.1,none
+91107,"Pasadena, Los Angeles County",Los Angeles,30249,False,1170,1034,1264,230,0.0,1180,544.3,245.8,32.37,5.3,5.3,3.8,10.2,4.7,none
+91504,"Burbank, Los Angeles County",Los Angeles,29453,False,1170,1002,1262,260,0.0,1171,524.3,258.1,35.85,3.4,7.2,4.6,9.9,4.8,none
+91505,"Burbank, Los Angeles County",Los Angeles,32152,False,1170,990,1271,281,0.0,1157,904.2,285.4,38.66,4.0,5.2,4.1,9.0,4.4,none
+91106,"Pasadena, Los Angeles County",Los Angeles,19182,False,1172,953,1296,343,0.0,1185,625.1,268.2,36.14,5.0,6.9,3.5,8.9,4.0,none
+91765,"Diamond Bar, Los Angeles County",Los Angeles,45740,False,1172,1010,1278,268,0.0,1188,461.0,249.2,23.59,3.4,2.6,3.6,12.4,4.7,none
+92869,"El Modena, Orange County",Orange,31433,False,1172,1058,1260,202,0.0,1184,605.4,265.6,21.76,4.7,2.6,4.3,10.5,5.3,none
+92603,"Irvine, Orange County",Orange,17917,False,1173,1015,1273,258,0.0,1182,422.0,208.5,14.67,2.6,2.8,3.5,9.7,4.7,none
+94710,"Berkeley, Alameda County",Alameda,8546,False,1173,888,1317,429,0.0,1160,518.5,371.2,41.9,3.6,12.4,3.6,8.6,3.9,none
+90212,"Beverly Hills, Los Angeles County",Los Angeles,11508,False,1174,917,1323,406,0.0,1177,509.1,264.5,35.21,4.1,8.2,4.0,8.4,4.7,none
+94089,"Sunnyvale, Santa Clara County",Santa Clara,22699,False,1174,981,1277,296,0.0,1181,598.8,351.8,21.52,4.3,6.7,3.2,9.4,3.9,none
+95747,"Roseville, Placer County",Placer,82908,False,1175,1014,1266,252,0.0,1197,528.9,230.3,20.48,1.6,3.9,4.7,9.5,5.4,none
+94306,"Palo Alto, Santa Clara County",Santa Clara,28018,False,1177,974,1289,315,0.0,1165,404.1,364.3,18.24,2.4,8.3,3.4,9.4,4.6,none
+90048,"Los Angeles, Los Angeles County",Los Angeles,17406,False,1180,970,1308,338,0.0,1166,488.0,272.0,37.03,4.2,9.3,3.7,7.5,4.2,none
+93449,"Pismo Beach, San Luis Obispo County",San Luis Obispo,8014,False,1182,951,1332,381,0.0,1219,699.1,323.2,66.38,4.0,2.5,6.1,10.8,7.3,none
+94129,"San Francisco, San Francisco County",San Francisco,3901,False,1182,661,1352,691,0.0,1100,1713.6,296.5,33.79,2.9,1.6,1.9,4.2,2.2,none
+94582,"San Ramon, Contra Costa County",Contra Costa,50247,False,1183,971,1305,334,0.0,1195,608.5,201.8,17.84,2.3,3.2,2.4,8.8,3.2,cold
+91775,"East San Gabriel, Los Angeles County",Los Angeles,23898,False,1184,1036,1282,246,0.0,1198,520.1,250.3,33.48,4.2,3.9,3.7,12.2,4.8,none
+95757,"Elk Grove, Sacramento County",Sacramento,56694,False,1184,1075,1275,200,0.0,1214,588.0,227.4,23.22,3.0,2.9,3.9,10.7,4.4,none
+90272,"Los Angeles, Los Angeles County",Los Angeles,20169,False,1186,1020,1291,271,0.0,1196,484.9,164.5,21.15,1.3,2.7,4.1,9.0,5.5,none
+91214,"La Crescenta-Montrose, Los Angeles County",Los Angeles,31636,False,1186,1052,1277,225,0.0,1207,656.3,225.6,32.13,3.6,4.9,3.9,9.5,4.5,none
+92029,"Escondido, San Diego County",San Diego,24327,False,1186,1043,1277,234,0.0,1191,721.7,263.6,33.89,3.0,3.3,5.3,10.1,5.9,none
+92604,"Irvine, Orange County",Orange,25819,False,1188,1040,1281,241,0.0,1201,435.5,244.4,18.11,2.7,4.2,3.9,10.2,5.1,none
+93405,"near San Luis Obispo, San Luis Obispo County",San Luis Obispo,28160,False,1188,982,1320,338,0.0,1193,636.4,316.1,59.19,2.2,7.2,6.0,7.9,5.2,none
+92886,"Yorba Linda, Orange County",Orange,51456,False,1189,1073,1277,204,0.0,1211,555.9,237.3,20.01,2.8,2.2,4.4,10.5,5.6,none
+90041,"Los Angeles, Los Angeles County",Los Angeles,32196,False,1190,1027,1289,262,0.0,1194,579.1,278.1,38.35,4.4,6.7,3.8,10.7,4.6,none
+90277,"Redondo Beach, Los Angeles County",Los Angeles,32871,False,1191,1065,1279,214,0.0,1199,563.9,205.4,24.8,4.0,4.2,3.7,8.5,4.5,cold
+92091,"near Rancho Santa Fe, San Diego County",San Diego,4346,False,1191,861,1320,459,0.0,1216,411.1,188.1,21.87,0.6,0.0,5.0,9.8,6.9,cold
+92602,"Irvine, Orange County",Orange,28261,False,1192,837,1308,471,0.0,1205,654.6,247.5,18.49,4.0,3.2,2.5,8.5,3.2,none
+92807,"Anaheim, Orange County",Orange,37924,False,1193,1068,1268,200,0.0,1203,562.2,261.3,22.02,1.7,3.9,4.6,10.8,5.7,none
+94965,"Sausalito, Marin County",Marin,10919,False,1195,1017,1304,287,0.0,1212,585.6,263.2,33.89,1.7,6.2,4.9,9.9,5.9,cold
+95125,"San Jose, Santa Clara County",Santa Clara,57812,False,1195,1082,1277,195,0.0,1202,556.6,296.9,19.85,3.4,4.7,4.3,10.2,5.0,none
+92110,"San Diego, San Diego County",San Diego,27405,False,1197,997,1311,314,0.0,1183,801.0,372.7,52.23,4.1,7.8,4.2,7.5,4.3,cold
+93108,"Montecito, Santa Barbara County",Santa Barbara,12703,False,1198,913,1319,406,0.0,1234,472.6,254.6,22.77,2.4,2.9,5.3,9.5,6.9,none
+95120,"San Jose, Santa Clara County",Santa Clara,38250,False,1198,1015,1313,298,0.0,1213,441.3,218.9,14.12,1.5,1.5,3.5,10.2,4.9,none
+92618,"Irvine, Orange County",Orange,64957,False,1201,1076,1290,214,0.0,1208,379.4,222.6,15.58,3.2,4.2,2.6,7.5,3.0,none
+91941,"Casa de Oro-Mount Helix, San Diego County",San Diego,38990,False,1202,1053,1315,262,0.0,1210,648.9,318.4,50.89,3.6,5.8,5.5,10.1,5.8,none
+94939,"Larkspur, Marin County",Marin,6396,False,1202,930,1332,402,0.0,1215,492.9,242.4,33.16,3.6,6.7,4.3,8.6,5.5,cold
+94945,"Novato, Marin County",Marin,18474,False,1202,1070,1305,235,0.0,1231,551.0,242.8,42.17,3.7,4.0,5.3,10.2,6.2,none
+94501,"Alameda, Alameda County",Alameda,63808,False,1204,1017,1307,290,0.0,1176,616.9,329.4,36.57,2.0,9.3,4.0,9.9,4.6,none
+95050,"Santa Clara, Santa Clara County",Santa Clara,48072,False,1204,1069,1298,229,0.0,1206,646.4,333.1,21.52,3.4,6.4,3.4,8.8,3.9,none
+95630,"Folsom, Sacramento County",Sacramento,79484,False,1206,1090,1280,190,0.0,1217,563.8,241.6,18.05,2.5,3.5,4.2,8.7,4.8,none
+92007,"Encinitas, San Diego County",San Diego,9624,False,1208,806,1358,552,0.0,1227,689.2,310.3,36.91,6.9,2.6,4.8,8.5,5.1,cold
+94610,"Oakland, Alameda County",Alameda,27556,False,1208,919,1344,425,0.0,1170,535.9,387.6,42.39,1.3,13.9,3.4,8.3,4.0,none
+95742,"Rancho Cordova, Sacramento County",Sacramento,17215,False,1208,932,1310,378,0.0,1230,691.3,238.9,19.03,2.3,2.9,3.2,7.9,3.5,none
+90025,"Los Angeles, Los Angeles County",Los Angeles,47281,False,1209,1011,1319,308,0.0,1189,457.2,286.3,36.95,4.0,9.8,3.1,6.9,3.4,none
+92808,"Anaheim, Orange County",Orange,21551,False,1209,1056,1297,241,0.0,1233,575.3,239.5,18.76,2.3,1.9,4.1,10.1,4.9,none
+90815,"Long Beach, Los Angeles County",Los Angeles,41886,False,1212,1112,1287,175,0.0,1218,721.9,276.9,29.89,4.8,4.0,4.1,8.8,4.4,none
+94597,"Walnut Creek, Contra Costa County",Contra Costa,25792,False,1212,1023,1311,288,0.0,1222,647.9,306.5,26.83,3.4,6.1,4.1,8.8,4.7,none
+91902,"Bonita, San Diego County",San Diego,18569,False,1214,1054,1312,258,0.0,1237,608.3,268.7,47.54,5.8,2.5,4.5,11.3,5.9,none
+94523,"Pleasant Hill, Contra Costa County",Contra Costa,39669,False,1214,1112,1297,185,0.0,1220,596.3,284.9,24.46,3.4,5.1,4.4,9.3,5.1,none
+91914,"Chula Vista, San Diego County",San Diego,13035,False,1216,960,1330,370,0.0,1247,825.3,217.6,40.77,3.8,0.8,3.2,10.1,4.1,cold
+95129,"San Jose, Santa Clara County",Santa Clara,39985,False,1216,1099,1305,206,0.0,1223,468.4,330.9,19.09,5.0,4.9,2.7,9.8,3.8,cold
+91302,"Calabasas, Los Angeles County",Los Angeles,23228,False,1218,1070,1302,232,0.0,1224,530.6,189.2,20.4,2.2,1.6,4.2,8.8,5.0,none
+94705,"Berkeley, Alameda County",Alameda,14437,False,1219,969,1341,372,0.0,1200,428.5,354.6,38.18,1.3,11.6,4.2,8.7,5.2,none
+95618,"Davis, Yolo County",Yolo,24701,False,1221,1115,1294,179,0.0,1239,543.6,231.8,24.14,3.5,3.7,4.4,8.5,4.7,none
+90034,"Los Angeles, Los Angeles County",Los Angeles,62996,False,1222,1048,1309,261,0.0,1204,608.0,298.6,39.21,4.9,8.4,2.9,7.3,3.1,none
+92071,"Santee, San Diego County",San Diego,66523,False,1222,1089,1314,225,0.0,1226,748.6,302.4,44.09,2.9,4.1,5.6,9.5,5.4,none
+95405,"Santa Rosa, Sonoma County",Sonoma,25083,False,1222,1036,1338,302,0.0,1252,645.8,266.1,55.11,3.6,4.1,5.4,9.7,6.1,none
+93465,"near Templeton, San Luis Obispo County",San Luis Obispo,10915,False,1223,993,1335,342,0.0,1268,637.3,232.3,41.15,3.4,2.5,5.3,9.3,6.0,none
+90230,"Culver City, Los Angeles County",Los Angeles,32129,False,1224,1103,1307,204,0.0,1221,635.0,281.6,36.56,3.5,6.6,3.8,10.1,4.5,cold
+90603,"Whittier, Los Angeles County",Los Angeles,19399,False,1224,1063,1315,252,0.0,1229,763.7,263.8,30.12,3.6,2.3,3.8,10.5,4.7,none
+94542,"Hayward, Alameda County",Alameda,17915,False,1224,1075,1310,235,0.0,1250,628.3,280.5,27.23,4.6,3.2,3.9,10.1,4.4,none
+94566,"Pleasanton, Alameda County",Alameda,42376,False,1225,1096,1320,224,0.0,1225,503.9,231.4,21.86,1.8,4.7,3.9,9.5,4.8,cold
+90068,"Los Angeles, Los Angeles County",Los Angeles,25829,False,1228,1027,1324,297,0.0,1209,530.0,302.1,41.4,5.9,8.0,3.6,7.6,4.0,none
+91506,"Burbank, Los Angeles County",Los Angeles,17688,False,1228,1073,1321,248,0.0,1248,758.2,287.4,38.99,4.0,3.9,4.4,9.9,4.9,none
+94547,"Hercules, Contra Costa County",Contra Costa,23418,False,1230,1039,1322,283,0.0,1244,544.4,298.4,30.07,3.0,3.8,3.9,12.4,4.9,none
+94587,"Union City, Alameda County",Alameda,66358,False,1230,1088,1308,220,0.0,1232,526.5,323.1,29.04,2.8,5.7,3.6,11.8,4.7,cold
+94303,"East Palo Alto, San Mateo County",San Mateo,48075,False,1233,1115,1309,194,0.0,1242,479.6,391.4,23.07,5.7,4.7,3.5,10.2,4.4,none
+92865,"Orange, Orange County",Orange,18966,False,1234,1105,1307,202,0.0,1254,663.6,291.1,25.56,4.6,2.4,4.2,9.9,4.8,none
+94556,"Moraga, Contra Costa County",Contra Costa,17428,False,1234,1056,1317,261,0.0,1251,575.7,210.6,19.63,1.6,1.3,4.0,9.4,5.4,cold
+95134,"San Jose, Santa Clara County",Santa Clara,31122,False,1234,740,1356,616,0.0,1084,910.2,339.4,23.23,1.7,7.5,1.5,4.9,1.7,none
+92620,"Irvine, Orange County",Orange,66854,False,1235,1109,1309,200,0.0,1228,403.9,239.9,17.38,4.3,2.9,2.8,9.1,3.6,cold
+95008,"Campbell, Santa Clara County",Santa Clara,52094,False,1236,1127,1304,177,0.0,1235,537.9,310.8,20.04,3.8,5.2,3.7,9.2,4.4,cold
+92887,"Yorba Linda, Orange County",Orange,18789,False,1237,1126,1312,186,0.0,1256,532.0,246.9,19.6,1.9,2.9,4.0,10.0,5.0,none
+93437,"near Vandenberg Village, Santa Barbara County",Santa Barbara,3482,False,1238,587,1357,770,0.0,1008,1124.0,154.4,30.1,3.6,0.6,1.7,2.7,1.2,none
+93611,"Clovis, Fresno County",Fresno,48960,False,1240,1133,1313,180,0.0,1249,746.4,287.3,49.18,3.3,4.6,4.9,9.7,5.4,none
+95003,"Aptos, Santa Cruz County",Santa Cruz,25963,False,1240,1058,1341,283,0.0,1258,519.1,201.3,35.61,2.8,1.9,5.2,9.9,6.2,none
+91208,"Glendale, Los Angeles County",Los Angeles,16008,False,1241,1136,1315,179,0.0,1264,538.7,238.7,33.69,3.3,4.3,4.5,9.8,5.2,none
+95834,"Sacramento, Sacramento County",Sacramento,34033,False,1241,1092,1328,236,0.0,1259,536.2,313.1,33.63,4.8,5.4,4.2,10.1,4.2,none
+90803,"Long Beach, Los Angeles County",Los Angeles,32681,False,1244,1151,1306,155,0.0,1262,603.8,237.5,25.17,3.3,3.1,4.2,8.8,4.9,none
+94507,"Alamo, Contra Costa County",Contra Costa,8690,False,1244,1084,1321,237,0.0,1265,687.9,254.3,21.84,1.9,2.3,4.0,9.3,5.7,cold
+90254,"Hermosa Beach, Los Angeles County",Los Angeles,19063,False,1248,1091,1328,237,0.0,1261,602.2,222.1,27.04,2.0,5.2,3.1,6.9,3.7,cold
+91602,"Los Angeles, Los Angeles County",Los Angeles,22789,False,1248,1037,1339,302,0.0,1263,682.2,302.0,40.24,5.8,5.2,3.8,7.6,3.8,none
+94066,"San Bruno, San Mateo County",San Mateo,42728,False,1248,1139,1315,176,0.0,1271,556.3,336.7,27.52,4.9,4.9,3.8,10.1,4.7,cold
+94005,"Brisbane, San Mateo County",San Mateo,5295,False,1250,980,1347,367,0.0,1308,704.4,341.0,30.39,1.6,2.9,4.6,10.4,5.2,none
+94904,"Kentfield, Marin County",Marin,12253,False,1250,1083,1335,252,0.0,1245,463.4,268.6,37.22,1.8,6.9,4.8,9.5,6.3,cold
+95131,"San Jose, Santa Clara County",Santa Clara,36980,False,1250,1113,1323,210,0.0,1269,510.2,314.4,22.86,4.4,3.7,2.9,10.9,3.7,none
+95819,"Sacramento, Sacramento County",Sacramento,16857,False,1251,1074,1332,258,0.0,1240,698.9,333.7,31.51,2.5,7.3,3.8,6.9,4.2,none
+90066,"Los Angeles, Los Angeles County",Los Angeles,58100,False,1252,1143,1315,172,0.0,1255,571.3,275.1,35.66,5.3,5.9,3.6,8.4,4.0,cold
+94025,"Menlo Park, San Mateo County",San Mateo,39029,False,1252,1111,1318,207,0.0,1243,494.6,371.6,20.6,3.3,7.0,3.4,8.1,4.4,none
+90840,"Long Beach, Los Angeles County",Los Angeles,2273,True,1254,1064,1344,280,0.0,1272,19.2,263.0,27.89,3.8,,,,,none
+94043,"Mountain View, Santa Clara County",Santa Clara,33584,False,1254,1096,1324,228,0.0,1236,460.6,380.0,21.37,3.4,7.7,2.7,7.5,3.3,none
+94040,"Mountain View, Santa Clara County",Santa Clara,35256,False,1255,1083,1333,250,0.0,1238,448.1,365.3,19.51,1.5,8.0,2.7,7.6,3.4,cold
+91436,"Los Angeles, Los Angeles County",Los Angeles,19941,False,1256,1093,1338,245,0.0,1270,493.3,272.5,33.72,2.1,6.4,4.6,9.3,5.7,none
+94061,"Redwood City, San Mateo County",San Mateo,37028,False,1257,1150,1317,167,0.0,1267,555.2,351.2,19.77,3.7,4.6,4.1,8.9,4.7,cold
+95035,"Milpitas, Santa Clara County",Santa Clara,78129,False,1258,1122,1324,202,0.0,1257,436.6,320.9,23.65,3.1,6.2,2.8,10.4,3.7,none
+95818,"Sacramento, Sacramento County",Sacramento,23993,False,1258,1083,1336,253,0.0,1253,636.9,352.1,35.07,2.4,7.7,4.2,8.7,4.7,none
+93619,"near Clovis, Fresno County",Fresno,65594,False,1259,1105,1328,223,0.0,1274,740.5,231.1,38.23,3.8,2.1,4.3,8.9,4.8,none
+95130,"Campbell, Santa Clara County",Santa Clara,14955,False,1259,1121,1333,212,0.0,1277,592.1,311.1,18.51,3.5,3.5,3.3,9.5,4.1,cold
+92107,"San Diego, San Diego County",San Diego,27745,False,1262,1065,1350,285,0.0,1260,690.8,348.1,49.33,5.9,6.2,3.7,6.6,3.9,cold
+93420,"Arroyo Grande, San Luis Obispo County",San Luis Obispo,31784,False,1263,1102,1342,240,0.0,1276,609.2,288.0,62.28,4.3,2.7,5.7,10.2,6.7,none
+94598,"Walnut Creek, Contra Costa County",Contra Costa,29206,False,1263,1163,1325,162,0.0,1266,611.4,252.7,21.2,1.5,3.3,4.0,9.3,5.5,none
+95765,"Rocklin, Placer County",Placer,46628,False,1265,1129,1321,192,0.0,1278,547.4,228.8,20.69,2.0,3.0,3.9,8.0,4.4,none
+94044,"Pacifica, San Mateo County",San Mateo,37274,False,1269,1188,1323,135,0.0,1285,600.2,266.2,23.43,2.1,2.6,4.3,9.9,5.1,none
+94131,"San Francisco, San Francisco County",San Francisco,31174,False,1270,1045,1357,312,0.0,1241,413.2,345.3,34.89,1.7,10.6,3.2,7.9,4.2,none
+94611,"Piedmont, Alameda County",Alameda,44012,False,1270,1062,1355,293,0.0,1246,518.1,365.4,39.17,1.5,10.5,3.5,8.6,4.6,none
+95124,"San Jose, Santa Clara County",Santa Clara,42973,False,1271,1182,1326,144,0.0,1280,606.6,291.2,18.91,2.6,3.3,3.7,9.3,4.4,cold
+94960,"San Anselmo, Marin County",Marin,15812,False,1272,1134,1340,206,0.0,1287,571.5,215.0,31.28,1.1,3.8,4.4,8.7,5.4,none
+90713,"Lakewood, Los Angeles County",Los Angeles,27958,False,1274,1169,1337,168,0.0,1294,739.8,285.9,32.57,2.7,1.9,4.5,10.1,4.8,none
+92117,"San Diego, San Diego County",San Diego,51725,False,1274,1160,1345,185,0.0,1281,602.3,375.7,49.83,5.3,5.3,4.8,9.2,5.3,cold
+90703,"Cerritos, Los Angeles County",Los Angeles,47867,False,1275,1121,1342,221,0.0,1284,536.1,303.3,34.47,3.6,2.6,3.5,12.7,5.1,none
+94530,"El Cerrito, Contra Costa County",Contra Costa,26338,False,1275,1140,1342,202,0.0,1273,549.5,343.8,39.11,3.5,7.3,3.9,10.1,5.0,cold
+92614,"Irvine, Orange County",Orange,20623,False,1281,1175,1343,168,0.0,1282,377.0,242.7,17.93,1.7,3.6,3.4,8.6,3.9,none
+92111,"San Diego, San Diego County",San Diego,49850,False,1283,1167,1352,185,0.0,1286,662.1,388.3,53.32,4.5,5.2,4.6,9.9,5.0,cold
+94402,"San Mateo, San Mateo County",San Mateo,28682,False,1283,1174,1340,166,0.0,1289,485.9,357.1,25.69,3.5,6.5,3.6,8.8,4.8,cold
+94403,"San Mateo, San Mateo County",San Mateo,44124,False,1284,1180,1341,161,0.0,1293,498.3,360.0,25.6,3.1,6.4,3.7,9.0,4.5,cold
+95054,"Santa Clara, Santa Clara County",Santa Clara,23445,False,1284,1115,1349,234,0.0,1279,449.0,330.2,21.66,3.5,6.3,2.2,7.7,2.8,none
+90039,"Los Angeles, Los Angeles County",Los Angeles,21689,False,1285,1182,1351,169,0.0,1297,557.4,306.5,42.38,5.5,5.0,3.7,10.1,4.4,none
+93711,"near Old Fig Garden, Fresno County",Fresno,30507,False,1285,1159,1348,189,0.0,1301,624.7,297.9,53.34,3.1,3.7,5.3,10.4,6.2,none
+92009,"Carlsbad, San Diego County",San Diego,42632,False,1286,1170,1341,171,0.0,1291,685.1,248.3,30.44,3.5,2.1,4.3,8.6,5.1,cold
+94536,"Fremont, Alameda County",Alameda,73119,False,1288,1200,1334,134,0.0,1296,526.1,311.7,27.73,2.9,6.1,3.3,9.7,4.0,cold
+93106,"University of California-Santa Barbara, Santa Barbara County",Santa Barbara,6507,True,1289,637,1380,743,0.0,1357,1.3,226.9,22.16,1.2,0.0,1.2,1.4,0.7,none
+94526,"Danville, Contra Costa County",Contra Costa,39578,False,1289,1177,1350,173,0.0,1298,550.0,242.4,20.67,1.5,1.5,4.2,9.3,5.4,cold
+91423,"Los Angeles, Los Angeles County",Los Angeles,28765,False,1290,1135,1356,221,0.0,1299,682.8,290.2,37.19,5.9,3.2,3.8,7.7,4.0,none
+92103,"San Diego, San Diego County",San Diego,35554,False,1290,1121,1358,237,0.0,1275,616.0,384.3,56.07,3.4,8.4,4.1,8.1,4.9,cold
+92782,"Tustin, Orange County",Orange,28080,False,1290,1195,1341,146,0.0,1304,384.7,259.1,20.08,3.9,2.8,3.0,8.8,3.7,none
+94127,"San Francisco, San Francisco County",San Francisco,21124,False,1291,1124,1367,243,0.0,1292,495.7,337.3,33.42,1.0,7.1,4.0,10.2,5.5,none
+92109,"San Diego, San Diego County",San Diego,46201,False,1292,1157,1360,203,0.0,1290,803.7,355.3,47.28,5.7,4.4,3.1,5.5,3.4,cold
+94538,"Fremont, Alameda County",Alameda,64414,False,1293,1228,1332,104,0.0,1303,486.5,304.5,26.75,3.5,5.8,3.1,9.3,3.7,cold
+90278,"Redondo Beach, Los Angeles County",Los Angeles,41425,False,1294,1127,1352,225,0.0,1307,755.1,251.9,30.83,2.8,2.6,3.4,8.3,3.9,none
+93737,"near Tarpey Village, Fresno County",Fresno,7787,False,1294,1083,1370,287,0.0,1338,712.7,265.5,51.86,3.6,2.7,3.9,8.9,4.4,none
+91604,"Los Angeles, Los Angeles County",Los Angeles,31602,False,1295,1177,1355,178,0.0,1305,572.5,285.7,37.73,5.1,5.2,3.6,7.5,4.0,none
+94002,"Belmont, San Mateo County",San Mateo,27608,False,1296,1177,1356,179,0.0,1306,546.6,325.2,21.65,2.6,5.1,3.5,8.6,4.6,cold
+94957,"Ross, Marin County",Marin,2606,False,1296,993,1369,376,0.0,1327,695.6,238.8,33.95,1.0,0.7,4.4,8.6,6.0,cold
+92145,"San Diego, San Diego County",San Diego,4394,False,1298,614,1386,772,0.0,1385,508.4,374.8,49.7,0.0,0.0,1.1,1.3,0.7,cold
+94920,"Tiburon, Marin County",Marin,13079,False,1298,1187,1348,161,0.0,1313,567.6,210.0,28.16,1.7,1.3,4.2,8.9,6.0,cold
+94805,"Richmond, Contra Costa County",Contra Costa,11490,False,1300,1160,1365,205,0.0,1319,658.8,349.1,39.39,3.2,3.4,4.4,11.0,5.1,none
+92064,"Poway, San Diego County",San Diego,46318,False,1302,1207,1348,141,0.0,1314,666.8,270.1,35.34,3.1,2.5,4.6,9.3,5.3,cold
+94596,"San Miguel, Contra Costa County",Contra Costa,21002,False,1303,1202,1357,155,0.0,1310,490.2,297.3,26.14,4.1,4.9,3.6,7.9,4.4,none
+95070,"Saratoga, Santa Clara County",Santa Clara,30862,False,1304,1169,1358,189,0.0,1312,443.7,299.8,16.74,0.9,1.1,3.3,11.0,5.2,cold
+90402,"Santa Monica, Los Angeles County",Los Angeles,13217,False,1305,1226,1348,122,0.0,1316,461.0,225.9,29.42,1.6,3.6,4.1,9.0,5.6,none
+94618,"Oakland, Alameda County",Alameda,15454,False,1305,1084,1373,289,0.0,1283,490.5,377.3,40.01,1.2,10.0,3.4,8.0,4.5,none
+93730,"Fresno, Fresno County",Fresno,17181,False,1307,1118,1370,252,0.0,1322,546.4,268.8,40.44,1.0,5.9,4.2,9.3,5.1,none
+94065,"Redwood City, San Mateo County",San Mateo,11673,False,1308,1137,1368,231,0.0,1321,609.1,327.6,21.84,1.3,4.8,2.7,8.1,3.7,cold
+94583,"San Ramon, Contra Costa County",Contra Costa,40400,False,1308,1223,1357,134,0.0,1309,412.0,242.9,21.55,1.4,3.8,3.3,8.9,4.2,cold
+91011,"La Cañada Flintridge, Los Angeles County",Los Angeles,19935,False,1310,1198,1352,154,0.0,1317,695.7,230.3,32.29,2.0,1.2,3.6,9.5,4.8,none
+95014,"Cupertino, Santa Clara County",Santa Clara,62697,False,1310,1227,1355,128,0.0,1315,427.8,329.5,17.77,1.8,4.1,2.5,9.6,3.8,cold
+95051,"Santa Clara, Santa Clara County",Santa Clara,58682,False,1310,1238,1355,117,0.0,1311,457.5,330.7,19.66,2.4,5.2,2.7,8.4,3.5,cold
+94706,"Albany, Alameda County",Alameda,19414,False,1311,1166,1368,202,0.0,1300,480.0,349.1,39.79,2.8,8.9,3.2,7.9,3.9,cold
+92067,"Rancho Santa Fe, San Diego County",San Diego,7837,False,1314,1184,1362,178,0.0,1335,572.8,262.7,30.49,2.3,0.9,4.6,9.6,6.3,cold
+92121,"San Diego, San Diego County",San Diego,6131,False,1314,1046,1372,326,0.0,1333,739.9,342.0,42.41,2.3,5.9,2.9,6.5,3.1,cold
+94560,"Newark, Alameda County",Alameda,54507,False,1314,1232,1351,119,0.0,1320,627.6,330.2,27.88,3.7,3.4,3.4,10.0,4.1,cold
+90077,"Los Angeles, Los Angeles County",Los Angeles,11587,False,1315,1238,1356,118,0.0,1326,480.9,223.2,28.06,1.7,1.2,4.3,9.4,5.7,none
+92011,"Carlsbad, San Diego County",San Diego,23748,False,1315,1218,1357,139,0.0,1323,613.4,263.0,31.87,3.8,1.7,4.3,8.9,5.3,cold
+92122,"San Diego, San Diego County",San Diego,45411,False,1316,1146,1371,225,0.0,1302,452.7,377.2,48.17,3.6,8.9,3.6,7.0,4.0,none
+91105,"Pasadena, Los Angeles County",Los Angeles,10719,False,1317,1204,1366,162,0.0,1324,644.4,287.1,39.02,1.7,5.5,3.6,9.3,5.1,none
+94022,"Los Altos, Santa Clara County",Santa Clara,21903,False,1318,1225,1363,138,0.0,1325,448.1,340.8,16.33,1.0,3.0,3.4,9.9,5.3,cold
+95030,"Los Gatos, Santa Clara County",Santa Clara,12890,False,1320,1252,1359,107,0.0,1332,479.7,287.4,19.74,0.9,2.3,3.9,9.6,5.5,cold
+93720,"Fresno, Fresno County",Fresno,48261,False,1321,1234,1362,128,0.0,1329,712.2,300.0,48.14,3.2,3.5,4.5,9.4,5.2,none
+94588,"Pleasanton, Alameda County",Alameda,36689,False,1324,1251,1367,116,0.0,1328,475.9,253.9,24.1,2.6,3.1,3.2,8.8,4.1,cold
+94941,"Mill Valley, Marin County",Marin,33655,False,1326,1270,1357,87,0.0,1330,517.7,246.7,32.89,2.7,3.0,4.4,8.9,5.6,cold
+95032,"near Los Gatos, Santa Clara County",Santa Clara,29129,False,1327,1254,1361,107,0.0,1334,417.1,289.1,18.61,1.7,2.4,3.7,9.1,5.0,cold
+92119,"San Diego, San Diego County",San Diego,22217,False,1328,1232,1373,141,0.0,1336,620.6,334.1,50.21,3.0,4.9,4.7,9.1,5.5,none
+92108,"San Diego, San Diego County",San Diego,20148,False,1330,1158,1377,219,0.0,1331,697.9,391.6,55.97,2.9,6.8,3.4,6.8,3.4,cold
+94027,"Atherton, San Mateo County",San Mateo,6993,False,1332,1234,1371,137,0.0,1347,603.0,360.0,19.83,1.7,1.7,3.8,8.8,5.5,none
+94404,"Foster City, San Mateo County",San Mateo,35881,False,1335,1266,1370,104,0.0,1337,378.2,349.7,25.99,2.2,5.9,2.9,8.7,4.2,cold
+94925,"Corte Madera, Marin County",Marin,11947,False,1335,1188,1371,183,0.0,1346,673.2,266.1,36.39,2.0,1.5,4.4,8.8,5.3,cold
+92075,"Solana Beach, San Diego County",San Diego,13914,False,1337,1253,1371,118,0.0,1344,529.7,325.3,38.94,3.3,4.9,4.4,8.7,5.6,cold
+90808,"Long Beach, Los Angeles County",Los Angeles,39801,False,1338,1298,1362,64,0.0,1345,559.3,278.6,30.9,2.3,2.3,4.3,9.6,4.8,none
+92126,"San Diego, San Diego County",San Diego,73538,False,1338,1268,1371,103,0.0,1340,519.0,348.8,44.98,5.5,4.2,3.7,9.8,4.2,cold
+92024,"Encinitas, San Diego County",San Diego,49609,False,1340,1292,1366,74,0.0,1341,483.5,286.3,34.2,3.4,3.8,4.4,8.6,5.2,cold
+92106,"San Diego, San Diego County",San Diego,30483,False,1340,1256,1374,118,0.0,1343,626.1,336.0,48.25,4.2,4.4,4.3,7.7,5.0,cold
+94070,"San Carlos, San Mateo County",San Mateo,31515,False,1342,1291,1370,79,0.0,1342,539.3,343.5,21.58,0.6,3.9,3.7,8.4,4.7,cold
+94087,"Sunnyvale, Santa Clara County",Santa Clara,57559,False,1342,1284,1372,88,0.0,1339,486.4,341.4,18.82,1.4,3.7,2.7,8.9,3.9,cold
+94024,"Los Altos, Santa Clara County",Santa Clara,20199,False,1343,1273,1375,102,0.0,1348,514.2,351.2,18.09,1.3,1.9,3.2,9.7,5.0,cold
+94708,"Berkeley, Alameda County",Alameda,12685,False,1343,1268,1370,102,0.0,1353,570.5,278.4,30.91,1.5,2.7,4.1,9.5,5.9,none
+94062,"Redwood City, San Mateo County",San Mateo,22409,False,1345,1286,1371,85,0.0,1350,495.0,336.3,18.8,1.3,2.2,4.0,8.6,5.2,cold
+91108,"San Marino, Los Angeles County",Los Angeles,12216,False,1346,1257,1374,117,0.0,1355,514.2,260.6,35.31,3.1,0.4,3.0,10.9,4.7,none
+90266,"Manhattan Beach, Los Angeles County",Los Angeles,34210,False,1347,1303,1369,66,0.0,1354,540.7,236.3,29.13,1.4,2.6,3.3,7.8,4.3,cold
+95835,"Sacramento, Sacramento County",Sacramento,40910,False,1350,1305,1370,65,0.0,1358,545.1,286.4,32.1,1.6,3.6,3.7,9.4,4.2,none
+91913,"Chula Vista, San Diego County",San Diego,57294,False,1351,1293,1375,82,0.0,1363,526.5,247.2,45.21,3.6,3.1,3.1,9.4,3.6,cold
+94568,"Dublin, Alameda County",Alameda,71387,False,1351,1281,1378,97,0.0,1351,464.8,247.0,23.42,1.6,2.4,2.5,7.7,2.9,cold
+90245,"El Segundo, Los Angeles County",Los Angeles,16769,False,1352,1299,1372,73,0.0,1364,591.0,247.1,31.64,2.4,2.0,3.3,7.5,3.7,cold
+90293,"Los Angeles, Los Angeles County",Los Angeles,14553,False,1352,1297,1373,76,0.0,1360,480.6,239.1,30.66,3.0,2.4,3.1,7.2,3.7,cold
+92116,"San Diego, San Diego County",San Diego,38478,False,1352,1265,1377,112,0.0,1349,661.9,397.7,58.31,3.7,5.8,3.5,7.1,3.7,none
+91915,"Chula Vista, San Diego County",San Diego,35322,False,1354,1257,1377,120,0.0,1365,420.3,220.1,41.5,3.7,2.2,2.8,8.8,3.3,cold
+92123,"San Diego, San Diego County",San Diego,32174,False,1354,1254,1379,125,0.0,1356,643.1,392.3,55.1,5.9,3.1,3.8,7.8,4.0,cold
+94539,"Fremont, Alameda County",Alameda,51121,False,1354,1300,1374,74,0.0,1352,390.8,294.8,24.8,1.4,2.9,2.5,10.3,3.8,cold
+94549,"Lafayette, Contra Costa County",Contra Costa,28238,False,1354,1318,1373,55,0.0,1361,505.0,279.8,25.48,0.8,2.1,4.0,9.0,5.4,cold
+94010,"Hillsborough, San Mateo County",San Mateo,43025,False,1356,1321,1375,54,0.0,1366,494.2,337.4,25.21,2.6,3.0,3.6,8.9,4.8,cold
+94563,"Orinda, Contra Costa County",Contra Costa,18206,False,1356,1291,1378,87,0.0,1362,466.4,306.7,30.23,0.9,4.2,3.9,9.4,5.6,cold
+90045,"Los Angeles, Los Angeles County",Los Angeles,39257,False,1357,1309,1375,66,0.0,1359,563.3,270.1,34.78,2.2,4.1,3.2,7.7,3.6,none
+94502,"Alameda, Alameda County",Alameda,13430,False,1357,1266,1377,111,0.0,1368,623.9,299.7,33.15,1.7,1.7,3.3,10.3,4.6,none
+90049,"Los Angeles, Los Angeles County",Los Angeles,35245,False,1361,1328,1375,47,0.0,1367,479.0,261.3,33.32,1.9,4.0,3.4,7.3,4.4,none
+94707,"Berkeley, Alameda County",Alameda,12094,False,1361,1310,1378,68,0.0,1370,538.7,297.9,33.82,0.8,3.8,3.9,9.2,5.7,cold
+91030,"South Pasadena, Los Angeles County",Los Angeles,26068,False,1362,1311,1377,66,0.0,1369,642.7,285.3,39.2,2.8,3.1,2.9,9.0,3.8,none
+90064,"Los Angeles, Los Angeles County",Los Angeles,26381,False,1366,1320,1378,58,0.0,1371,490.4,289.0,37.75,2.3,4.6,3.5,8.3,4.3,none
+92128,"San Diego, San Diego County",San Diego,54307,False,1366,1335,1378,43,0.0,1372,570.2,317.2,41.38,2.3,3.5,4.3,9.4,5.5,cold
+92037,"San Diego, San Diego County",San Diego,35926,False,1370,1334,1381,47,0.0,1373,447.5,334.2,42.27,2.7,4.7,4.2,8.3,5.5,none
+92120,"San Diego, San Diego County",San Diego,34570,False,1374,1342,1382,40,0.0,1375,569.9,338.1,49.09,3.3,3.1,4.3,8.3,4.9,cold
+94555,"Fremont, Alameda County",Alameda,32037,False,1374,1353,1381,28,0.0,1374,453.8,344.7,30.07,2.2,2.7,2.6,9.9,3.6,cold
+92127,"near Del Dios, San Diego County",San Diego,49509,False,1375,1329,1382,53,0.0,1377,605.9,288.6,36.62,1.7,2.6,3.0,7.9,3.7,cold
+90094,"Los Angeles, Los Angeles County",Los Angeles,9869,False,1376,1337,1382,45,0.0,1378,430.9,264.6,34.18,1.1,2.7,2.3,5.9,2.8,cold
+92118,"Coronado, San Diego County",San Diego,16894,False,1376,1349,1382,33,0.0,1376,476.7,304.3,49.69,3.7,3.5,3.9,7.3,4.8,none
+92014,"San Diego, San Diego County",San Diego,10926,False,1380,1348,1385,37,0.0,1379,497.4,334.5,40.07,1.1,2.8,4.0,8.5,5.7,cold
+92129,"San Diego, San Diego County",San Diego,54144,False,1381,1375,1384,9,0.0,1380,467.4,330.3,42.02,3.1,1.8,3.6,9.1,4.3,cold
+92130,"San Diego, San Diego County",San Diego,58946,False,1383,1378,1386,8,0.0,1381,380.0,335.1,40.43,2.9,2.8,2.9,7.6,3.6,cold
+92131,"San Diego, San Diego County",San Diego,33717,False,1383,1377,1386,9,0.0,1382,403.2,309.4,40.63,1.5,2.6,3.3,8.2,4.2,cold
+93410,"California Polytechnic State University, San Luis Obispo County",San Luis Obispo,2812,True,1384,1376,1386,10,0.0,1383,11.1,277.0,51.34,2.1,,3.6,2.6,1.4,none
+92124,"San Diego, San Diego County",San Diego,26957,False,1385,1383,1388,5,0.0,1384,509.4,377.4,52.62,1.7,1.4,3.8,7.3,4.0,cold
+92140,"San Diego, San Diego County",San Diego,2038,False,1386,768,1388,620,0.0,1386,13.4,363.4,52.65,,,1.3,1.5,0.9,cold
+92134,"San Diego, San Diego County",San Diego,290,True,1387,836,1389,553,0.0,1387,0.0,362.6,55.21,0.0,,1.1,1.3,0.7,none
+91608,"near West Hollywood, Los Angeles County",Los Angeles,0,True,,,,,,,,,,,,,,,
+94128,"near Millbrae, San Mateo County",San Mateo,0,True,,,,,,,,,,,,,,,

@@ -17,7 +17,7 @@ import s from './map.module.css';
  */
 export default function Legend({ layer }: { layer: LayerDef }) {
   return (
-    <div key={layer.id} className={s.detail}>
+    <div key={layer.id} className={s.enter}>
       <p className={s.legendHead}>{layer.name}</p>
 
       {layer.kind === 'categorical' ? (

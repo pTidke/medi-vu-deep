@@ -16,6 +16,26 @@ import uncertainty from '@/public/data/uncertainty.json';
 import rankings from '@/public/data/rankings.json';
 import hotspots from '@/public/data/hotspots.json';
 
+/* ---- Site constants ------------------------------------------------------
+   Not pipeline output, but shared by the footer, the map rail, the sitemap and
+   the social-card metadata, so they live in one place rather than four. */
+
+/** Canonical origin. One env var so a custom domain is a one-line change. */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '') ?? 'https://medi-vu-deep.vercel.app';
+export const REPO_URL = 'https://github.com/pTidke/medi-vu-deep';
+export const ISSUES_URL = `${REPO_URL}/issues`;
+export const CSV_PATH = '/data/medivu_zcta.csv';
+
+/** The one sentence that names every source and its vintage. Printed in the
+ *  map rail and the site footer, so a vintage can only ever be updated once. */
+export const SOURCE_VINTAGES =
+  'Deaths CDPH 2019–24 · Prevalence CDC PLACES 2025 · Population and coverage '
+  + 'ACS 2020–24 · Providers NPPES · Clinic staffing HCAI 2024 · Boundaries and '
+  + 'place names TIGER 2025. Access is driving time over the OpenStreetMap road '
+  + 'network, routed with OSRM at free-flow speeds, so it knows no rush hour and '
+  + 'no bus timetable.';
+
 export interface Summary {
   generated?: string;
   n_zcta?: number;

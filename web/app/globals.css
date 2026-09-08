@@ -5,87 +5,159 @@
 
   Every measurement on screen — map fills, bars, rank intervals, legend swatches
   — is drawn from the ochre ramp, or from the two-pole diverging pair reserved
-  for the cluster classification. Everything else (nav, links, buttons, focus
-  rings, the selected-area outline, table rules) is achromatic ink. You can
-  always tell at a glance which marks are the data and which are the chrome,
-  without a legend and without learning a convention.
+  for the cluster classification. Everything else (page, rail, nav, links,
+  buttons, focus rings, the selected-area outline, table rules) is achromatic
+  ink at CHROMA ZERO. You can always tell at a glance which marks are the data
+  and which are the chrome, without a legend and without learning a convention.
 
-  This is stricter than the old dark build, which used teal for chrome. On a
-  light surface teal and the cluster blue measure ΔE 10.7 in normal vision —
-  below the 15 floor, so full-colour readers would struggle to separate a
-  control from a cold-spot polygon. Removing hue from the interface fixes that
-  by construction rather than by tuning.
+  CHROMA ZERO IS THE POINT, and it is why the surfaces changed. The previous
+  build ran on a warm near-white (#F6F6F3, ~0.005 chroma toward yellow) called
+  `--paper`. That broke the rule above: a tinted surface is chrome carrying hue,
+  and it competed with the ramp sitting on top of it — the palest data step
+  measured 1.07:1 against the page, which is to say invisible. Neutralising the
+  surface is what lets the ramp keep a genuinely pale low end and still be seen.
 
-  The ramp is single-hue (32° spread, ochre→rust) and ordered by luminance, so
-  on paper well-served areas recede toward the background and underserved areas
-  darken. DARK ALWAYS MEANS WORSE, on the map and in every chart. (The dark
-  build ran the other way round; the map, the legend and the charts all flipped
-  together, which is why the ramp lives in exactly one place.)
+  The ramp is single-hue (44 degrees of ochre->rust) and ordered by luminance, so
+  well-served areas recede toward the background and underserved areas darken.
+  DARK ALWAYS MEANS WORSE, on the map and in every chart. Greyscale luminance
+  runs 159 > 112 > 74 > 41 > 17, so the sequence survives a black-and-white
+  print and a monochromat's screen intact.
+
+  EVERY VALUE BELOW WAS SOLVED, NOT PICKED. Text pairs clear 4.5:1, control
+  borders clear 3:1 on every surface they sit on, adjacent ramp steps clear
+  1.35:1, and the two greys that encode different claims clear 2.0:1 and dE 23
+  under simulated deuteranopia and protanopia. Change one and re-run the check
+  before shipping it.
 */
 :root {
   color-scheme: light;
 
-  /* --- surfaces, achromatic ------------------------------------------- */
-  --paper: #F6F6F3;        /* page plane */
-  --surface: #FFFFFF;      /* cards, rail, popovers */
-  --sunken: #F1F1ED;       /* wells, table heads, tracks */
-  --raised: #FAFAF8;       /* hover wash on a white surface */
+  /* --- surfaces, chroma 0 --------------------------------------------- */
+  --bg: #F3F3F3;           /* page plane */
+  --panel: #FFFFFF;        /* cards, rail, popovers */
+  --well: #EDEDED;         /* wells, table heads, chart tracks */
+  --hover: #F8F8F8;        /* hover wash on a panel */
 
-  --line: #E2E3DE;         /* hairline */
-  --line-soft: #EDEEE9;    /* hairline, quieter */
-  --line-strong: #CFD1CB;  /* baselines, axis rules */
+  /* The map is a lit instrument face sitting on a slightly darker page. That
+     one step of separation is load-bearing: it is what gives the ramp's palest
+     step something to be seen against (1.56:1, up from 1.07:1). */
+  --map-base: #FFFFFF;
 
-  --ink: #15191B;          /* primary text, selection, focus */
-  --ink-2: #454E51;        /* secondary text */
-  --ink-3: #68716F;        /* muted: axis labels, captions (4.6:1 on white) */
-  --ink-4: #949B98;        /* faintest legible: units, tick text */
+  --rule: #DCDCDC;         /* hairline, decorative — table rules, card edges */
+  --rule-soft: #E8E8E8;    /* hairline, quieter */
+  /* Boundaries that IDENTIFY a control (input, button, switch) and therefore
+     owe 3:1 under WCAG 1.4.11. Decorative hairlines above do not; conflating
+     the two is why the old search field had a 1.29:1 border. */
+  --rule-control: #888888;
 
-  /* --- data: sequential ramp, light → dark, worse = darker ------------- */
-  --r0: #FBEDD6;
-  --r1: #EFCE96;
-  --r2: #DDA353;
-  --r3: #C0762A;
-  --r4: #8E4715;
+  --ink: #181818;          /* primary text, selection, focus */
+  --ink-2: #4C4C4C;        /* secondary text — 8.59:1 on panel */
+  --ink-3: #6B6B6B;        /* muted text floor — 4.55:1 on the DARKEST surface
+                              it is allowed on. Captions, placeholders, axis
+                              labels, tile labels, list markers all live here. */
 
-  /* Single-series charts take the ramp's fourth step: dark enough to read as
-     a mark on white, light enough that a row of them is not a wall of ink. */
-  --series: #C0762A;
-  --series-soft: #F3DFC1;  /* track / wash under the series colour */
+  /* THERE IS NO FOURTH INK, AND THAT IS THE POINT. The previous build carried a
+     --ink-4 at #949B98 — 2.84:1 on white — and used it for nineteen roles
+     including every eyebrow, every stat-tile label, every chart caption and the
+     search placeholder. A muted grey that fails AA is not a design token, it is
+     a trap: it reads as "the quiet one" at the call site and as unreadable on
+     the screen. Deleting it is what makes the failure unreproducible. Every
+     grey in this system clears 4.5:1 on every surface it is allowed on. */
 
-  /* --- data: diverging pair, clusters only ----------------------------- */
-  /* Validated all-pairs on this surface: CVD ΔE 20.0, normal ΔE 25.5. */
+  /* --- data: sequential ramp, light -> dark, worse = darker ------------ */
+  --r0: #E2CCAB;
+  --r1: #DFA667;
+  --r2: #D77C3A;
+  --r3: #B95021;
+  --r4: #832C18;
+
+  /* Single-series charts take the ramp's fourth step: dark enough to read as a
+     mark on white and to carry a white inline label at 4.96:1, light enough
+     that a column of them is not a wall of ink. */
+  --series: #B95021;
+  --series-soft: #F3E3D2;  /* wash under the series colour */
+
+  /* --- data: diverging pair, cluster classification only --------------- */
+  /* Unchanged from the previous build, and unchanged on purpose: under
+     simulated deuteranopia these render #767600 and #6161a7 (dE 96.2), under
+     protanopia dE 74.0. The pair works; nothing about neutralising the
+     surfaces gives a reason to touch it. */
   --hot: #B44A17;
   --cold: #2C6FA6;
-  /* Tested and unremarkable: light enough to recede on the map, dark enough to
-     read as a filled segment on a white card. */
-  --neutral: #EDEEE9;
-  /* Never tested. Deliberately a step darker than --neutral, because "we did
-     not measure this" and "we measured this and found nothing" are different
-     claims and must not land on the same grey. */
-  --no-data: #DCDEDA;
+  /* Tested and unremarkable. */
+  --neutral: #D7D7D7;
+  /* Never tested. Two full steps off --neutral (2.0:1, dE 23.1 under CVD)
+     because "we did not measure this" and "we measured this and found nothing"
+     are different claims. The old pair sat at 1.16:1 / dE 5.7 — the same grey
+     twice, while the comment beside them insisted they differed. */
+  --no-data: #989898;
 
   /* --- type ------------------------------------------------------------ */
-  --sans: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
-  --mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
-  --display: var(--font-fraunces), Georgia, serif;
+  /* Words are sans. Measured quantities are mono. See app/layout.tsx. */
+  --sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Modular scale, ratio 1.25, base 16px. Seven steps, numbered so a value off
+     the scale is obvious at the call site.
+
+     The previous build had TWENTY-THREE distinct sizes between 10px and 27px,
+     most of them ~4% apart (10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5 ...).
+     A 4% step is below the threshold where a size difference reads as a
+     decision, so nothing was visibly senior to anything else and every surface
+     flattened out. These are 25% apart; each step is meant to be seen.
+
+       --t-1  micro labels, uppercase tracked only, legend ends
+       --t-2  captions, table cells, chart labels, rail secondary text
+       --t-3  body copy, rail body, UI text
+       --t-4  lede, stat figures, card titles
+       --t-5  h3 / section subheads
+       --t-6  h2 / rail headline
+       --t-7  h1, fluid
+
+     --t-1 is the one sub-ratio step (11px, 1.18 off --t-2). It is reserved for
+     uppercase tracked labels, whose cap-height reads about the same as 13px
+     lowercase, and it is never used for sentences. */
+  --t-1: 0.6875rem;   /* 11px */
+  --t-2: 0.8125rem;   /* 13px */
+  --t-3: 1rem;        /* 16px */
+  --t-4: 1.25rem;     /* 20px */
+  --t-5: 1.5625rem;   /* 25px */
+  --t-6: 1.9375rem;   /* 31px */
+  --t-7: clamp(2.4375rem, 1.75rem + 2.8vw, 3.4375rem);  /* 39 -> 55px */
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.09em;
 
   /* --- metrics --------------------------------------------------------- */
-  --rail-w: 408px;
-  --nav-h: 56px;
+  --rail-w: 25.5rem;
+  --nav-h: 3.5rem;
   --measure: 68ch;
-  --radius: 6px;
-  --radius-lg: 10px;
+  --radius: 5px;
+  --radius-lg: 9px;
 
   /* --- motion ---------------------------------------------------------- */
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  /* ease-out-quart: fast departure, long settle. No overshoot anywhere on this
+     site — a bounce on a measurement reads as a wobble in the measurement. */
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-fast: 110ms;
   --t: 200ms;
   --t-slow: 420ms;
 
-  /* Shadows are used for one thing only: lifting a surface that genuinely
-     floats over the map. Never for decoration on a flat page. */
-  --lift: 0 1px 2px rgba(21, 25, 27, .05), 0 8px 24px -12px rgba(21, 25, 27, .18);
+  /* Shadows lift a surface that genuinely floats over the map. Never
+     decoration on a flat page. */
+  --lift: 0 1px 2px rgba(24, 24, 24, .05), 0 8px 24px -12px rgba(24, 24, 24, .18);
+
+  /* --- z-index scale, semantic ----------------------------------------- */
+  --z-marker: 1;
+  --z-map-chrome: 6;
+  --z-search: 7;
+  --z-overlay: 20;
+  --z-nav: 40;
 }
 
 * { box-sizing: border-box; }
@@ -105,10 +177,10 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -121,7 +193,7 @@ body { overflow-x: hidden; }
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--rule-control);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   transition: text-decoration-color var(--t-fast) var(--ease);
@@ -136,9 +208,10 @@ a:hover { text-decoration-color: var(--ink); }
 
 ::selection { background: var(--r1); color: var(--ink); }
 
-/* Numerals are data, so they are always mono and always tabular: columns of
-   figures line up and a changing value does not reflow its neighbours. The
-   exception is a display-size figure, where equal-width digits look loose —
+/* Numerals are measurements, so they are mono and tabular: columns of figures
+   line up and a changing value does not reflow its neighbours. This is the
+   type system's one rule — a glyph is set by what it IS, not by where it sits.
+   The exception is a display-size figure, where equal-width digits look loose;
    .figure below opts back out. */
 .num, .mono, table td {
   font-family: var(--mono);
@@ -149,29 +222,31 @@ a:hover { text-decoration-color: var(--ink); }
 /* ---------- typography ---------- */
 
 h1 {
-  font-family: var(--display);
-  font-optical-sizing: auto;
-  font-weight: 600;
-  letter-spacing: -.02em;
-  line-height: 1.04;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: var(--t-7);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--lh-tight);
+  text-wrap: balance;
   margin: 0;
 }
 
 h2, h3, h4 {
   font-family: var(--sans);
   font-weight: 600;
-  letter-spacing: -.012em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: var(--lh-snug);
+  text-wrap: balance;
   margin: 0;
 }
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: var(--t-1);
   font-weight: 500;
-  letter-spacing: .16em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--ink-4);
+  color: var(--ink-3);
   margin: 0 0 12px;
 }
 
@@ -182,20 +257,20 @@ h2, h3, h4 {
   align-items: center;
   gap: 24px;
   padding: 0 20px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule);
   background: rgba(255, 255, 255, .82);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: var(--z-nav);
 }
 
 .nav .wordmark {
-  font-family: var(--display);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -.02em;
+  font-family: var(--sans);
+  font-size: var(--t-3);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
   color: var(--ink);
   text-decoration: none;
   flex: none;
@@ -232,7 +307,7 @@ h2, h3, h4 {
 .nav .links a {
   position: relative;
   flex: none;
-  font-size: 13.5px;
+  font-size: var(--t-2);
   line-height: 1;
   color: var(--ink-3);
   padding: 8px 10px;
@@ -240,13 +315,13 @@ h2, h3, h4 {
   text-decoration: none;
   transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
-.nav .links a:hover { color: var(--ink); background: var(--sunken); }
-.nav .links a[aria-current='page'] { color: var(--ink); }
+.nav .links a:hover { color: var(--ink); background: var(--well); }
+.nav .links a[aria-current='page'] { color: var(--ink); font-weight: 500; }
 
 /* The active marker is one element that slides between items rather than a
    border appearing under each. Movement makes the change legible; a border
-   that blinks on and off does not. */
-/* Base width is 1px and the slide is a single transform: translateX for the
+   that blinks on and off does not.
+   Base width is 1px and the slide is a single transform: translateX for the
    position, scaleX for the length. Animating `width` would relayout the marker
    on every frame for no visual gain. */
 .nav .marker {
@@ -259,32 +334,22 @@ h2, h3, h4 {
   transform-origin: left center;
   transition: transform var(--t-slow) var(--ease-out), opacity var(--t) var(--ease);
   pointer-events: none;
-}
-
-.nav .stamp {
-  flex: none;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .06em;
-  color: var(--ink-4);
-  padding-left: 18px;
-  margin-left: 2px;
-  border-left: 1px solid var(--line);
-  white-space: nowrap;
+  z-index: var(--z-marker);
 }
 
 /* ---------- page scaffolding ---------- */
 .page { padding: 44px 22px 112px; }
 .wrap { max-width: 1120px; margin: 0 auto; }
 
-.page-head { margin: 0 0 36px; }
-.page-head h1 { font-size: clamp(32px, 4.4vw, 46px); margin-bottom: 16px; }
+.page-head { margin: 0 0 40px; }
+.page-head h1 { margin-bottom: 18px; }
 .lede {
-  font-size: 18px;
-  line-height: 1.55;
+  font-size: var(--t-4);
+  line-height: 1.45;
   color: var(--ink-2);
   margin: 0;
-  max-width: 58ch;
+  max-width: 46ch;
+  text-wrap: pretty;
 }
 
 /* A two-column reading layout: the article, and a sticky contents rail to its
@@ -306,7 +371,7 @@ h2, h3, h4 {
 }
 .doc-main { grid-column: 1; min-width: 0; }
 /* A page short enough not to need a contents rail drops the second column
-   rather than leaving a 196px hole that pushes the article off centre. */
+   rather than leaving a hole that pushes the article off centre. */
 .doc.solo { grid-template-columns: minmax(0, var(--measure)); }
 
 .toc {
@@ -314,9 +379,9 @@ h2, h3, h4 {
   grid-row: 1;
   position: sticky;
   top: calc(var(--nav-h) + 32px);
-  font-size: 12.5px;
+  font-size: var(--t-2);
   line-height: 1.5;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--rule);
   padding-left: 14px;
 }
 .toc a {
@@ -332,47 +397,48 @@ h2, h3, h4 {
 /* ---------- prose ---------- */
 .prose { max-width: var(--measure); }
 .prose > h2 {
-  font-size: 21px;
-  margin: 56px 0 14px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
+  font-size: var(--t-5);
+  margin: 60px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
   scroll-margin-top: calc(var(--nav-h) + 24px);
 }
 .prose > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
 .prose h3 {
-  font-size: 15px;
-  margin: 34px 0 10px;
+  font-size: var(--t-4);
+  margin: 38px 0 12px;
   color: var(--ink);
 }
 .prose p, .prose li {
-  font-size: 15.5px;
-  line-height: 1.66;
+  font-size: var(--t-3);
+  line-height: var(--lh-body);
   color: var(--ink-2);
+  text-wrap: pretty;
 }
-.prose p { margin: 0 0 14px; }
+.prose p { margin: 0 0 16px; }
 .prose strong { color: var(--ink); font-weight: 600; }
-.prose ul { padding-left: 18px; margin: 0 0 14px; }
+.prose ul { padding-left: 18px; margin: 0 0 16px; }
 .prose li { margin-bottom: 8px; }
-.prose li::marker { color: var(--ink-4); }
+.prose li::marker { color: var(--ink-3); }
 .prose code {
   font-family: var(--mono);
   font-size: .88em;
-  background: var(--sunken);
-  border: 1px solid var(--line);
+  background: var(--well);
+  border: 1px solid var(--rule);
   border-radius: 4px;
   padding: 1px 5px;
 }
-.prose .num { color: var(--ink); font-size: .96em; }
+.prose .num { color: var(--ink); font-size: .94em; }
 
 /* ---------- tables ---------- */
 /* Every table is wrapped so a wide one scrolls inside its own box instead of
    pushing the page sideways on a phone. */
 .table-wrap {
   overflow-x: auto;
-  margin: 20px 0 24px;
-  border: 1px solid var(--line);
+  margin: 22px 0 26px;
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--panel);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -380,26 +446,26 @@ table { width: 100%; border-collapse: collapse; min-width: 340px; }
 
 th, td {
   text-align: right;
-  padding: 9px 14px;
-  font-size: 13px;
+  padding: 10px 14px;
+  font-size: var(--t-2);
   line-height: 1.4;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--rule-soft);
   white-space: nowrap;
 }
 thead th {
   position: sticky;
   top: 0;
-  background: var(--sunken);
+  background: var(--well);
   font-weight: 500;
-  font-size: 11px;
-  letter-spacing: .06em;
+  font-size: var(--t-1);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ink-3);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--rule);
 }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 tbody tr { transition: background var(--t-fast) var(--ease); }
-tbody tr:hover { background: var(--raised); }
+tbody tr:hover { background: var(--hover); }
 
 td { color: var(--ink); }
 th:first-child, td:first-child {
@@ -419,14 +485,24 @@ th:first-child, td:first-child {
   color: var(--ink-2);
   min-width: 14rem;
 }
+/* A ZIP beside a place name: an identifier, so mono, and subordinate to the
+   name it qualifies. Was five separate inline style objects. */
+.code-sub {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: .88em;
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 8px;
+}
 
 /* ---------- notes ---------- */
 .note {
-  border-left: 2px solid var(--line-strong);
+  border-left: 2px solid var(--rule-control);
   padding: 3px 0 3px 16px;
-  margin: 22px 0;
+  margin: 24px 0;
   color: var(--ink-3);
-  font-size: 13.5px;
+  font-size: var(--t-2);
   line-height: 1.6;
 }
 /* A caveat is data speaking about its own limits, so it is allowed the ramp. */
@@ -436,8 +512,8 @@ th:first-child, td:first-child {
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--panel);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
 }
@@ -445,7 +521,7 @@ th:first-child, td:first-child {
    block, so it does not have to be spaced by hand at every call site — but a
    card inside a grid is spaced by the grid, and stacking both gave the
    datasets page a 68px trench between every row. */
-.prose .card { margin: 24px 0 28px; }
+.prose .card { margin: 26px 0 30px; }
 .prose .grid .card { margin: 0; }
 
 /* Grid rows stretch their cards to a common height, so anything that should
@@ -461,32 +537,73 @@ th:first-child, td:first-child {
   margin-bottom: 16px;
 }
 /* Wins over .prose h3 on order, and resets the prose margin with it — a card
-   title sits at the top of its card, not 34px down. */
-.card-head h3 { font-size: 14px; margin: 0; color: var(--ink); }
+   title sits at the top of its card, not 38px down. */
+.card-head h3 { font-size: var(--t-3); margin: 0; color: var(--ink); }
 .card-head .meta {
-  font-size: 11.5px;
-  color: var(--ink-4);
+  font-size: var(--t-1);
+  color: var(--ink-3);
   font-family: var(--mono);
   white-space: nowrap;
 }
 
+/* Body copy inside a card. Was an inline style object repeated at every call
+   site with a slightly different size each time. */
+.card-body {
+  font-size: var(--t-2);
+  line-height: 1.55;
+  color: var(--ink-2);
+  margin: 0;
+}
+.card-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.card-list li {
+  font-size: var(--t-2);
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.card-list li:last-child { margin-bottom: 0; }
+
 .grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+/* A grid of cards inside running prose carries the same rhythm as a single
+   card does. Was an inline margin repeated at four call sites with three
+   different values. */
+.prose .grid { margin: 26px 0 30px; }
+
+/* A note pinned to the bottom of a card, rather than floating in prose. */
+.card .note { margin: 14px 0 0; font-size: var(--t-1); }
+
+/* The "what this replaces" line on the About cards: struck through, and set
+   quieter than the claim that replaces it — but still legible, which the old
+   --ink-4 at 2.8:1 was not. */
+.card-was {
+  font-size: var(--t-2);
+  color: var(--ink-3);
+  margin: 0 0 10px;
+  text-decoration: line-through;
+  text-decoration-color: var(--rule-control);
 }
 
-/* Stat tiles. Values use proportional figures: at 30px, tabular digits make a
-   number like 121 look gap-toothed. */
-/* The hairlines here are 1px gaps showing the container through, so an unfilled
+/* A block of stat tiles introducing a page. */
+.tiles-block { margin: 0 0 40px; }
+
+/* Stat tiles. Values use proportional figures: at display size, tabular digits
+   make a number like 121 look gap-toothed.
+   The hairlines here are 1px gaps showing the container through, so an unfilled
    cell would show as a grey block. auto-fit would leave one at most widths, so
    the column count is stated rather than derived: two on a narrow screen or in
    the rail, four when there is room. Every caller passes four tiles. */
 .tiles {
   display: grid;
   gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  background: var(--rule);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   overflow: hidden;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,63 +612,52 @@ th:first-child, td:first-child {
   .tiles { grid-template-columns: repeat(var(--tile-cols, 4), minmax(0, 1fr)); }
 }
 .tile {
-  background: var(--surface);
+  background: var(--panel);
   padding: 15px 17px 16px;
   transition: background var(--t) var(--ease);
 }
-.tile:hover { background: var(--raised); }
+.tile:hover { background: var(--hover); }
 .tile .label {
-  font-size: 11px;
-  letter-spacing: .05em;
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--ink-4);
-  margin: 0 0 9px;
+  color: var(--ink-3);
+  margin: 0 0 10px;
   line-height: 1.3;
 }
 .tile .figure {
   font-family: var(--sans);
   font-variant-numeric: proportional-nums;
   font-feature-settings: normal;
-  font-size: 27px;
-  font-weight: 600;
-  letter-spacing: -.02em;
+  font-size: var(--t-5);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
   line-height: 1;
   color: var(--ink);
   display: block;
 }
 .tile .unit {
-  font-size: 14px;
+  font-size: var(--t-3);
   font-weight: 500;
   color: var(--ink-3);
   margin-left: 3px;
   letter-spacing: 0;
 }
 .tile .foot {
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: var(--t-1);
+  line-height: 1.45;
   color: var(--ink-3);
-  margin: 8px 0 0;
+  margin: 9px 0 0;
 }
 
 /* ---------- chart chrome ---------- */
-.chart { margin: 4px 0 2px; }
-.chart-title {
-  font-size: 13px;
-  font-weight: 600;
-  margin: 0 0 2px;
-}
-.chart-sub {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin: 0 0 14px;
-  line-height: 1.45;
-}
 .legend-row {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
   margin-top: 14px;
-  font-size: 11.5px;
+  font-size: var(--t-1);
   color: var(--ink-3);
 }
 .legend-row span.k { display: inline-flex; align-items: center; gap: 7px; }
@@ -560,7 +666,9 @@ th:first-child, td:first-child {
   border-radius: 2px;
   flex: none;
   display: block;
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 24, .12);
 }
+.legend-row b { color: var(--ink-2); font-weight: 500; }
 
 /* ---------- flags ---------- */
 .flag {
@@ -568,12 +676,12 @@ th:first-child, td:first-child {
   align-items: center;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: .06em;
+  font-size: var(--t-1);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--ink-2);
-  border: 1px solid var(--line-strong);
-  background: var(--sunken);
+  border: 1px solid var(--rule-control);
+  background: var(--well);
   border-radius: 999px;
   padding: 4px 10px;
 }
@@ -617,6 +725,60 @@ th:first-child, td:first-child {
   to { background-position: 260% 0; }
 }
 
+/* ---------- error and 404 pages ---------- */
+.button {
+  font-family: var(--sans);
+  font-size: var(--t-2);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--rule-control);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+.button:hover { background: var(--hover); }
+.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.prose pre {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: var(--t-1);
+  line-height: 1.6;
+  color: var(--ink-2);
+  background: var(--well);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.prose pre code { background: none; padding: 0; font-size: inherit; }
+
+/* ---------- site footer ----------
+   Document pages only; the map page carries the same lines in its rail. Set
+   in the caption size and the third grey: provenance is there to be found,
+   not to compete with the page. */
+.site-foot {
+  max-width: calc(var(--measure) + 20rem);
+  margin: 72px auto 0;
+  padding: 22px 24px 40px;
+  border-top: 1px solid var(--rule);
+  font-size: var(--t-1);
+  line-height: 1.65;
+  color: var(--ink-3);
+}
+.site-foot p { margin: 0; }
+.site-foot p + p { margin-top: 8px; }
+.site-foot a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 2px;
+}
+.site-foot a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 0; }
+.foot-links > * + *::before { content: '·'; margin: 0 8px; color: var(--ink-3); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1120px) {
   .doc { grid-template-columns: minmax(0, var(--measure)); gap: 0; }
@@ -626,14 +788,12 @@ th:first-child, td:first-child {
 @media (max-width: 640px) {
   .page { padding: 28px 16px 80px; }
   .nav { gap: 14px; padding: 0 14px; }
-  .nav .stamp { display: none; }
-  .nav .links a { padding: 8px 8px; font-size: 13px; }
-  .lede { font-size: 16.5px; }
-  .prose p, .prose li { font-size: 15px; }
-  .prose > h2 { margin-top: 40px; font-size: 19px; }
+  .nav .links a { padding: 8px 8px; }
+  .lede { font-size: var(--t-3); }
+  .prose > h2 { margin-top: 44px; }
   .card { padding: 16px; }
   .tile { padding: 13px 14px 14px; }
-  .tile .figure { font-size: 23px; }
+  .tile .figure { font-size: var(--t-4); }
 }
 
 @media (prefers-reduced-motion: reduce) {

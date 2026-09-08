@@ -257,8 +257,25 @@ cd web && npm install && npm run dev
 
 Every number on the site is read from JSON that the pipeline generates. Nothing
 is typed into the pages, so rerunning the pipeline updates the prose. That's
-deliberate: a portfolio piece whose text contradicts its own data is worse than
-one that quotes no numbers at all.
+deliberate: a site whose text contradicts its own data is worse than one that
+quotes no numbers at all.
+
+---
+
+## Using the data
+
+The full table — one row per ZIP code area, every indicator, the rank
+interval, the worst-decile probability and the cluster classification — is
+published as CSV at
+[`/data/medivu_zcta.csv`](https://medi-vu-deep.vercel.app/data/medivu_zcta.csv),
+with a data dictionary on the site's [Data page](https://medi-vu-deep.vercel.app/datasets/).
+It is licensed CC BY 4.0; cite as
+
+> Medi-Vu, California healthcare access index, data build *date* (from
+> `summary.json`). https://github.com/pTidke/medi-vu-deep
+
+An area or a map layer can be linked directly: the map keeps its state in the
+URL, e.g. `/?area=96058&layer=rank_equal`.
 
 ---
 
@@ -295,12 +312,19 @@ things were wrong with that, and fixing them is most of what this repository is:
 
 ## Status
 
-Working end to end: pipeline, index, uncertainty, spatial clustering,
-validation, tiles, site.
+Working end to end: pipeline, drive-time routing, index, uncertainty, spatial
+clustering, validation, tiles, site. Releases are listed in
+[CHANGELOG.md](CHANGELOG.md).
 
 Next piece of work, with the options written up:
-[docs/next-allocation-uncertainty.md](docs/next-allocation-uncertainty.md).
+[docs/next-allocation-uncertainty.md](docs/next-allocation-uncertainty.md) —
+the one source of uncertainty not yet propagated into the published intervals.
 
-Not yet built: drive-time routing to replace straight-line distance. It is the
-largest single source of uncertainty in the index and the only one resampling
-cannot address, because the error is systematic rather than random.
+## Licence
+
+Code is MIT ([LICENSE](LICENSE)). The published data — everything under
+`web/public/data/` and the tile archive — is CC BY 4.0
+([DATA_LICENSE](DATA_LICENSE)), with OpenStreetMap's ODbL attribution carrying
+through to anything derived from drive times.
+
+Corrections and questions: [GitHub Issues](https://github.com/pTidke/medi-vu-deep/issues).
