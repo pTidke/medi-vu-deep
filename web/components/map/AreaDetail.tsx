@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import RankInterval from '@/components/charts/RankInterval';
 import { n0, n1, DASH } from '@/lib/format';
+import { CSV_PATH } from '@/lib/data';
 import s from './map.module.css';
 
 /** Feature properties arrive from vector tiles as loosely typed values. */
@@ -163,6 +164,9 @@ export default function AreaDetail({
           })}
         </tbody>
       </table>
+      <p className={s.csvLink}>
+        <a href={CSV_PATH}>Every area, every column, as CSV</a>
+      </p>
     </div>
   );
 }

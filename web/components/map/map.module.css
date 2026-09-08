@@ -292,6 +292,22 @@
 .action:hover { color: var(--ink); text-decoration-color: var(--ink); }
 .action:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
 
+/* The way out of the panel and into the numbers. Caption size, under the
+   table, so it reads as a footnote to the figures rather than a call to
+   action competing with them. */
+.csvLink {
+  margin: 14px 0 0;
+  font-size: var(--t-1);
+  color: var(--ink-3);
+}
+.csvLink a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-control);
+  text-underline-offset: 2px;
+}
+.csvLink a:hover { color: var(--ink); text-decoration-color: var(--ink); }
+
 /* First-visit orientation. A native disclosure: keyboard, screen reader and
    no-script behaviour all come for free, and the collapsed state is a one-line
    summary rather than a dismissed banner nobody can find again. */

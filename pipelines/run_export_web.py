@@ -54,6 +54,22 @@ def read_gold(name):
     return pd.read_parquet(p) if p.exists() else None
 
 
+def build_date() -> str:
+    """
+    The date the DATA was built, not the date this script ran.
+
+    The site prints this as "Data build …" in its footer and sitemap, so it
+    has to mean what it says. Re-exporting the same gold tables a month later
+    changes no figure and must not move the date; only a pipeline run that
+    rewrites a gold table does. Falls back to today only when there is nothing
+    in the gold layer to date.
+    """
+    stamps = [p.stat().st_mtime for p in GOLD.glob("*.parquet")]
+    if not stamps:
+        return date.today().isoformat()
+    return date.fromtimestamp(max(stamps)).isoformat()
+
+
 #: A ZCTA counts as reliably worst-decile when the simulation puts it there in
 #: at least this share of draws.
 RELIABLE_PROB = 0.80
@@ -86,7 +102,7 @@ def reliably_worst(unc) -> set[str]:
 
 def build_summary(comp, unc, supply, places, barriers, mort):
     s = {
-        "generated": date.today().isoformat(),
+        "generated": build_date(),
         "n_zcta": int(len(comp)) if comp is not None else None,
         "n_scored": int(comp["score_equal"].notna().sum()) if comp is not None else None,
         "n_low_reliability": int(comp["low_reliability"].sum()) if comp is not None else None,
@@ -449,7 +465,7 @@ def build_search_index(names, unc):
         df = df.merge(unc[["geo_id", "rank_median"]], on="geo_id", how="left")
         df = df.sort_values("rank_median", na_position="last")
     return {
-        "generated": date.today().isoformat(),
+        "generated": build_date(),
         "areas": [[str(r.geo_id), str(r.label)] for r in df.itertuples()],
     }
 
@@ -504,6 +520,133 @@ def build_rankings(unc, comp, supply, places, barriers, mort, names=None, n=25):
     }
 
 
+# ----------------------------------------------------------------- table ---
+
+#: Columns of the public CSV, in this order. Anything not in this list is not
+#: published, however useful it looks: the file is a contract, and adding a
+#: column is a decision rather than a side effect of a merge.
+TABLE_COLUMNS = [
+    "geo_id", "label", "county", "population", "low_reliability",
+    "rank_median", "rank_p05", "rank_p95", "rank_width", "prob_worst_decile",
+    "rank_equal",
+    "asmr_per_100k", "access_primary_care", "access_safety_net",
+    "uninsured_pct", "no_vehicle_pct", "copd_pct", "diabetes_pct", "chd_pct",
+    "cluster",
+]
+
+#: Columns the file is unusable without. The guard refuses to write if any is
+#: absent, rather than shipping a table that silently lost its rank interval.
+TABLE_REQUIRED = ["geo_id", "population", "rank_median", "rank_p05", "rank_p95",
+                  "prob_worst_decile", "low_reliability"]
+
+
+def _key(df):
+    """geo_id as a five-digit string, whatever the parquet stored it as."""
+    out = df.copy()
+    out["geo_id"] = out["geo_id"].astype(str).str.zfill(5)
+    return out
+
+
+def build_table(comp, unc, supply, places, barriers, mort, hot, names) -> pd.DataFrame:
+    """
+    The full table, one row per ZCTA, for people who want the numbers rather
+    than the map.
+
+    The universe is the uncertainty table: every area the index scored, plus
+    the ones it deliberately did not (too few residents or deaths), which are
+    carried with their rank fields empty so a reader can tell "not scored" from
+    "not in California". The source→column map mirrors run_tiles.py, and the
+    rounding is the tiles' rounding, so the CSV and the map cannot disagree
+    about any figure a reader compares between them.
+    """
+    if unc is None:
+        raise ValueError("build_table needs the uncertainty table")
+    df = _key(unc)[["geo_id"]].drop_duplicates()
+
+    for src, cols in [
+        (names, ["label", "county"]),
+        (comp, ["population", "low_reliability", "rank_equal"]),
+        (unc, ["rank_median", "rank_p05", "rank_p95", "rank_width",
+               "prob_worst_decile"]),
+        (mort, ["asmr_per_100k"]),
+        (supply, ["access_primary_care", "access_safety_net"]),
+        (barriers, ["uninsured_pct", "no_vehicle_pct"]),
+        (places, ["copd_pct", "diabetes_pct", "chd_pct"]),
+        # The consensus label is the one the map draws and the one the
+        # analysis page counts. Published as `cluster` because that is what a
+        # reader would call it.
+        (hot, ["consensus"]),
+    ]:
+        if src is None:
+            continue
+        have = [c for c in cols if c in src.columns]
+        if not have:
+            continue
+        s = _key(src)[["geo_id"] + have].drop_duplicates("geo_id")
+        df = df.merge(s, on="geo_id", how="left")
+
+    if "consensus" in df.columns:
+        df = df.rename(columns={"consensus": "cluster"})
+
+    # Access is a per-person ratio in gold; per 100,000 is the readable unit
+    # and the one the site prints.
+    for c in ["access_primary_care", "access_safety_net"]:
+        if c in df.columns:
+            df[c] = df[c] * 1e5
+
+    rounding = {
+        "prob_worst_decile": 3,
+        "asmr_per_100k": 1, "access_primary_care": 1, "access_safety_net": 2,
+        "uninsured_pct": 1, "no_vehicle_pct": 1,
+        "copd_pct": 1, "diabetes_pct": 1, "chd_pct": 1,
+    }
+    for c, nd in rounding.items():
+        if c in df.columns:
+            df[c] = df[c].astype(float).round(nd)
+    for c in ["rank_equal", "rank_median", "rank_p05", "rank_p95",
+              "rank_width", "population"]:
+        if c in df.columns:
+            df[c] = df[c].round(0).astype("Int64")
+    if "low_reliability" in df.columns:
+        df["low_reliability"] = df["low_reliability"].fillna(True).astype(bool)
+
+    df = df[[c for c in TABLE_COLUMNS if c in df.columns]]
+    # Worst-served first, unscored areas last, ties by ZIP so the order is
+    # stable across runs.
+    return (df.sort_values(["rank_median", "geo_id"], na_position="last")
+              .reset_index(drop=True))
+
+
+def check_table(df: pd.DataFrame, n_expected: int) -> None:
+    """
+    Refuse to write a table that is not the table.
+
+    Same rule as every gold writer: the failure this prevents is a file that
+    looks right and is wrong — a merge that duplicated rows, a rename that
+    dropped the interval, a probability that is not one.
+    """
+    missing = [c for c in TABLE_REQUIRED if c not in df.columns]
+    if missing:
+        raise ValueError(f"table is missing required columns: {missing}")
+    if len(df) != n_expected:
+        raise ValueError(f"table has {len(df)} rows, expected {n_expected}")
+    if df["geo_id"].duplicated().any():
+        dup = df.loc[df["geo_id"].duplicated(), "geo_id"].tolist()[:5]
+        raise ValueError(f"duplicate geo_id in table: {dup}")
+    if not df["geo_id"].str.fullmatch(r"\d{5}").all():
+        raise ValueError("geo_id must be five digits")
+    p = df["prob_worst_decile"].dropna()
+    if ((p < 0) | (p > 1)).any():
+        raise ValueError("prob_worst_decile outside [0, 1]")
+    scored = df["rank_median"].notna()
+    if scored.any():
+        r = df.loc[scored, ["rank_p05", "rank_median", "rank_p95"]].astype(float)
+        if (r["rank_p05"] > r["rank_median"]).any() or (r["rank_median"] > r["rank_p95"]).any():
+            raise ValueError("rank interval is not ordered p05 <= median <= p95")
+        if (r["rank_p05"] < 1).any() or (r["rank_p95"] > n_expected).any():
+            raise ValueError("rank outside [1, n]")
+
+
 # ------------------------------------------------------------------ main ---
 
 def main() -> int:
@@ -555,6 +698,14 @@ def main() -> int:
         p.write_text(json.dumps(payload, indent=None if compact else 2,
                                 separators=(",", ":") if compact else None))
         print(f"wrote {p.relative_to(ROOT)}  ({p.stat().st_size / 1024:.1f} KB)")
+
+    # The public CSV. Guarded before it is written, like every gold table.
+    table = build_table(comp, unc, supply, places, barriers, mort, hot, names)
+    check_table(table, n_expected=unc["geo_id"].nunique())
+    csv_path = OUT / "medivu_zcta.csv"
+    table.to_csv(csv_path, index=False, lineterminator="\n")
+    print(f"wrote {csv_path.relative_to(ROOT)}  ({csv_path.stat().st_size / 1024:.1f} KB, "
+          f"{len(table)} rows, {len(table.columns)} columns)")
 
     print("\nspot checks:")
     s = files["summary.json"]
